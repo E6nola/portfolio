@@ -13,6 +13,13 @@ Live URL: `https://e6nola.github.io/portfolio/`
 - `assets/data/certificates.js` — 64 verified Coursera credentials (8 specializations + 56 courses).
 - `docs/reference-study.md` — Clean-room visual & structural design notes.
 
+## Motion system (v3)
+- Desktop (`>=1024px`) runs a virtual-scroll stage in `assets/js/stage.js`: scenes alternate vertical rise, curved Y+X corner turns (`sine.out` / `sine.in`), wide horizontal tracks with `-9.2deg` skew curtains, and a CSS `preserve-3d` Z-tunnel gallery (`#tunnel`).
+- Hero features a bust portrait crop (`assets/img/sultan_bust_web.webp`), clean `SH` corner monogram, and a `<=1.2s` session preloader.
+- Tablet & mobile (`<1024px`) use standard vertical scrolling with Lenis smooth wheel and `ScrollTrigger` batch reveals (`0` horizontal overflow).
+- `prefers-reduced-motion: reduce` disables virtual scrolling, preloader, and animated transitions for immediate visibility.
+- Previous static v1 site is preserved on branch `v1-lama`.
+
 ## Local Preview
 Run any static file server from the repository root:
 
