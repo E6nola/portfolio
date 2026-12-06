@@ -10,9 +10,10 @@
       "chap.numbers": "03 / Numbers",
       "chap.competencies": "04 / Competencies",
       "chap.timeline": "05 / Timeline",
-      "chap.projects": "06 / Projects",
-      "chap.credentials": "07 / Credentials",
-      "chap.contacts": "08 / Contacts & CV",
+      "chap.projects": "07 / Projects",
+      "chap.credentials": "06 / Credentials",
+      "chap.tunnel": "08 / 3D Gallery",
+      "chap.contacts": "09 / Contacts & CV",
       "chap.hero_plain": "Home",
       "chap.about_plain": "About Sultan",
       "chap.numbers_plain": "Academic & Data Numbers",
@@ -20,7 +21,10 @@
       "chap.timeline_plain": "Timeline",
       "chap.projects_plain": "Selected Projects",
       "chap.credentials_plain": "Certifications (64)",
+      "chap.tunnel_plain": "3D Gallery Archive",
       "chap.contacts_plain": "Contacts & CV Downloads",
+      "tunnel.eyebrow": "08 / VISUAL & DATA ARCHIVE",
+      "tunnel.title": "DEPTH OF PROOF",
       "drawer.kicker": "NAVIGATION",
       "drawer.bio": "Fifth-semester Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang. Available for internship starting Jan/Feb 2027.",
       "cta.download_cv": "Download CV",
@@ -123,9 +127,10 @@
       "chap.numbers": "03 / Statistik",
       "chap.competencies": "04 / Kompetensi",
       "chap.timeline": "05 / Linimasa",
-      "chap.projects": "06 / Proyek",
-      "chap.credentials": "07 / Sertifikasi",
-      "chap.contacts": "08 / Kontak & CV",
+      "chap.projects": "07 / Proyek",
+      "chap.credentials": "06 / Sertifikasi",
+      "chap.tunnel": "08 / Arsip 3D",
+      "chap.contacts": "09 / Kontak & CV",
       "chap.hero_plain": "Beranda",
       "chap.about_plain": "Tentang Sultan",
       "chap.numbers_plain": "Statistik Akademik & Data",
@@ -133,7 +138,10 @@
       "chap.timeline_plain": "Linimasa Studi & Magang",
       "chap.projects_plain": "Proyek & Repositori",
       "chap.credentials_plain": "Sertifikasi Coursera (64)",
+      "chap.tunnel_plain": "Arsip Visual 3D",
       "chap.contacts_plain": "Kontak & Unduh CV",
+      "tunnel.eyebrow": "08 / ARSIP VISUAL & DATA",
+      "tunnel.title": "KEDALAMAN BUKTI",
       "drawer.kicker": "NAVIGASI",
       "drawer.bio": "Mahasiswa aktif Semester 5 S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) Semarang. Tersedia untuk program magang mulai Jan/Feb 2027.",
       "cta.download_cv": "Unduh CV",
@@ -540,8 +548,7 @@
         id: "Aplikasi PHP 8 Native berarsitektur MVC dengan custom router, autentikasi sesi, CRUD buku, dan pelacakan sirkulasi peminjaman."
       },
       tags: ["PHP 8", "MySQL", "MVC Pattern"],
-      repo: "https://github.com/E6nola/perpustakaan-mvc-php",
-      images: [{ src: "assets/buku-cover.jpg", caption: "Book Cover Asset" }]
+      repo: "https://github.com/E6nola/perpustakaan-mvc-php"
     },
     {
       cat: "web",
@@ -640,6 +647,55 @@
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
   }
 
+  function splitElementChars(el) {
+    if (!el) return;
+    if (!el.dataset.rawHtml) {
+      el.dataset.rawHtml = el.innerHTML;
+    }
+    const rawHtml = el.dataset.rawHtml;
+    const plain = el.textContent.replace(/\s+/g, " ").trim();
+    el.setAttribute("aria-label", plain);
+
+    const parts = rawHtml.split(/<br\s*\/?>/i);
+    el.innerHTML = "";
+    parts.forEach((line, li) => {
+      if (li > 0) el.appendChild(document.createElement("br"));
+      const txt = line.replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+      for (const ch of txt) {
+        if (ch === " ") {
+          el.appendChild(document.createTextNode(" "));
+        } else {
+          const wrap = document.createElement("span");
+          wrap.className = "ch-wrap";
+          wrap.setAttribute("aria-hidden", "true");
+          const inner = document.createElement("span");
+          inner.className = "ch";
+          inner.textContent = ch;
+          wrap.appendChild(inner);
+          el.appendChild(wrap);
+        }
+      }
+    });
+  }
+
+  function splitAllChars() {
+    document.querySelectorAll('[data-split="chars"]').forEach((el) => splitElementChars(el));
+  }
+
+  function setButtonLabel(btn, text) {
+    if (!btn) return;
+    const a = btn.querySelector(".lbl-a");
+    const b = btn.querySelector(".lbl-b");
+    if (a && b) {
+      a.textContent = text;
+      b.textContent = text;
+    } else {
+      const span = btn.querySelector("span");
+      if (span) span.textContent = text;
+      else btn.textContent = text;
+    }
+  }
+
   function applyLanguage(lang) {
     currentLang = lang === "id" ? "id" : "en";
     document.documentElement.lang = currentLang;
@@ -661,26 +717,36 @@
       } else {
         el.textContent = val;
       }
+      if (el.dataset.split === "chars") {
+        el.dataset.rawHtml = val;
+        splitElementChars(el);
+      }
     });
 
     const searchInput = document.getElementById("cert-search");
     if (searchInput) searchInput.placeholder = t("search.placeholder");
 
-    const toggleAllBtn = document.getElementById("toggle-all-projects");
-    if (toggleAllBtn) {
-      toggleAllBtn.textContent = showAllProjects ? t("proj.show_less") : t("proj.show_all");
-    }
+    setButtonLabel(
+      document.getElementById("toggle-all-projects"),
+      showAllProjects ? t("proj.show_less") : t("proj.show_all")
+    );
 
-    const certBtnSpan = document.querySelector("#toggle-all-certs span");
     const certDrawer = document.getElementById("cert-drawer");
-    if (certBtnSpan && certDrawer) {
-      certBtnSpan.textContent = certDrawer.hidden ? t("cred.expand") : t("cred.collapse");
+    if (certDrawer) {
+      setButtonLabel(
+        document.getElementById("toggle-all-certs"),
+        certDrawer.hidden ? t("cred.expand") : t("cred.collapse")
+      );
     }
 
     renderProjects();
     renderSpecializations();
     renderCertList();
-    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    if (window.Stage && window.Stage.isActive()) {
+      window.Stage.refresh();
+    } else if (window.ScrollTrigger) {
+      window.ScrollTrigger.refresh();
+    }
   }
 
   function renderProjects() {
@@ -760,7 +826,7 @@
 
     if (footerBtn) {
       footerBtn.hidden = filtered.length <= COMPACT_LIMIT;
-      footerBtn.textContent = showAllProjects ? t("proj.show_less") : t("proj.show_all");
+      setButtonLabel(footerBtn, showAllProjects ? t("proj.show_less") : t("proj.show_all"));
     }
   }
 
@@ -897,62 +963,197 @@
   }
 
   // Horizontal Scroll Engine (GSAP + ScrollTrigger + Lenis, >=1024px & motion allowed)
-  let horizontalTween = null;
   let lenisInstance = null;
+  let mobileTickerFn = null;
+  let mobileTriggers = [];
 
-  function initScrollArchitecture() {
+  function updateMobileFloatingCta() {
+    if (window.Stage && window.Stage.isActive()) return;
+    const cta = document.getElementById("floating-cta");
+    if (!cta) return;
+    const sy = window.scrollY || window.pageYOffset || 0;
+    cta.classList.toggle("is-collapsed", sy > 200);
+    const footer = document.getElementById("site-footer");
+    if (footer) {
+      cta.classList.toggle("is-hidden", footer.getBoundingClientRect().top < window.innerHeight * 0.85);
+    }
+  }
+
+  function destroyMobileScroll() {
+    window.removeEventListener("scroll", updateMobileFloatingCta);
+    if (mobileTickerFn && window.gsap) {
+      window.gsap.ticker.remove(mobileTickerFn);
+      mobileTickerFn = null;
+    }
+    if (lenisInstance) {
+      lenisInstance.destroy();
+      lenisInstance = null;
+    }
+    mobileTriggers.forEach((st) => st.kill && st.kill());
+    mobileTriggers = [];
+    if (window.gsap) {
+      window.gsap.set("[data-reveal]", { clearProps: "all" });
+    }
+  }
+
+  function initMobileScroll() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+    if (reduced || (window.Stage && window.Stage.isActive())) return;
+    destroyMobileScroll();
 
-    if (reduced || !hasGsap) {
-      document.body.classList.remove("is-horizontal");
+    if (typeof window.Lenis !== "undefined" && typeof window.gsap !== "undefined") {
+      lenisInstance = new window.Lenis({
+        duration: 1.2,
+        easing: (x) => Math.min(1, 1.001 - Math.pow(2, -10 * x)),
+        smoothWheel: true
+      });
+      if (window.ScrollTrigger) {
+        lenisInstance.on("scroll", window.ScrollTrigger.update);
+      }
+      lenisInstance.on("scroll", updateMobileFloatingCta);
+      mobileTickerFn = (time) => lenisInstance.raf(time * 1000);
+      window.gsap.ticker.add(mobileTickerFn);
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      window.addEventListener("scroll", updateMobileFloatingCta, { passive: true });
+    }
+
+    if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+      const revealNow = () => {
+        const thresh = window.innerHeight * 0.96;
+        const hit = revealEls.filter((el) => el.dataset.revealed !== "1" && el.getBoundingClientRect().top <= thresh);
+        if (hit.length) {
+          hit.forEach((el) => { el.dataset.revealed = "1"; });
+          window.gsap.to(hit, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, ease: "power2.out", clearProps: "transform" });
+        }
+      };
+
+      revealEls.forEach((el) => {
+        el.dataset.revealed = "0";
+        window.gsap.set(el, { opacity: 0.25, y: 24 });
+      });
+
+      const batchReveal = (batch) => {
+        const pending = batch.filter((el) => el.dataset.revealed !== "1");
+        if (!pending.length) return;
+        pending.forEach((el) => { el.dataset.revealed = "1"; });
+        window.gsap.to(pending, { opacity: 1, y: 0, duration: 0.38, stagger: 0.05, ease: "power2.out", clearProps: "transform" });
+      };
+
+      const created = window.ScrollTrigger.batch("[data-reveal]", {
+        start: "top 98%",
+        end: "bottom 2%",
+        onEnter: batchReveal,
+        onEnterBack: batchReveal
+      });
+      if (Array.isArray(created)) mobileTriggers = created;
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          const hit = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+          if (hit.length) batchReveal(hit);
+        }, { rootMargin: "180px 0px" });
+        revealEls.forEach((el) => io.observe(el));
+      }
+      window.addEventListener("scroll", revealNow, { passive: true });
+      if (lenisInstance) lenisInstance.on("scroll", revealNow);
+      window.ScrollTrigger.refresh();
+      revealNow();
+    }
+    updateMobileFloatingCta();
+  }
+
+  function revealHeroChars() {
+    if (typeof window.gsap === "undefined") return;
+    const chars = document.querySelectorAll(".hero-title .ch");
+    if (!chars.length) return;
+    window.gsap.to(chars, {
+      yPercent: 0,
+      duration: 0.4,
+      stagger: 0.018,
+      ease: "power3.out",
+      clearProps: "transform"
+    });
+  }
+
+  function runPreloader(onDone) {
+    const preloader = document.getElementById("preloader");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("sh_intro") === "1";
+    } catch (e) {}
+
+    if (!preloader || reduced || seen || typeof window.gsap === "undefined") {
+      if (preloader) preloader.remove();
+      document.body.classList.remove("is-preloading");
+      if (onDone) onDone(false);
       return;
     }
 
-    if (typeof window.Lenis !== "undefined") {
-      lenisInstance = new window.Lenis({
-        duration: 1.05,
-        smoothWheel: true
-      });
-      lenisInstance.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add((time) => {
-        lenisInstance.raf(time * 1000);
-      });
-      window.gsap.ticker.lagSmoothing(0);
+    document.body.classList.add("is-preloading");
+    const grid = document.getElementById("pl-grid");
+    if (grid && !grid.children.length) {
+      for (let i = 0; i < 28; i++) {
+        const tile = document.createElement("span");
+        tile.className = "pl-tile";
+        grid.appendChild(tile);
+      }
     }
 
-    window.gsap.registerPlugin(window.ScrollTrigger);
-    const mm = window.gsap.matchMedia();
+    window.gsap.set(".hero-title .ch", { yPercent: 100 });
+    const tiles = Array.from(document.querySelectorAll("#preloader .pl-tile, #preloader .pl-monogram"));
+    const tl = window.gsap.timeline({
+      onComplete: () => {
+        try {
+          sessionStorage.setItem("sh_intro", "1");
+        } catch (e) {}
+        preloader.remove();
+        document.body.classList.remove("is-preloading");
+        revealHeroChars();
+        if (onDone) onDone(true);
+      }
+    });
 
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      document.body.classList.add("is-horizontal");
-      const viewport = document.getElementById("story-viewport");
-      const track = document.getElementById("story-track");
-      const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+    tl.to("#preloader .pl-monogram", {
+      clipPath: "inset(0% 0 0 0)",
+      duration: 0.42,
+      ease: "power2.out"
+    }, 0);
 
-      horizontalTween = window.gsap.to(track, {
-        x: () => -getDistance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: viewport,
-          pin: true,
-          scrub: 0.7,
-          end: () => "+=" + getDistance(),
-          invalidateOnRefresh: true
-        }
-      });
+    tl.to(tiles, {
+      clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
+      duration: 0.35,
+      stagger: { amount: 0.4, from: "random" },
+      ease: "power2.inOut"
+    }, 0.5);
+  }
 
-      return () => {
-        horizontalTween = null;
-        document.body.classList.remove("is-horizontal");
-      };
+  function initScrollArchitecture() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      if (window.Stage) window.Stage.destroy();
+      destroyMobileScroll();
+      return;
+    }
+
+    if (window.Stage && window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches) {
+      window.Stage.init();
+    } else {
+      initMobileScroll();
+    }
+
+    document.addEventListener("stage:modechange", (e) => {
+      if (e.detail && e.detail.active) {
+        destroyMobileScroll();
+      } else {
+        initMobileScroll();
+      }
     });
   }
 
   function navigateToSection(id) {
-    const target = document.getElementById(id);
-    if (!target) return;
-
     const chaptersMenu = document.getElementById("chapters-menu");
     const chaptersBtn = document.getElementById("chapters-toggle");
     if (chaptersMenu) chaptersMenu.hidden = true;
@@ -966,17 +1167,15 @@
     }
     if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
 
-    if (document.body.classList.contains("is-horizontal") && horizontalTween && horizontalTween.scrollTrigger) {
-      const track = document.getElementById("story-track");
-      const totalShift = Math.max(1, track.scrollWidth - window.innerWidth);
-      const st = horizontalTween.scrollTrigger;
-      const ratio = Math.min(1, Math.max(0, target.offsetLeft / totalShift));
-      const destY = st.start + ratio * (st.end - st.start);
-      if (lenisInstance) {
-        lenisInstance.scrollTo(destY);
-      } else {
-        window.scrollTo({ top: destY, behavior: "smooth" });
-      }
+    if (window.Stage && window.Stage.isActive()) {
+      window.Stage.goTo(id);
+      return;
+    }
+
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (lenisInstance) {
+      lenisInstance.scrollTo(target);
     } else {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1043,7 +1242,8 @@
         currentProjectFilter = btn.dataset.filter;
         document.querySelectorAll("#project-filters .filter-chip").forEach((b) => b.classList.toggle("is-active", b === btn));
         renderProjects();
-        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        if (window.Stage && window.Stage.isActive()) window.Stage.refresh();
+        else if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     });
 
@@ -1052,7 +1252,9 @@
       toggleAllProjBtn.addEventListener("click", () => {
         showAllProjects = !showAllProjects;
         renderProjects();
-        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        setButtonLabel(toggleAllProjBtn, showAllProjects ? t("proj.show_less") : t("proj.show_all"));
+        if (window.Stage && window.Stage.isActive()) window.Stage.refresh();
+        else if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     }
 
@@ -1063,8 +1265,9 @@
         const opening = certDrawer.hidden;
         certDrawer.hidden = !opening;
         toggleAllCertsBtn.setAttribute("aria-expanded", String(opening));
-        toggleAllCertsBtn.querySelector("span").textContent = opening ? t("cred.collapse") : t("cred.expand");
-        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        setButtonLabel(toggleAllCertsBtn, opening ? t("cred.collapse") : t("cred.expand"));
+        if (window.Stage && window.Stage.isActive()) window.Stage.refresh();
+        else if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     }
 
@@ -1100,7 +1303,9 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     bindUI();
+    splitAllChars();
     applyLanguage(currentLang);
     initScrollArchitecture();
+    runPreloader();
   });
 })();
