@@ -702,25 +702,10 @@ html[data-header-theme="dark"] .lang-btn.is-active {
   color: var(--paper);
 }
 .hero-role {
-  margin: 0 0 20px;
+  margin: 0 0 28px;
   font-size: clamp(16px, 1.5vw, 20px);
   font-weight: 500;
   color: rgba(245, 238, 221, 0.9);
-}
-.hero-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-.meta-chip {
-  padding: 5px 12px;
-  border: 1px solid rgba(132, 179, 206, 0.42);
-  border-radius: var(--radius-sm);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--paper);
-  background: rgba(13, 53, 74, 0.72);
 }
 .hero-actions {
   display: flex;
