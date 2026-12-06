@@ -7,8 +7,10 @@
 (function () {
   "use strict";
 
-  const STAGE_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
+  const STAGE_QUERY = "(min-width: 1024px)";
   const mql = window.matchMedia(STAGE_QUERY);
+
+  const isUserReducedMotion = () => document.documentElement.dataset.motion === "reduced";
 
   const state = {
     active: false,
@@ -71,6 +73,49 @@
     if (next !== state.lastHeaderTheme) {
       state.lastHeaderTheme = next;
       document.documentElement.dataset.headerTheme = next;
+    }
+  }
+
+  function updateStageHud(progress) {
+    const dirEl = document.getElementById("stage-hud-dir");
+    const pctEl = document.getElementById("stage-hud-pct");
+    if (!dirEl && !pctEl) return;
+
+    if (pctEl) {
+      pctEl.textContent = Math.round(clamp(progress, 0, 1) * 100) + "%";
+    }
+    if (dirEl && state.active) {
+      const centerEl = document.elementFromPoint(Math.round(state.vw * 0.5), Math.round(state.vh * 0.5));
+      const scene = centerEl ? centerEl.closest(".scene") : null;
+      let label = "\u2193 VERTICAL";
+      if (scene) {
+        const type = scene.dataset.type || "";
+        if (scene.id === "tunnel" || type === "tunnel") {
+          label = "\u25CE 3D TUNNEL";
+        } else if (type === "track" || type === "pass") {
+          label = "\u2192 HORIZONTAL";
+        } else if (type === "rise-turn") {
+          const tr = getComputedStyle(scene).transform;
+          const m = tr && tr.match(/^matrix\(([^)]+)\)$/);
+          const tx = m ? parseFloat(m[1].split(",")[4]) : 0;
+          if (Math.abs(tx) > 4) label = "\u2199 CURVE TURN";
+        }
+      }
+      if (dirEl.textContent !== label) dirEl.textContent = label;
+    }
+  }
+
+  function onStageMouseMove(e) {
+    if (!state.active || isBlocked() || state.lastProgress >= 0.08 || !window.gsap) return;
+    const nx = (e.clientX / Math.max(1, state.vw) - 0.5) * 2;
+    const ny = (e.clientY / Math.max(1, state.vh) - 0.5) * 2;
+    const wrap = document.querySelector("#hero .hero-portrait-wrap");
+    const backdrop = document.querySelector("#hero .hero-backdrop-type");
+    if (wrap) {
+      window.gsap.to(wrap, { x: nx * 10, y: ny * 7, duration: 0.6, ease: "power2.out", overwrite: "auto" });
+    }
+    if (backdrop) {
+      window.gsap.to(backdrop, { x: -nx * 18, duration: 0.6, ease: "power2.out", overwrite: "auto" });
     }
   }
 
@@ -368,6 +413,7 @@
     state.lastProgress = p;
     updateHeaderTheme();
     setFloatingCta(p, document.getElementById("site-footer"));
+    updateStageHud(p);
   }
 
   function currentNearestLabel() {
@@ -486,6 +532,7 @@
       state.lastProgress = p;
       updateHeaderTheme();
       setFloatingCta(p, footerEl);
+      updateStageHud(p);
     };
     window.gsap.ticker.add(tickerFn);
   }
@@ -504,6 +551,7 @@
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     window.addEventListener("resize", onResize);
+    window.addEventListener("mousemove", onStageMouseMove, { passive: true });
     document.addEventListener("focusin", onFocusIn);
   }
 
@@ -514,6 +562,7 @@
     window.removeEventListener("pointermove", onPointerMove);
     window.removeEventListener("pointerup", onPointerUp);
     window.removeEventListener("resize", onResize);
+    window.removeEventListener("mousemove", onStageMouseMove);
     document.removeEventListener("focusin", onFocusIn);
   }
 
@@ -553,6 +602,7 @@
       state.lastProgress = p;
       updateHeaderTheme();
       setFloatingCta(p, document.getElementById("site-footer"));
+      updateStageHud(p);
       return;
     }
 
@@ -571,6 +621,7 @@
         state.lastProgress = p;
         updateHeaderTheme();
         setFloatingCta(p, document.getElementById("site-footer"));
+        updateStageHud(p);
         window.gsap.to(stage, {
           opacity: 1,
           duration: 0.35,
@@ -584,7 +635,7 @@
   }
 
   function init() {
-    if (!mql.matches || state.active) return;
+    if (!mql.matches || isUserReducedMotion() || state.active) return;
     if (typeof window.gsap === "undefined") return;
 
     state.active = true;
@@ -624,7 +675,7 @@
     const stage = document.getElementById("stage");
     if (stage && window.gsap) {
       window.gsap.set(stage, { clearProps: "opacity" });
-      window.gsap.set(stage.querySelectorAll(".scene, .skew-bar, .stat-card, .hero-portrait-frame, .hero-copy, .contact-item, .cv-link"), {
+      window.gsap.set(stage.querySelectorAll(".scene, .skew-bar, .stat-card, .hero-portrait-wrap, .hero-portrait-frame, .hero-backdrop-type, .hero-copy, .contact-item, .cv-link"), {
         clearProps: "all"
       });
     }
@@ -648,12 +699,32 @@
   }
 
   function handleQueryChange(e) {
-    if (e.matches) {
+    const shouldActivate = e.matches && !isUserReducedMotion();
+    if (shouldActivate) {
       if (document.readyState !== "loading") init();
     } else {
       destroy();
     }
-    document.dispatchEvent(new CustomEvent("stage:modechange", { detail: { active: e.matches } }));
+    document.dispatchEvent(new CustomEvent("stage:modechange", { detail: { active: shouldActivate } }));
+  }
+
+  function setReducedMotion(flag) {
+    const reduced = Boolean(flag);
+    if (reduced) {
+      document.documentElement.dataset.motion = "reduced";
+    } else {
+      delete document.documentElement.dataset.motion;
+    }
+    try {
+      localStorage.setItem("motion", reduced ? "reduced" : "full");
+    } catch (e) {}
+
+    if (reduced) {
+      destroy();
+    } else if (mql.matches && document.readyState !== "loading") {
+      init();
+    }
+    document.dispatchEvent(new CustomEvent("stage:modechange", { detail: { active: state.active } }));
   }
 
   if (mql.addEventListener) {
@@ -667,6 +738,7 @@
     destroy,
     goTo,
     refresh,
+    setReducedMotion,
     isActive: () => state.active,
     _progress: () => (state.maxPx > 0 ? clamp(state.current / state.maxPx, 0, 1) : 0),
     _duration: () => (state.master ? state.master.duration() : 0)

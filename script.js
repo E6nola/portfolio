@@ -24,10 +24,12 @@
       "chap.tunnel_plain": "3D Gallery Archive",
       "chap.contacts_plain": "Contacts & CV Downloads",
       "tunnel.eyebrow": "08 / VISUAL & DATA ARCHIVE",
-      "tunnel.title": "DEPTH OF PROOF",
+      "tunnel.title": "Depth of Proof",
       "drawer.kicker": "NAVIGATION",
       "drawer.bio": "Fifth-semester Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang. Available for internship starting Jan/Feb 2027.",
       "cta.download_cv": "Download CV",
+      "motion.on": "Motion: ON",
+      "motion.off": "Motion: Static",
       "hero.eyebrow": "PORTFOLIO · UDINUS SEMARANG",
       "hero.role": "Information Systems student · Data & AI workflow automation",
       "hero.avail": "Internship Ready · Jan/Feb 2027",
@@ -35,7 +37,7 @@
       "hero.explore_projects": "Explore Projects →",
       "hero.scroll": "SCROLL TO EXPLORE",
       "about.eyebrow": "01 / ABOUT",
-      "about.title": "SYSTEMS THINKER.<br>PRACTICAL BUILDER.",
+      "about.title": "Systems Thinker.<br>Practical Builder.",
       "about.lead": "Muhammad Sultan Hafidz Herawan is a fifth-semester Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS), Faculty of Smart Technology (FTC), Semarang.",
       "about.body": "Rather than claiming to be a lone hardcore systems programmer, his strength sits at the intersection of Information Systems: reading business processes clearly, auditing messy datasets, testing software behavior systematically, and orchestrating Python & AI workflows to eliminate repetitive work.",
       "about.label_name": "FULL NAME",
@@ -45,10 +47,10 @@
       "about.val_base": "Semarang & Kudus, Central Java (WFO / Hybrid / Remote)",
       "about.label_focus": "TARGET ROLES (2027)",
       "about.val_focus": "Data / BI Analyst, Systems Analyst, Software QA, AI & Digital Ops",
-      "quote.one": "SYSTEMS FIRST. TOOLS SECOND.",
+      "quote.one": "Systems First. Tools Second.",
       "quote.one_sub": "Understand the business flow and verify the data before writing a single line of automation.",
       "numbers.eyebrow": "02 / MEASURED NUMBERS",
-      "numbers.title": "ACADEMIC &<br>WORK STATS",
+      "numbers.title": "Academic &<br>Work Stats",
       "numbers.note": "Every figure below comes directly from academic transcripts, completed datasets, verified certificates, and live GitHub repositories.",
       "stat.gpa_label": "CUMULATIVE GPA",
       "stat.gpa_det": "Out of 4.00 · Sem 3: 3.68 · Sem 4: 3.75",
@@ -61,20 +63,20 @@
       "stat.repos_label": "PUBLIC GITHUB REPOS",
       "stat.repos_det": "github.com/E6nola · PHP, Python, Kotlin, Web",
       "comp.eyebrow": "03 / CORE COMPETENCIES",
-      "comp.title": "FOUR PILLARS OF EXECUTION",
+      "comp.title": "Four Pillars of Execution",
       "comp.note": "Select any card to inspect tools, methods, and concrete evidence.",
-      "comp.c1_title": "SYSTEMS ANALYSIS & DESIGN",
+      "comp.c1_title": "Systems Analysis & Design",
       "comp.c1_desc": "As-is vs to-be workflows, BPMN/UML/DFD modeling, Fishbone root-cause analysis, and Software QA test matrices.",
-      "comp.c2_title": "WEB & DATABASES",
+      "comp.c2_title": "Web & Databases",
       "comp.c2_desc": "Structured PHP 8 MVC routing, MySQL/SQLite schemas, AJAX live search, REST API integration, and responsive interfaces.",
-      "comp.c3_title": "IS GOVERNANCE, SECURITY & DATA",
+      "comp.c3_title": "IS Governance, Security & Data",
       "comp.c3_desc": "ISO/IEC 27001/27002 audit, PDCA/ITSM controls, Python data cleaning, K-Means & Apriori/FP-Growth analytics.",
-      "comp.c4_title": "AI WORKFLOW AUTOMATION",
+      "comp.c4_title": "AI Workflow Automation",
       "comp.c4_desc": "Scheduled Python scrapers, HTTP/MCP knowledge hubs with SQLite FTS5, and audited AI-assisted task pipelines.",
-      "quote.two": "CLEAN DATA. CLEAR LOGIC.",
+      "quote.two": "Clean Data. Clear Logic.",
       "quote.two_sub": "AI accelerates execution, while human audit guarantees every number and edge case holds up.",
       "time.eyebrow": "04 / ACADEMIC & CAREER CALENDAR",
-      "time.title": "MILESTONE TRACK",
+      "time.title": "Milestone Track",
       "time.note": "Targeted progression from Semester 5 coursework to internship and 3.5-year graduation.",
       "time.t1_title": "UDINUS — S1 Information Systems",
       "time.t1_desc": "Completed 85 credits (GPA 3.52) across Systems Analysis, Accounting IS, Database Engineering, and Web Programming; 23 credits active in Semester 5.",
@@ -85,7 +87,7 @@
       "time.t4_title": "Semester 7 Graduation Target",
       "time.t4_desc": "Completing remaining 36 credits (including Kerja Praktik conversion and final thesis article) to graduate in 3.5 years (144+ SKS).",
       "proj.eyebrow": "05 / SELECTED WORK",
-      "proj.title": "PROJECTS & REPOSITORIES",
+      "proj.title": "Projects & Repositories",
       "proj.f_all": "All",
       "proj.f_data": "Data & AI",
       "proj.f_sys": "Systems & Business",
@@ -93,7 +95,7 @@
       "proj.show_all": "Show All Projects",
       "proj.show_less": "Show Compact View",
       "cred.eyebrow": "06 / ISSUERS & CREDENTIALS",
-      "cred.title": "VERIFIED CERTIFICATES",
+      "cred.title": "Verified Certificates",
       "cred.note": "8 Professional Specializations and 56 verified course credentials completed via Coursera (October 2026).",
       "cred.expand": "Browse All 64 Verified Certificates",
       "cred.collapse": "Hide Certificate Repository",
@@ -103,7 +105,7 @@
       "cert.mkt": "Digital Marketing (8)",
       "cert.ent": "Enterprise Data (5)",
       "cont.eyebrow": "07 / CONTACTS & RESUME",
-      "cont.title": "INTERNSHIP INQUIRIES<br>& CV DOWNLOADS",
+      "cont.title": "Internship Inquiries<br>& CV Downloads",
       "cont.lead": "Open for January/February 2027 internship opportunities (WFO Semarang/Kudus, Hybrid, or Remote) in Data/BI, Systems Analysis, QA, or AI & Digital Operations.",
       "cont.personal_email": "PERSONAL EMAIL",
       "cont.academic_email": "ACADEMIC EMAIL",
@@ -141,10 +143,12 @@
       "chap.tunnel_plain": "Arsip Visual 3D",
       "chap.contacts_plain": "Kontak & Unduh CV",
       "tunnel.eyebrow": "08 / ARSIP VISUAL & DATA",
-      "tunnel.title": "KEDALAMAN BUKTI",
+      "tunnel.title": "Kedalaman Bukti",
       "drawer.kicker": "NAVIGASI",
       "drawer.bio": "Mahasiswa aktif Semester 5 S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) Semarang. Tersedia untuk program magang mulai Jan/Feb 2027.",
       "cta.download_cv": "Unduh CV",
+      "motion.on": "Animasi: AKTIF",
+      "motion.off": "Animasi: Statis",
       "hero.eyebrow": "PORTOFOLIO · UDINUS SEMARANG",
       "hero.role": "Mahasiswa S1 Sistem Informasi · Analitika Data & Otomasi Workflow AI",
       "hero.avail": "Siap Magang · Jan/Feb 2027",
@@ -152,7 +156,7 @@
       "hero.explore_projects": "Lihat Proyek →",
       "hero.scroll": "GULIR UNTUK MENJELAJAH",
       "about.eyebrow": "01 / TENTANG SAYA",
-      "about.title": "PEMIKIR SISTEM.<br>EKSEKUTOR PRAKTIS.",
+      "about.title": "Pemikir Sistem.<br>Eksekutor Praktis.",
       "about.lead": "Muhammad Sultan Hafidz Herawan adalah mahasiswa aktif Semester 5 Program Studi S1 Sistem Informasi, Fakultas Teknologi Cerdas (FTC), Universitas Dian Nuswantoro (UDINUS) Semarang.",
       "about.body": "Kekuatan utamanya berada di inti disiplin Sistem Informasi: membaca alur proses bisnis dengan jelas, mengaudit dan membersihkan data berantakan, menguji perilaku perangkat lunak secara sistematis (QA), serta merangkai otomasi Python dan alur kerja AI yang terukur.",
       "about.label_name": "NAMA LENGKAP",
@@ -162,10 +166,10 @@
       "about.val_base": "Semarang & Kudus, Jawa Tengah (WFO / Hybrid / Remote)",
       "about.label_focus": "TARGET POSISI MAGANG (2027)",
       "about.val_focus": "Data / BI Analyst, Systems Analyst, Software QA, AI & Operasional Digital",
-      "quote.one": "SISTEM DULU. ALAT KEMUDIAN.",
+      "quote.one": "Sistem Dulu. Alat Kemudian.",
       "quote.one_sub": "Pahami alur bisnis dan validasi datanya sebelum menulis satu baris otomasi pun.",
       "numbers.eyebrow": "02 / ANGKA TERUKUR",
-      "numbers.title": "STATISTIK AKADEMIK<br>& PROYEK",
+      "numbers.title": "Statistik Akademik<br>& Proyek",
       "numbers.note": "Seluruh angka di bawah ini diambil langsung dari transkrip akademik, dataset yang telah diolah, sertifikat terverifikasi, dan repositori GitHub aktif.",
       "stat.gpa_label": "IPK KUMULATIF",
       "stat.gpa_det": "Skala 4,00 · IPS Sem 3: 3,68 · IPS Sem 4: 3,75",
@@ -178,20 +182,20 @@
       "stat.repos_label": "REPO GITHUB PUBLIK",
       "stat.repos_det": "github.com/E6nola · PHP, Python, Kotlin, Web",
       "comp.eyebrow": "03 / KOMPETENSI INTI",
-      "comp.title": "EMPAT PILAR EKSEKUSI",
+      "comp.title": "Empat Pilar Eksekusi",
       "comp.note": "Pilih kartu untuk melihat metode, perangkat, dan bukti proyeknya.",
-      "comp.c1_title": "ANALISIS & PERANCANGAN SISTEM",
+      "comp.c1_title": "Analisis & Perancangan Sistem",
       "comp.c1_desc": "Alur as-is vs to-be, pemodelan BPMN/UML/DFD, diagram Fishbone, dan matriks pengujian QA.",
-      "comp.c2_title": "REKAYASA WEB & BASIS DATA",
+      "comp.c2_title": "Rekayasa Web & Basis Data",
       "comp.c2_desc": "Arsitektur PHP 8 MVC, skema MySQL/SQLite, live search AJAX, integrasi REST API, dan UI responsif.",
-      "comp.c3_title": "TATA KELOLA SI, KEAMANAN & DATA",
+      "comp.c3_title": "Tata Kelola SI, Keamanan & Data",
       "comp.c3_desc": "Audit ISO/IEC 27001/27002, kontrol PDCA/ITSM, pembersihan data Python, K-Means & Apriori/FP-Growth.",
-      "comp.c4_title": "OTOMASI WORKFLOW AI",
+      "comp.c4_title": "Otomasi Workflow AI",
       "comp.c4_desc": "Penjadwal Python terotomatisasi, hub pengetahuan HTTP/MCP SQLite FTS5, dan pipeline kerja teraudit.",
-      "quote.two": "DATA BERSIH. LOGIKA JELAS.",
+      "quote.two": "Data Bersih. Logika Jelas.",
       "quote.two_sub": "AI mempercepat pengerjaan, sementara audit manusia memastikan setiap angka dan kasus tepi valid.",
       "time.eyebrow": "04 / KALENDER AKADEMIK & KARIER",
-      "time.title": "LINIMASA PENCAPAIAN",
+      "time.title": "Linimasa Pencapaian",
       "time.note": "Peta langkah terarah dari Semester 5 hingga magang industri dan kelulusan 3,5 tahun.",
       "time.t1_title": "UDINUS — S1 Sistem Informasi",
       "time.t1_desc": "Menempuh 85 SKS lulus (IPK 3,52) mencakup Analisis Sistem, SI Akuntansi, Basis Data, dan Pemrograman Web; 23 SKS berjalan di Semester 5.",
@@ -202,7 +206,7 @@
       "time.t4_title": "Target Lulus Semester 7",
       "time.t4_desc": "Menuntaskan sisa 36 SKS (termasuk konversi Kerja Praktik dan artikel Tugas Akhir) untuk lulus tepat 3,5 tahun (144+ SKS).",
       "proj.eyebrow": "05 / KARYA PILIHAN",
-      "proj.title": "PROYEK & REPOSITORI",
+      "proj.title": "Proyek & Repositori",
       "proj.f_all": "Semua",
       "proj.f_data": "Data & AI",
       "proj.f_sys": "Sistem & Bisnis",
@@ -210,7 +214,7 @@
       "proj.show_all": "Tampilkan Semua Proyek",
       "proj.show_less": "Tampilkan Ringkas",
       "cred.eyebrow": "06 / PENERBIT & KREDENSIAL",
-      "cred.title": "SERTIFIKAT TERVERIFIKASI",
+      "cred.title": "Sertifikat Terverifikasi",
       "cred.note": "8 Spesialisasi Profesional dan 56 sertifikat kursus terverifikasi melalui Coursera (Oktober 2026).",
       "cred.expand": "Buka Seluruh 64 Sertifikat Terverifikasi",
       "cred.collapse": "Tutup Daftar Sertifikat",
@@ -220,7 +224,7 @@
       "cert.mkt": "Pemasaran Digital (8)",
       "cert.ent": "Enterprise Data (5)",
       "cont.eyebrow": "07 / KONTAK & RESUME",
-      "cont.title": "PELUANG MAGANG<br>& UNDUH CV",
+      "cont.title": "Peluang Magang<br>& Unduh CV",
       "cont.lead": "Terbuka untuk kesempatan magang mulai Januari/Februari 2027 (WFO Semarang/Kudus, Hybrid, atau Remote) pada bidang Data/BI, Analisis Sistem, QA, maupun Operasional Digital & AI.",
       "cont.personal_email": "EMAIL PRIBADI",
       "cont.academic_email": "EMAIL KAMPUS",
@@ -635,6 +639,15 @@
     if (saved === "en" || saved === "id") currentLang = saved;
   } catch (e) {}
 
+  let userReducedMotion = false;
+  try {
+    userReducedMotion = localStorage.getItem("motion") === "reduced";
+  } catch (e) {}
+  if (userReducedMotion) {
+    document.documentElement.dataset.motion = "reduced";
+  }
+  const isMotionReduced = () => document.documentElement.dataset.motion === "reduced";
+
   let currentProjectFilter = "all";
   let showAllProjects = false;
   let currentCertCategory = "all";
@@ -739,6 +752,7 @@
       );
     }
 
+    syncMotionToggleButtons();
     renderProjects();
     renderSpecializations();
     renderCertList();
@@ -996,9 +1010,18 @@
     }
   }
 
+  function syncMotionToggleButtons() {
+    const reduced = isMotionReduced();
+    const text = reduced ? t("motion.off") : t("motion.on");
+    document.querySelectorAll(".motion-toggle-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(reduced));
+      btn.classList.toggle("is-static", reduced);
+      setButtonLabel(btn, text);
+    });
+  }
+
   function initMobileScroll() {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || (window.Stage && window.Stage.isActive())) return;
+    if (isMotionReduced() || (window.Stage && window.Stage.isActive())) return;
     destroyMobileScroll();
 
     if (typeof window.Lenis !== "undefined" && typeof window.gsap !== "undefined") {
@@ -1079,7 +1102,7 @@
 
   function runPreloader(onDone) {
     const preloader = document.getElementById("preloader");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = isMotionReduced();
     let seen = false;
     try {
       seen = sessionStorage.getItem("sh_intro") === "1";
@@ -1131,26 +1154,27 @@
   }
 
   function initScrollArchitecture() {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    document.addEventListener("stage:modechange", (e) => {
+      if (e.detail && e.detail.active) {
+        destroyMobileScroll();
+      } else if (!isMotionReduced()) {
+        initMobileScroll();
+      } else {
+        destroyMobileScroll();
+      }
+    });
+
+    if (isMotionReduced()) {
       if (window.Stage) window.Stage.destroy();
       destroyMobileScroll();
       return;
     }
 
-    if (window.Stage && window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches) {
+    if (window.Stage && window.matchMedia("(min-width: 1024px)").matches) {
       window.Stage.init();
     } else {
       initMobileScroll();
     }
-
-    document.addEventListener("stage:modechange", (e) => {
-      if (e.detail && e.detail.active) {
-        destroyMobileScroll();
-      } else {
-        initMobileScroll();
-      }
-    });
   }
 
   function navigateToSection(id) {
@@ -1184,6 +1208,27 @@
   function bindUI() {
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".motion-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextReduced = !isMotionReduced();
+        if (window.Stage && typeof window.Stage.setReducedMotion === "function") {
+          window.Stage.setReducedMotion(nextReduced);
+        } else {
+          if (nextReduced) document.documentElement.dataset.motion = "reduced";
+          else delete document.documentElement.dataset.motion;
+          try {
+            localStorage.setItem("motion", nextReduced ? "reduced" : "full");
+          } catch (e) {}
+        }
+        syncMotionToggleButtons();
+        if (nextReduced) {
+          destroyMobileScroll();
+        } else if (!window.Stage || !window.Stage.isActive()) {
+          initMobileScroll();
+        }
+      });
     });
 
     const chaptersToggle = document.getElementById("chapters-toggle");
