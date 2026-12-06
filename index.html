@@ -1,389 +1,525 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sultan Hafidz | Portofolio Sistem Informasi UDINUS</title>
-  <meta name="description" content="Portofolio Muhammad Sultan Hafidz Herawan, mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro. Analisis sistem, pengembangan web, otomasi, dan proses bisnis.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261021-v13">
+  <title>Sultan Herawan | Information Systems Portfolio</title>
+  <meta name="description" content="Portfolio of Muhammad Sultan Hafidz Herawan — Information Systems undergraduate at UDINUS Semarang focused on data analytics, systems analysis, QA, and Python workflow automation.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <script>
-    function getStoredTheme() {
-      try {
-        return localStorage.getItem('theme');
-      } catch (e) {
-        return null;
-      }
-    }
-    function getSystemTheme() {
-      try {
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      } catch (e) {
-        return 'light';
-      }
-    }
-    function updateThemeUI(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      var btn = document.getElementById('theme-toggle');
-      if (btn) {
-        var isDark = theme === 'dark';
-        var label = isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';
-        btn.setAttribute('aria-label', label);
-        btn.setAttribute('title', label);
-      }
-    }
-    function toggleTheme() {
-      var current = document.documentElement.getAttribute('data-theme') || getStoredTheme() || getSystemTheme();
-      var next = current === 'dark' ? 'light' : 'dark';
-      try {
-        localStorage.setItem('theme', next);
-      } catch (e) {}
-      updateThemeUI(next);
-    }
-    (function () {
-      var initialTheme = getStoredTheme() || getSystemTheme();
-      document.documentElement.setAttribute('data-theme', initialTheme);
-    })();
-  </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#isi">Langsung ke isi</a>
+  <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
 
-  <header class="site-header">
-    <div class="topbar">
-      <a class="brand" href="#">
-        <svg class="brand-logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#16213A"/>
-          <circle cx="32" cy="32" r="23" fill="none" stroke="#2B3A5A" stroke-width="2.2" stroke-dasharray="2.5 2"/>
-          <line x1="14" y1="14" x2="22.5" y2="22.5" stroke="#2147B8" stroke-width="2.6" stroke-linecap="round"/>
-          <line x1="50" y1="14" x2="41.5" y2="22.5" stroke="#2147B8" stroke-width="2.6" stroke-linecap="round"/>
-          <line x1="14" y1="50" x2="22.5" y2="41.5" stroke="#2147B8" stroke-width="2.6" stroke-linecap="round"/>
-          <line x1="50" y1="50" x2="41.5" y2="41.5" stroke="#2147B8" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="13" cy="13" r="3.4" fill="#F0B429"/>
-          <circle cx="51" cy="13" r="3.4" fill="#F0B429"/>
-          <circle cx="13" cy="51" r="3.4" fill="#F0B429"/>
-          <circle cx="51" cy="51" r="3.4" fill="#F0B429"/>
-          <circle cx="32" cy="32" r="13.5" fill="#1B2845" stroke="#FFFFFF" stroke-width="2"/>
-          <circle cx="32" cy="32" r="6" fill="none" stroke="#F0B429" stroke-width="2.8"/>
-        </svg>
-        <span>Sultan Hafidz</span>
-      </a>
-      <nav aria-label="Navigasi utama">
-        <a href="#keahlian">Keahlian</a>
-        <a href="#proyek">Proyek</a>
-        <a href="#sertifikasi">Sertifikasi</a>
-        <a href="#pendidikan">Pendidikan</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#kontak">Kontak</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Ganti mode tampilan" title="Ganti mode tampilan">
-          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  <!-- Fixed Top Navigation Chrome -->
+  <header class="site-header" id="site-header">
+    <a class="brand-tab" href="#hero" data-chapter="hero" aria-label="Sultan Herawan home">
+      <svg class="brand-monogram" viewBox="0 0 88 40" width="88" height="40" aria-hidden="true">
+        <text x="2" y="21" font-family="Anton, sans-serif" font-size="22" letter-spacing="0.5" fill="currentColor">SH</text>
+        <text x="32" y="21" font-family="Manrope, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#1d4ed8">UDINUS</text>
+        <text x="2" y="36" font-family="Anton, sans-serif" font-size="15" letter-spacing="1" fill="currentColor">HERAWAN</text>
+      </svg>
+    </a>
+
+    <div class="header-controls">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="id">ID</button>
+      </div>
+
+      <div class="chapters-wrap">
+        <button type="button" class="chapters-trigger" id="chapters-toggle" aria-expanded="false" aria-controls="chapters-menu">
+          <span data-i18n="nav.chapters">CHAPTERS</span>
+          <svg class="chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true">
+            <path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </button>
-      </nav>
-    </div>
-    <div class="scroll-progress-container" aria-hidden="true">
-      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+        <nav class="chapters-dropdown" id="chapters-menu" aria-label="Section chapters" hidden>
+          <a href="#hero" data-chapter="hero" data-i18n="chap.hero">01 / Hero</a>
+          <a href="#about" data-chapter="about" data-i18n="chap.about">02 / About</a>
+          <a href="#numbers" data-chapter="numbers" data-i18n="chap.numbers">03 / Numbers</a>
+          <a href="#competencies" data-chapter="competencies" data-i18n="chap.competencies">04 / Competencies</a>
+          <a href="#timeline" data-chapter="timeline" data-i18n="chap.timeline">05 / Timeline</a>
+          <a href="#projects" data-chapter="projects" data-i18n="chap.projects">06 / Projects</a>
+          <a href="#credentials" data-chapter="credentials" data-i18n="chap.credentials">07 / Credentials</a>
+          <a href="#contacts" data-chapter="contacts" data-i18n="chap.contacts">08 / Contacts &amp; CV</a>
+        </nav>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-drawer" aria-label="Open navigation menu">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
     </div>
   </header>
 
-  <main id="isi">
-    <!-- HERO: diagram konteks (gaya DFD) -->
-    <section class="hero">
-      <div class="hero-text">
-        <div class="hero-status">
-          <span class="status-dot"></span>
-          <span>Terbuka untuk Magang Industri &amp; Kolaborasi Sistem</span>
-        </div>
-        <h1>Mentransformasi Proses Bisnis Menjadi Arsitektur Sistem Informasi yang Terukur, Andal &amp; Siap Produksi.</h1>
-        <p class="lead">
-          Muhammad Sultan Hafidz Herawan — S1 Sistem Informasi, Fakultas Ilmu Komputer, Universitas Dian Nuswantoro (UDINUS) Semarang. Berfokus pada analisis sistem enterprise, rekayasa web modular, otomasi alur kerja, dan tata kelola data.
-        </p>
-        <p class="hint">Diagram konteks interaktif: Pilih entitas sistem di samping untuk mengeksplorasi portofolio proyek per domain.</p>
+  <!-- Full-screen Navigation Overlay Drawer -->
+  <div class="menu-drawer" id="menu-drawer" hidden aria-hidden="true">
+    <div class="menu-drawer-inner">
+      <div class="menu-drawer-top">
+        <span class="eyebrow-mark"><i class="sq"></i> <span data-i18n="drawer.kicker">NAVIGATION</span></span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close navigation menu">&times;</button>
       </div>
-
-      <figure class="ctx" aria-label="Diagram konteks bidang keahlian">
-        <svg class="ctx-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <line data-area="analisis" x1="18" y1="18" x2="50" y2="50"/>
-          <line data-area="web"      x1="82" y1="18" x2="50" y2="50"/>
-          <line data-area="bisnis"   x1="18" y1="82" x2="50" y2="50"/>
-          <line data-area="otomasi"  x1="82" y1="82" x2="50" y2="50"/>
-        </svg>
-
-        <button class="entity e-analisis" data-area="analisis" type="button">
-          <span class="entity-name">Analisis &amp; perancangan SI</span>
-          <span class="entity-count" data-count="analisis"></span>
-        </button>
-        <button class="entity e-web" data-area="web" type="button">
-          <span class="entity-name">Pengembangan web</span>
-          <span class="entity-count" data-count="web"></span>
-        </button>
-        <button class="entity e-bisnis" data-area="bisnis" type="button">
-          <span class="entity-name">Proses bisnis &amp; data</span>
-          <span class="entity-count" data-count="bisnis"></span>
-        </button>
-        <button class="entity e-otomasi" data-area="otomasi" type="button">
-          <span class="entity-name">Otomasi &amp; AI</span>
-          <span class="entity-count" data-count="otomasi"></span>
-        </button>
-
-        <span class="flow f-analisis" aria-hidden="true">kebutuhan sistem</span>
-        <span class="flow f-web" aria-hidden="true">arsitektur MVC</span>
-        <span class="flow f-bisnis" aria-hidden="true">proses ERP &amp; data</span>
-        <span class="flow f-otomasi" aria-hidden="true">pipeline Python</span>
-
-        <div class="process" aria-hidden="true">
-          <span class="process-id">0</span>
-          <span class="process-name">Sultan Hafidz</span>
-          <span class="process-sub">S1 Sistem Informasi</span>
-        </div>
-        <figcaption class="sr-only">Entitas arsitektur pusat, Sultan Hafidz, terhubung ke empat domain keahlian: analisis &amp; perancangan sistem enterprise, rekayasa perangkat lunak web, proses bisnis &amp; analitika data, serta otomasi pipeline &amp; AI.</figcaption>
-      </figure>
-    </section>
-
-    <!-- KEAHLIAN -->
-    <section id="keahlian" class="section">
-      <div class="section-head">
-        <h2>Kompetensi Inti</h2>
-        <p>Kapabilitas teknis dan analitis yang teruji melalui perancangan sistem enterprise, implementasi kode produksi, dan proyek rekayasa otomasi independen.</p>
-      </div>
-
-      <div class="skills">
-        <article class="skill" data-area="analisis">
-          <h3>Analisis &amp; Perancangan Sistem Enterprise</h3>
-          <p>Membedah dan merekayasa ulang proses bisnis (*business process reengineering*), mengidentifikasi *bottleneck* operasional, serta menyusun spesifikasi arsitektur sistem komprehensif dari fase konseptual hingga siap diimplementasikan.</p>
-          <ul class="chips">
-            <li>Business Process As-Is / To-Be</li><li>Root Cause Analysis (Fishbone)</li><li>Context Diagram &amp; DFD</li>
-            <li>Use Case &amp; Activity Modeling</li><li>Relational Data Modeling</li><li>Input/Output System Design</li>
-            <li>Design Thinking &amp; Prototyping</li><li>Heuristic UI Evaluation</li><li>Test Matrix &amp; White-Box Testing</li>
-          </ul>
-          <p class="courses">Dasar Teoretis: Analisis &amp; Perancangan SI (Terstruktur &amp; Berorientasi Objek), IMK, Pengujian &amp; Penjaminan Mutu Perangkat Lunak.</p>
-        </article>
-
-        <article class="skill" data-area="web">
-          <h3>Rekayasa Perangkat Lunak Web &amp; Basis Data</h3>
-          <p>Mengembangkan aplikasi web performan berbasis arsitektur MVC modular dengan custom router, manajemen sesi terenkripsi, optimasi query database relasional, dan integrasi API pihak ketiga.</p>
-          <ul class="chips">
-            <li>PHP 8 Native</li><li>MySQL / MariaDB</li><li>Arsitektur MVC Modular</li><li>Autentikasi &amp; Sesi Terproteksi</li>
-            <li>Media Pipeline &amp; Thumbnail</li><li>Asynchronous AJAX Live Search</li><li>Ekspor Multi-Format (XLSX &amp; PDF)</li>
-            <li>Semantic HTML &amp; Modern CSS</li><li>Bootstrap 5 Responsive</li><li>JavaScript DOM</li><li>Composer Dependency</li><li>Git &amp; GitHub Versioning</li>
-          </ul>
-          <p class="courses">Dasar Teoretis: Pemrograman Web Dasar, Pemrograman Web Lanjut, Algoritma &amp; Struktur Data.</p>
-        </article>
-
-        <article class="skill" data-area="bisnis">
-          <h3>Tata Kelola Sistem Enterprise, Keamanan &amp; Analitika Data</h3>
-          <p>Menyelaraskan teknologi informasi dengan tujuan strategis organisasi: perencanaan ERP/MRP terpadu, audit kepatuhan sistem informasi, manajemen risiko keamanan siber, serta pemodelan analitika prediktif berbasis CRISP-DM.</p>
-          <ul class="chips">
-            <li>Enterprise Resource Planning (ERP/MRP)</li><li>Pemodelan Semantik REA</li><li>Audit Sistem Informasi</li><li>Siklus Mutu PDCA &amp; ITSM</li>
-            <li>Strategic Digital Transformation</li><li>Subnetting VLSM &amp; OSI Reference</li><li>Metodologi CRISP-DM</li>
-            <li>Regresi &amp; Decision Tree</li><li>K-Nearest Neighbors (KNN)</li><li>Klastering K-Means &amp; Asosiasi Apriori</li>
-          </ul>
-          <p class="courses">Dasar Teoretis: Perencanaan Sumber Daya Perusahaan (ERP), SIA, Audit SI, Tata Kelola TI, Infrastruktur Jaringan, Keamanan Informasi, Penambangan Data, SPK.</p>
-        </article>
-
-        <article class="skill" data-area="otomasi">
-          <h3>Otomasi Pipeline &amp; Ekosistem Agen AI</h3>
-          <p>Mengeliminasi inefisiensi operasional dan pekerjaan repetitif melalui perancangan *headless browser automation* (Python &amp; Playwright), terintegrasi dengan proteksi kriptografis tingkat OS serta akselerasi agen cerdas.</p>
-          <ul class="chips">
-            <li>Python Automation</li><li>Playwright Headless Engine</li><li>RESTful API Consumption</li><li>Discord Webhook &amp; Bot Daemon</li>
-            <li>Automated Multi-Format Text Extraction</li><li>Enkripsi Kredensial Windows DPAPI</li><li>Autonomous AI Agents Pipeline</li>
-          </ul>
-          <p class="courses">Dasar Teoretis: Kecerdasan Buatan (AI), Rekayasa Otomasi Proses, Sistem Pendukung Keputusan.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- PROYEK -->
-    <section id="proyek" class="section">
-      <div class="section-head">
-        <h2>Portofolio Proyek Rekayasa</h2>
-        <p>Dokumentasi implementasi sistem terpilih yang merefleksikan standar rekayasa perangkat lunak, ketelitian arsitektural, dan penyelesaian masalah end-to-end.</p>
-      </div>
-
-      <div class="filters" role="group" aria-label="Saring proyek per bidang">
-        <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
-        <button type="button" data-filter="analisis" aria-pressed="false">Analisis &amp; Perancangan</button>
-        <button type="button" data-filter="web" aria-pressed="false">Rekayasa Web</button>
-        <button type="button" data-filter="bisnis" aria-pressed="false">Tata Kelola &amp; Data</button>
-        <button type="button" data-filter="otomasi" aria-pressed="false">Otomasi Pipeline &amp; AI</button>
-      </div>
-      <p class="filter-status" aria-live="polite"></p>
-
-      <div id="project-grid-wrapper" class="project-grid-wrapper">
-        <div id="project-list" class="projects"></div>
-      </div>
-
-      <div class="project-more-action">
-        <button id="project-toggle-more" class="project-more-btn" type="button" aria-expanded="false">
-          <span class="project-more-text">Tampilkan Seluruh 16 Proyek</span>
-          <svg class="project-more-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- SERTIFIKASI -->
-    <section id="sertifikasi" class="section certs-section">
-      <div class="section-head">
-        <h2>Kredensial &amp; Sertifikasi Profesional</h2>
-        <p>64 sertifikat profesional terverifikasi dari institusi global melalui Coursera, mencakup 8 program Spesialisasi tingkat lanjut dalam analitika data &amp; AI, audit sistem informasi, keamanan siber, arsitektur enterprise, dan pemasaran digital.</p>
-      </div>
-
-      <!-- 8 Spesialisasi Utama -->
-      <div class="spec-block">
-        <h3 class="spec-heading">Spesialisasi Profesional Terakreditasi (8)</h3>
-        <div id="spec-list" class="spec-grid"></div>
-      </div>
-
-      <!-- Filter & Seluruh Sertifikat -->
-      <div class="all-certs-block">
-        <div class="certs-toolbar">
-          <h3 class="spec-heading">Repositori Sertifikasi Terverifikasi (64)</h3>
-          <div class="cert-filters" role="group" aria-label="Saring sertifikat per kategori">
-            <button type="button" data-cert-filter="semua" aria-pressed="true">Semua (64)</button>
-            <button type="button" data-cert-filter="spesialisasi" aria-pressed="false">Spesialisasi (8)</button>
-            <button type="button" data-cert-filter="data" aria-pressed="false">Data &amp; AI (35)</button>
-            <button type="button" data-cert-filter="keamanan" aria-pressed="false">Keamanan &amp; Audit (16)</button>
-            <button type="button" data-cert-filter="enterprise" aria-pressed="false">Enterprise (5)</button>
-            <button type="button" data-cert-filter="marketing" aria-pressed="false">Pemasaran Digital (8)</button>
+      <div class="menu-drawer-grid">
+        <nav class="drawer-links" aria-label="Full navigation">
+          <a href="#hero" data-chapter="hero"><span class="idx">01</span><span data-i18n="chap.hero_plain">Home</span></a>
+          <a href="#about" data-chapter="about"><span class="idx">02</span><span data-i18n="chap.about_plain">About Sultan</span></a>
+          <a href="#numbers" data-chapter="numbers"><span class="idx">03</span><span data-i18n="chap.numbers_plain">Academic &amp; Data Numbers</span></a>
+          <a href="#competencies" data-chapter="competencies"><span class="idx">04</span><span data-i18n="chap.competencies_plain">Core Competencies</span></a>
+          <a href="#timeline" data-chapter="timeline"><span class="idx">05</span><span data-i18n="chap.timeline_plain">Timeline</span></a>
+          <a href="#projects" data-chapter="projects"><span class="idx">06</span><span data-i18n="chap.projects_plain">Selected Projects</span></a>
+          <a href="#credentials" data-chapter="credentials"><span class="idx">07</span><span data-i18n="chap.credentials_plain">Certifications (64)</span></a>
+          <a href="#contacts" data-chapter="contacts"><span class="idx">08</span><span data-i18n="chap.contacts_plain">Contacts &amp; CV Downloads</span></a>
+        </nav>
+        <div class="drawer-meta">
+          <p class="drawer-bio" data-i18n="drawer.bio">Fifth-semester Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang. Available for internship starting Jan/Feb 2027.</p>
+          <div class="drawer-actions">
+            <a class="pill-btn pill-btn--blue" href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" target="_blank" rel="noopener" data-i18n="cta.download_cv">Download CV</a>
+            <a class="pill-btn pill-btn--outline-light" href="https://github.com/E6nola" target="_blank" rel="noopener">GitHub (@E6nola)</a>
           </div>
         </div>
-        <p class="cert-filter-status" aria-live="polite"></p>
-
-        <div id="cert-grid-wrapper" class="cert-grid-wrapper is-collapsed">
-          <div id="cert-list" class="cert-grid"></div>
-          <div class="cert-grid-fade" aria-hidden="true"></div>
-        </div>
-
-        <div class="cert-more-action">
-          <button id="cert-toggle-more" class="cert-more-btn" type="button" aria-expanded="false">
-            <span class="cert-more-text">Tampilkan Semua 64 Sertifikat</span>
-            <svg class="cert-more-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-        </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- PENDIDIKAN -->
-    <section id="pendidikan" class="section edu">
-      <div class="section-head">
-        <h2>Latar Belakang Akademis</h2>
-      </div>
-      <div class="edu-body">
-        <div>
-          <h3>Universitas Dian Nuswantoro (UDINUS)</h3>
-          <p>Sarjana (S1) Sistem Informasi, Fakultas Ilmu Komputer. Angkatan 2024 (Semester 5 aktif).</p>
-        </div>
-        <p class="edu-now">
-          Fokus kurikulum semester berjalan: Audit Sistem Informasi, Keamanan Sistem Informasi, Kecerdasan Buatan &amp; Machine Learning, Penambangan Data (Data Mining), Sistem Pendukung Keputusan (DSS), Implementasi &amp; Pengujian Perangkat Lunak, serta Sistem Informasi Akuntansi (SIA).
-        </p>
-      </div>
-    </section>
+  <!-- Fixed Bottom-Right Chamfered CTA (Leclerc signature motif) -->
+  <a class="floating-cta" href="#contacts" data-chapter="contacts" id="floating-cta">
+    <svg class="cta-cross" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+    <span data-i18n="cta.download_cv">Download CV</span>
+  </a>
 
-    <!-- TENTANG SAYA -->
-    <section id="tentang" class="section about-section">
-      <div class="section-head">
-        <h2>Tentang Saya</h2>
-        <p>Prinsip rekayasa, dedikasi riset teknologi komputasi, serta etos ketekunan dalam memecahkan masalah berskala kompleks.</p>
-      </div>
+  <!-- Main Story Track (Horizontal Pin on Desktop >=1024px, Vertical Stack <1024px) -->
+  <main id="story-viewport">
+    <div id="story-track">
 
-      <div class="about-grid">
-        <article class="about-card">
-          <div class="about-card-head">
-            <span class="about-badge">Hardware &amp; Silicon Architecture</span>
-            <h3>Semikonduktor, Efisiensi Termal &amp; Local AI Compute</h3>
+      <!-- 01. HERO -->
+      <section id="hero" class="panel panel--hero" data-section="hero">
+        <div class="hero-frame">
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="hero-backdrop-type" aria-hidden="true">SULTAN HERAWAN</div>
+
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="hero.eyebrow">PORTFOLIO · UDINUS SEMARANG</span></div>
+              <h1 class="hero-title">SULTAN<br>HERAWAN</h1>
+              <p class="hero-role" data-i18n="hero.role">Information Systems student · Data &amp; AI workflow automation</p>
+              <div class="hero-meta-row">
+                <span class="meta-chip" data-i18n="hero.avail">Internship Ready · Jan/Feb 2027</span>
+                <span class="meta-chip" data-i18n="hero.gpa">GPA 3.52 / 4.00 · Sem 5</span>
+              </div>
+              <div class="hero-actions">
+                <a class="pill-btn pill-btn--blue" href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" target="_blank" rel="noopener" data-i18n="cta.download_cv">Download CV</a>
+                <a class="pill-btn pill-btn--ghost" href="#projects" data-chapter="projects" data-i18n="hero.explore_projects">Explore Projects &rarr;</a>
+              </div>
+            </div>
+
+            <div class="hero-portrait-wrap">
+              <div class="hero-portrait-panel"></div>
+              <img
+                src="assets/img/sultan_cutout_web.webp"
+                alt="Muhammad Sultan Hafidz Herawan in UDINUS jacket"
+                class="hero-portrait"
+                width="1063"
+                height="1600"
+                fetchpriority="high"
+              >
+            </div>
           </div>
-          <p>
-            Mengikuti evolusi ekosistem semikonduktor global (NVIDIA, AMD, Intel, Qualcomm Snapdragon, MediaTek) secara mendalam sejak era perakitan PC 2019. Terbiasa menganalisis metrik benchmark performa komputasi, rasio efisiensi daya (*performance-per-watt*), dinamika kurva termal, optimasi voltase (*undervolting*), hingga evaluasi kelayakan arsitektur hardware untuk beban kerja *local LLM inference*.
-          </p>
-          <ul class="chips">
-            <li>NVIDIA · AMD · Intel</li>
-            <li>Snapdragon &amp; MediaTek</li>
-            <li>Local LLM Inference</li>
-            <li>Architecture Benchmarks</li>
-            <li>Thermals &amp; Undervolting</li>
-          </ul>
-        </article>
 
-        <article class="about-card">
-          <div class="about-card-head">
-            <span class="about-badge">Metodologi &amp; Pengambilan Keputusan</span>
-            <h3>Riset Komparatif Multi-Variabel &amp; Ketenangan Eksekusi</h3>
+          <div class="scroll-cue" aria-hidden="true">
+            <span data-i18n="hero.scroll">SCROLL TO EXPLORE</span>
+            <span class="scroll-cue-line"></span>
           </div>
-          <p>
-            Menerapkan tata kelola keputusan berbasis data (*data-driven rigor*) tanpa kompromi. Terbiasa melakukan riset komparatif multi-variabel (analisis menyeluruh dari opsi A ke B hingga Z) dan membedah evaluasi teknis secara komprehensif sebelum menetapkan arsitektur solusi. Memiliki etos kerja tenang (*level-headed*), resisten terhadap kepanikan situasi kritis, serta menjaga komunikasi asertif terstruktur yang berorientasi langsung pada efisiensi penyelesaian masalah.
-          </p>
-          <ul class="chips">
-            <li>Data-Driven Decision Making</li>
-            <li>Multi-Variable Trade-off</li>
-            <li>Composed Under Pressure</li>
-            <li>Komunikasi Asertif</li>
-            <li>Sustainable Productivity</li>
-          </ul>
-        </article>
+        </div>
+      </section>
 
-        <article class="about-card">
-          <div class="about-card-head">
-            <span class="about-badge">Karakter &amp; Problem Solving</span>
-            <h3>High Tenacity, Pattern Recognition &amp; Tuntas 100%</h3>
+      <!-- 02. ABOUT ("The Man") -->
+      <section id="about" class="panel panel--about" data-section="about">
+        <div class="panel-inner about-grid">
+          <div class="about-left">
+            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="about.eyebrow">01 / ABOUT</span></div>
+            <h2 class="section-display" data-i18n="about.title">SYSTEMS THINKER.<br>PRACTICAL BUILDER.</h2>
+            <p class="lead-text" data-i18n="about.lead">
+              Muhammad Sultan Hafidz Herawan is a fifth-semester Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS), Faculty of Smart Technology (FTC), Semarang.
+            </p>
+            <p class="body-text" data-i18n="about.body">
+              Rather than claiming to be a lone hardcore systems programmer, his strength sits at the intersection of Information Systems: reading business processes clearly, auditing messy datasets, testing software behavior systematically, and orchestrating Python &amp; AI workflows to eliminate repetitive work.
+            </p>
           </div>
-          <p>
-            Memiliki daya juang mental tinggi (*high grit*) dan ketajaman mengenali pola rumit yang terasah sejak dini melalui deduksi teka-teki logika dan analisis narasi mendalam. Rekam jejak ketekunan terbukti melalui penuntasan tantangan bertingkat kesulitan ekstrem (*soulslike: Sekiro: Shadows Die Twice, Lies of P*) hingga pencapaian 100% tuntas (*100% completionist &amp; endgame clears pada open-world RPG: Genshin Impact, Wuthering Waves*). Membentuk mentalitas pantang menyerah dan integritas eksekusi dalam menuntaskan setiap tantangan teknis hingga tuntas sempurna.
-          </p>
-          <ul class="chips">
-            <li>High Grit &amp; Tenacity</li>
-            <li>Complex Pattern Recognition</li>
-            <li>100% Completionist Mindset</li>
-            <li>Endgame Problem Solving</li>
-            <li>Deep Narrative Synthesis</li>
-          </ul>
-        </article>
-      </div>
-    </section>
 
-    <!-- KONTAK -->
-    <section id="kontak" class="section contact">
-      <h2>Inisiasi Kerja Sama &amp; Kolaborasi</h2>
-      <p>Terbuka untuk peluang magang korporat (*corporate internship*), proyek rekayasa sistem enterprise, maupun kolaborasi pengembangan solusi digital profesional.</p>
-      <div class="contact-links">
-        <a class="btn" href="https://github.com/E6nola" target="_blank" rel="noopener">Eksplorasi Repositori GitHub ↗</a>
-        <!-- Tambahkan kontak lain di sini, contoh:
-        <a class="btn btn-ghost" href="mailto:email@kamu.com">Kirim email</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/username" target="_blank" rel="noopener">LinkedIn</a>
-        -->
-      </div>
-    </section>
+          <div class="about-right">
+            <div class="info-table">
+              <div class="info-row">
+                <span class="info-label" data-i18n="about.label_name">FULL NAME</span>
+                <span class="info-value">Muhammad Sultan Hafidz Herawan</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label" data-i18n="about.label_campus">UNIVERSITY &amp; PROGRAM</span>
+                <span class="info-value" data-i18n="about.val_campus">S1 Information Systems · FTC · UDINUS (NIM A12.2024.07163)</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label" data-i18n="about.label_base">BASE &amp; MOBILITY</span>
+                <span class="info-value" data-i18n="about.val_base">Semarang &amp; Kudus, Central Java (WFO / Hybrid / Remote)</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label" data-i18n="about.label_focus">TARGET ROLES (2027)</span>
+                <span class="info-value" data-i18n="about.val_focus">Data / BI Analyst, Systems Analyst, Software QA, AI &amp; Digital Ops</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. QUOTE INTERSTITIAL 1 -->
+      <section id="quote-1" class="panel panel--quote" data-section="quote-1" aria-label="Editorial statement">
+        <div class="quote-sweep">
+          <p class="quote-giant" data-i18n="quote.one">SYSTEMS FIRST. TOOLS SECOND.</p>
+          <span class="quote-sub" data-i18n="quote.one_sub">Understand the business flow and verify the data before writing a single line of automation.</span>
+        </div>
+      </section>
+
+      <!-- 04. NUMBERS ("Standings") -->
+      <section id="numbers" class="panel panel--numbers" data-section="numbers">
+        <div class="panel-inner">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="numbers.eyebrow">02 / MEASURED NUMBERS</span></div>
+              <h2 class="section-display" data-i18n="numbers.title">ACADEMIC &amp;<br>WORK STATS</h2>
+            </div>
+            <p class="section-note" data-i18n="numbers.note">Every figure below comes directly from academic transcripts, completed datasets, verified certificates, and live GitHub repositories.</p>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label" data-i18n="stat.gpa_label">CUMULATIVE GPA</span>
+              <strong class="stat-num">3.52</strong>
+              <span class="stat-detail" data-i18n="stat.gpa_det">Out of 4.00 · Sem 3: 3.68 · Sem 4: 3.75</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label" data-i18n="stat.sks_label">CREDITS COMPLETED</span>
+              <strong class="stat-num">85</strong>
+              <span class="stat-detail" data-i18n="stat.sks_det">23 in progress · 108 SKS projected Jan 2027</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label" data-i18n="stat.certs_label">COURSERA CREDENTIALS</span>
+              <strong class="stat-num">8 / 64</strong>
+              <span class="stat-detail" data-i18n="stat.certs_det">8 Specializations · 56 Course Certificates (Oct 2026)</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label" data-i18n="stat.rows_label">RETAIL ROWS AUDITED</span>
+              <strong class="stat-num">541,909</strong>
+              <span class="stat-detail" data-i18n="stat.rows_det">397,884 clean rows · 4,275 RFM customer profiles</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label" data-i18n="stat.repos_label">PUBLIC GITHUB REPOS</span>
+              <strong class="stat-num">23</strong>
+              <span class="stat-detail" data-i18n="stat.repos_det">github.com/E6nola · PHP, Python, Kotlin, Web</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. 4 COMPETENCY CARDS (Leclerc 4-card stagger + overlay detail) -->
+      <section id="competencies" class="panel panel--competencies" data-section="competencies">
+        <div class="panel-inner">
+          <div class="section-head section-head--compact">
+            <div>
+              <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="comp.eyebrow">03 / CORE COMPETENCIES</span></div>
+              <h2 class="section-display" data-i18n="comp.title">FOUR PILLARS OF EXECUTION</h2>
+            </div>
+            <p class="section-note" data-i18n="comp.note">Select any card to inspect tools, methods, and concrete evidence.</p>
+          </div>
+
+          <div class="comp-cards" id="comp-cards">
+            <button type="button" class="comp-card comp-card--1" data-comp="systems">
+              <div class="comp-media">
+                <img src="assets/mahar-usecase.jpg" alt="Use case diagram modeling" loading="lazy">
+              </div>
+              <div class="comp-body">
+                <div class="comp-head-row">
+                  <h3 data-i18n="comp.c1_title">SYSTEMS ANALYSIS &amp; DESIGN</h3>
+                  <span class="comp-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <p data-i18n="comp.c1_desc">As-is vs to-be workflows, BPMN/UML/DFD modeling, Fishbone root-cause analysis, and Software QA test matrices.</p>
+              </div>
+            </button>
+
+            <button type="button" class="comp-card comp-card--2" data-comp="web">
+              <div class="comp-media">
+                <img src="assets/mahar-menu.jpg" alt="Web MVC catalog and database interface" loading="lazy">
+              </div>
+              <div class="comp-body">
+                <div class="comp-head-row">
+                  <h3 data-i18n="comp.c2_title">WEB &amp; DATABASES</h3>
+                  <span class="comp-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <p data-i18n="comp.c2_desc">Structured PHP 8 MVC routing, MySQL/SQLite schemas, AJAX live search, REST API integration, and responsive interfaces.</p>
+              </div>
+            </button>
+
+            <button type="button" class="comp-card comp-card--3" data-comp="governance">
+              <div class="comp-media">
+                <img src="assets/erp-tobe.jpg" alt="Enterprise ERP to-be architecture" loading="lazy">
+              </div>
+              <div class="comp-body">
+                <div class="comp-head-row">
+                  <h3 data-i18n="comp.c3_title">IS GOVERNANCE, SECURITY &amp; DATA</h3>
+                  <span class="comp-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <p data-i18n="comp.c3_desc">ISO/IEC 27001/27002 audit, PDCA/ITSM controls, Python data cleaning, K-Means &amp; Apriori/FP-Growth analytics.</p>
+              </div>
+            </button>
+
+            <button type="button" class="comp-card comp-card--4" data-comp="ai">
+              <div class="comp-media">
+                <img src="assets/mahar-dfd0.jpg" alt="Data flow diagram for automated systems" loading="lazy">
+              </div>
+              <div class="comp-body">
+                <div class="comp-head-row">
+                  <h3 data-i18n="comp.c4_title">AI WORKFLOW AUTOMATION</h3>
+                  <span class="comp-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <p data-i18n="comp.c4_desc">Scheduled Python scrapers, HTTP/MCP knowledge hubs with SQLite FTS5, and audited AI-assisted task pipelines.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. QUOTE INTERSTITIAL 2 -->
+      <section id="quote-2" class="panel panel--quote" data-section="quote-2" aria-label="Editorial statement">
+        <div class="quote-sweep">
+          <p class="quote-giant" data-i18n="quote.two">CLEAN DATA. CLEAR LOGIC.</p>
+          <span class="quote-sub" data-i18n="quote.two_sub">AI accelerates execution, while human audit guarantees every number and edge case holds up.</span>
+        </div>
+      </section>
+
+      <!-- 07. TIMELINE ("Calendar") -->
+      <section id="timeline" class="panel panel--timeline" data-section="timeline">
+        <div class="panel-inner">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="time.eyebrow">04 / ACADEMIC &amp; CAREER CALENDAR</span></div>
+              <h2 class="section-display" data-i18n="time.title">MILESTONE TRACK</h2>
+            </div>
+            <p class="section-note" data-i18n="time.note">Targeted progression from Semester 5 coursework to internship and 3.5-year graduation.</p>
+          </div>
+
+          <div class="timeline-track">
+            <article class="time-node">
+              <span class="time-date">2024 – PRESENT</span>
+              <h3 data-i18n="time.t1_title">UDINUS — S1 Information Systems</h3>
+              <p data-i18n="time.t1_desc">Completed 85 credits (GPA 3.52) across Systems Analysis, Accounting IS, Database Engineering, and Web Programming; 23 credits active in Semester 5.</p>
+            </article>
+            <article class="time-node">
+              <span class="time-date">OCTOBER 2026</span>
+              <h3 data-i18n="time.t2_title">8 Coursera Specializations</h3>
+              <p data-i18n="time.t2_desc">Completed 56 verified courses across IBM BI Analyst, Google Data Analytics, Applied Data Science, Data Mining (UIUC), CISA, CISSP, SkillUp Governance, and Google Digital Marketing.</p>
+            </article>
+            <article class="time-node is-highlight">
+              <span class="time-date">JAN – FEB 2027</span>
+              <h3 data-i18n="time.t3_title">Internship Target Window</h3>
+              <p data-i18n="time.t3_desc">Ready to join industry teams (WFO Semarang/Kudus, Hybrid, or Remote, 1–3 months) in Data/BI, Systems/Business Analysis, QA, or AI &amp; Digital Ops.</p>
+            </article>
+            <article class="time-node">
+              <span class="time-date">JANUARY 2028</span>
+              <h3 data-i18n="time.t4_title">Semester 7 Graduation Target</h3>
+              <p data-i18n="time.t4_desc">Completing remaining 36 credits (including Kerja Praktik conversion and final thesis article) to graduate in 3.5 years (144+ SKS).</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. PROJECTS ("News") -->
+      <section id="projects" class="panel panel--projects" data-section="projects">
+        <div class="panel-inner">
+          <div class="section-head section-head--row">
+            <div>
+              <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="proj.eyebrow">05 / SELECTED WORK</span></div>
+              <h2 class="section-display" data-i18n="proj.title">PROJECTS &amp; REPOSITORIES</h2>
+            </div>
+            <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects">
+              <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="proj.f_all">All</button>
+              <button type="button" class="filter-chip" data-filter="data" data-i18n="proj.f_data">Data &amp; AI</button>
+              <button type="button" class="filter-chip" data-filter="systems" data-i18n="proj.f_sys">Systems &amp; Business</button>
+              <button type="button" class="filter-chip" data-filter="web" data-i18n="proj.f_web">Web &amp; Live Demos</button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+
+          <div class="projects-footer">
+            <button type="button" class="pill-btn pill-btn--outline-dark" id="toggle-all-projects" data-i18n="proj.show_all">Show All Projects</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. CREDENTIALS ("Partners") -->
+      <section id="credentials" class="panel panel--credentials" data-section="credentials">
+        <div class="panel-inner">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="cred.eyebrow">06 / ISSUERS &amp; CREDENTIALS</span></div>
+              <h2 class="section-display" data-i18n="cred.title">VERIFIED CERTIFICATES</h2>
+            </div>
+            <p class="section-note" data-i18n="cred.note">8 Professional Specializations and 56 verified course credentials completed via Coursera (October 2026).</p>
+          </div>
+
+          <div class="issuer-wall" aria-label="Issuing organizations">
+            <span class="issuer-wordmark">IBM</span>
+            <span class="issuer-wordmark">Google</span>
+            <span class="issuer-wordmark">University of Illinois</span>
+            <span class="issuer-wordmark">Packt</span>
+            <span class="issuer-wordmark">Infosec</span>
+            <span class="issuer-wordmark">SkillUp</span>
+          </div>
+
+          <div class="spec-grid" id="spec-grid"></div>
+
+          <div class="cert-controls">
+            <button type="button" class="pill-btn pill-btn--outline-dark" id="toggle-all-certs" aria-expanded="false">
+              <span data-i18n="cred.expand">Browse All 64 Verified Certificates</span>
+            </button>
+          </div>
+
+          <div class="cert-drawer" id="cert-drawer" hidden>
+            <div class="cert-drawer-bar">
+              <div class="filter-bar" id="cert-filters" role="group" aria-label="Filter certificates">
+                <button type="button" class="filter-chip is-active" data-cat="all" data-i18n="cert.all">All (64)</button>
+                <button type="button" class="filter-chip" data-cat="data" data-i18n="cert.data">Data &amp; BI (35)</button>
+                <button type="button" class="filter-chip" data-cat="keamanan" data-i18n="cert.sec">Security &amp; Audit (16)</button>
+                <button type="button" class="filter-chip" data-cat="marketing" data-i18n="cert.mkt">Digital Marketing (8)</button>
+                <button type="button" class="filter-chip" data-cat="enterprise" data-i18n="cert.ent">Enterprise Data (5)</button>
+              </div>
+              <input type="search" id="cert-search" class="cert-search" placeholder="Search certificate title or issuer..." aria-label="Search certificates">
+            </div>
+            <div class="cert-list" id="cert-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. CONTACTS & CV DOWNLOADS -->
+      <section id="contacts" class="panel panel--contacts" data-section="contacts">
+        <div class="panel-inner contacts-grid">
+          <div class="contacts-left">
+            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="cont.eyebrow">07 / CONTACTS &amp; RESUME</span></div>
+            <h2 class="section-display" data-i18n="cont.title">INTERNSHIP INQUIRIES<br>&amp; CV DOWNLOADS</h2>
+            <p class="lead-text" data-i18n="cont.lead">
+              Open for January/February 2027 internship opportunities (WFO Semarang/Kudus, Hybrid, or Remote) in Data/BI, Systems Analysis, QA, or AI &amp; Digital Operations.
+            </p>
+            <div class="contact-links">
+              <a class="contact-item" href="mailto:sultan.hafidz@gmail.com">
+                <span class="c-label" data-i18n="cont.personal_email">PERSONAL EMAIL</span>
+                <span class="c-val">sultan.hafidz@gmail.com</span>
+              </a>
+              <a class="contact-item" href="mailto:112202407163@mhs.dinus.ac.id">
+                <span class="c-label" data-i18n="cont.academic_email">ACADEMIC EMAIL</span>
+                <span class="c-val">112202407163@mhs.dinus.ac.id</span>
+              </a>
+              <a class="contact-item" href="https://github.com/E6nola" target="_blank" rel="noopener">
+                <span class="c-label">GITHUB</span>
+                <span class="c-val">github.com/E6nola</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contacts-right">
+            <div class="cv-box">
+              <span class="cv-box-label" data-i18n="cont.cv_box_title">ATS-READY RESUME PDFS (UPDATED DEC 2026)</span>
+              <div class="cv-links">
+                <a class="cv-link" href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" target="_blank" rel="noopener">
+                  <span><strong>CV — English (Classic ATS)</strong><small>1 page · Monochrome PDF</small></span>
+                  <span>&darr; PDF</span>
+                </a>
+                <a class="cv-link" href="assets/cv/CV_Sultan_Herawan_EN_sb2nov.pdf" target="_blank" rel="noopener">
+                  <span><strong>CV — English (Jake's / sb2nov)</strong><small>1 page · Engineering ATS</small></span>
+                  <span>&darr; PDF</span>
+                </a>
+                <a class="cv-link" href="assets/cv/CV_Sultan_Herawan_ID_classic.pdf" target="_blank" rel="noopener">
+                  <span><strong>CV — Bahasa Indonesia (ATS)</strong><small>1 halaman · Monokrom</small></span>
+                  <span>&darr; PDF</span>
+                </a>
+                <a class="cv-link" href="assets/cv/CV_Sultan_Herawan_ID_classic_foto.pdf" target="_blank" rel="noopener">
+                  <span><strong>CV — Bahasa Indonesia + Pas Foto 3x4</strong><small>1 halaman · Siap HRD lokal</small></span>
+                  <span>&darr; PDF</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. FOOTER (Matches reference dark footer) -->
+      <footer id="footer" class="panel panel--footer" data-section="footer">
+        <div class="footer-inner">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <div class="footer-wordmark">SULTAN<br>HERAWAN</div>
+              <p class="footer-tag" data-i18n="footer.tag">Information Systems Undergraduate · UDINUS Semarang · NIM A12.2024.07163</p>
+            </div>
+            <div class="footer-cols">
+              <div class="footer-col">
+                <span class="footer-col-title" data-i18n="footer.sections">SECTIONS</span>
+                <a href="#hero" data-chapter="hero" data-i18n="chap.hero_plain">Home</a>
+                <a href="#about" data-chapter="about" data-i18n="chap.about_plain">About</a>
+                <a href="#numbers" data-chapter="numbers" data-i18n="chap.numbers_plain">Numbers</a>
+                <a href="#competencies" data-chapter="competencies" data-i18n="chap.competencies_plain">Competencies</a>
+              </div>
+              <div class="footer-col">
+                <span class="footer-col-title" data-i18n="footer.work">WORK &amp; DOCS</span>
+                <a href="#timeline" data-chapter="timeline" data-i18n="chap.timeline_plain">Timeline</a>
+                <a href="#projects" data-chapter="projects" data-i18n="chap.projects_plain">Projects</a>
+                <a href="#credentials" data-chapter="credentials" data-i18n="chap.credentials_plain">Certifications</a>
+                <a href="#contacts" data-chapter="contacts" data-i18n="chap.contacts_plain">Contacts &amp; CV</a>
+              </div>
+              <div class="footer-col">
+                <span class="footer-col-title" data-i18n="footer.links">LINKS</span>
+                <a href="https://github.com/E6nola" target="_blank" rel="noopener">GitHub</a>
+                <a href="mailto:sultan.hafidz@gmail.com">sultan.hafidz@gmail.com</a>
+                <a href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" target="_blank" rel="noopener">CV (EN)</a>
+                <a href="assets/cv/CV_Sultan_Herawan_ID_classic.pdf" target="_blank" rel="noopener">CV (ID)</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <div class="footer-lang">
+              <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+              <span class="lang-sep">/</span>
+              <button type="button" class="lang-btn" data-lang="id">ID</button>
+            </div>
+            <p class="footer-copy" data-i18n="footer.copy">&copy; 2026 Muhammad Sultan Hafidz Herawan &mdash; Static Portfolio on GitHub Pages</p>
+          </div>
+        </div>
+      </footer>
+
+    </div>
   </main>
 
-  <footer class="footer">
-    <p>© 2026 Muhammad Sultan Hafidz Herawan</p>
-    <p>Sistem Informasi, UDINUS Semarang</p>
-  </footer>
+  <!-- Modal / Overlay for Competency Details & Project Galleries -->
+  <div class="detail-modal" id="detail-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="detail-modal-backdrop" id="modal-backdrop"></div>
+    <div class="detail-modal-box">
+      <div class="detail-modal-head">
+        <span class="eyebrow-mark"><i class="sq"></i> <span id="modal-eyebrow">DETAIL</span></span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-summary" id="modal-summary"></p>
+      <ul class="modal-points" id="modal-points"></ul>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div class="modal-gallery" id="modal-gallery"></div>
+      <div class="modal-links" id="modal-links"></div>
+    </div>
+  </div>
 
-  <button id="back-to-top" class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
-  </button>
-
-  <script src="script.js?v=20261021-v13"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/data/certificates.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
