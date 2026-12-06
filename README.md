@@ -5,19 +5,20 @@ Static portfolio website of **Muhammad Sultan Hafidz Herawan** (`A12.2024.07163`
 Live URL: `https://e6nola.github.io/portfolio/`
 
 ## Structure
-- `index.html`, `styles.css`, `script.js` — Bilingual (`EN` / `ID`) editorial horizontal-story portfolio (desktop `>=1024px`) with vertical responsive layout below `1024px` and `prefers-reduced-motion` support.
-- `assets/fonts/` — Self-hosted `Anton` and `Manrope` (`.woff2`).
+- `index.html`, `styles.css`, `script.js` — Bilingual (`EN` / `ID`) editorial horizontal-story portfolio (desktop `>=1024px`) with vertical responsive layout below `1024px` and explicit user-controlled `Motion: ON / Static` toggle.
+- `assets/fonts/` — Self-hosted variable OFL fonts: `Fraunces` (display, Title Case) and `Outfit` (body/UI) on a `1.333` Perfect Fourth scale.
 - `assets/vendor/` — Vendored `gsap.min.js`, `ScrollTrigger.min.js`, and `lenis.min.js`.
-- `assets/img/` — Background-removed studio portrait (`sultan_cutout_web.webp`).
+- `assets/img/` — Background-removed studio bust portrait (`sultan_bust_web.webp`).
 - `assets/cv/` — Monochrome ATS resume PDFs (English & Indonesian).
 - `assets/data/certificates.js` — 64 verified Coursera credentials (8 specializations + 56 courses).
 - `docs/reference-study.md` — Clean-room visual & structural design notes.
 
-## Motion system (v3)
-- Desktop (`>=1024px`) runs a virtual-scroll stage in `assets/js/stage.js`: scenes alternate vertical rise, curved Y+X corner turns (`sine.out` / `sine.in`), wide horizontal tracks with `-9.2deg` skew curtains, and a CSS `preserve-3d` Z-tunnel gallery (`#tunnel`).
+## Design & Motion system (v4)
+- **Color Palette (60-30-10 Ratio)**: Dominant **Merino** (`#F5EEDD` / `#EBE1CB`), Structural **Venice Blue** (`#16587B`) + **Deep Venice** (`#0D354A`, `11.17:1` AAA on Merino), and Accent **Rock Blue** (`#84B3CE`, `5.73:1` AA with Deep Venice).
+- **Desktop Multi-Axis Stage (`>=1024px`)**: Runs in `assets/js/stage.js` regardless of OS `prefers-reduced-motion` settings so Windows users with OS animations turned off still experience vertical rise, curved Y+X corner turns (`sine.out` / `sine.in`), wide horizontal tracks with `-9.2deg` skew curtains, 3D Z-tunnel gallery (`#tunnel`), hero mousemove parallax, and the `#stage-hud` direction HUD.
+- **Explicit Motion Toggle (`Motion: ON / Static`)**: Persists `html[data-motion="reduced"]` in `localStorage` for users who explicitly want static vertical mode.
 - Hero features a bust portrait crop (`assets/img/sultan_bust_web.webp`), clean `SH` corner monogram, and a `<=1.2s` session preloader.
 - Tablet & mobile (`<1024px`) use standard vertical scrolling with Lenis smooth wheel and `ScrollTrigger` batch reveals (`0` horizontal overflow).
-- `prefers-reduced-motion: reduce` disables virtual scrolling, preloader, and animated transitions for immediate visibility.
 - Previous static v1 site is preserved on branch `v1-lama`.
 
 ## Local Preview
