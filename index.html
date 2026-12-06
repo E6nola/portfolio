@@ -6,7 +6,7 @@
   <title>Sultan Herawan | Information Systems Portfolio</title>
   <meta name="description" content="Portfolio of Muhammad Sultan Hafidz Herawan — Information Systems undergraduate at UDINUS Semarang focused on data analytics, systems analysis, QA, and Python workflow automation.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
@@ -85,6 +85,9 @@
             <a class="pill-btn pill-btn--outline-light" href="https://github.com/E6nola" target="_blank" rel="noopener">
               <span class="btn-slide"><span class="lbl-a">GitHub (@E6nola)</span><span class="lbl-b" aria-hidden="true">GitHub (@E6nola)</span></span>
             </a>
+            <button type="button" class="pill-btn pill-btn--outline-light motion-toggle-btn" aria-pressed="false">
+              <span class="btn-slide"><span class="lbl-a" data-i18n="motion.on">Motion: ON</span><span class="lbl-b" aria-hidden="true" data-i18n="motion.on">Motion: ON</span></span>
+            </button>
           </div>
         </div>
       </div>
@@ -99,6 +102,12 @@
     <span class="cta-label"><span data-i18n="cta.download_cv">Download CV</span></span>
   </a>
 
+  <div class="stage-hud" id="stage-hud" aria-hidden="true">
+    <span id="stage-hud-dir">&darr; VERTICAL</span>
+    <span class="hud-sep">&middot;</span>
+    <span id="stage-hud-pct">0%</span>
+  </div>
+
   <!-- Multi-Axis Stage (>=1024px virtual belok-belok, <1024px vertical flow) -->
   <main id="stage">
 
@@ -106,12 +115,12 @@
     <section id="hero" class="scene panel panel--hero" data-type="base" data-theme="dark" data-section="hero">
       <div class="hero-frame">
         <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="hero-backdrop-type" aria-hidden="true">SULTAN HERAWAN</div>
+        <div class="hero-backdrop-type" aria-hidden="true">Sultan Herawan</div>
 
         <div class="hero-layout">
           <div class="hero-copy">
             <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="hero.eyebrow">PORTFOLIO · UDINUS SEMARANG</span></div>
-            <h1 class="hero-title" data-split="chars" aria-label="Sultan Herawan">SULTAN<br>HERAWAN</h1>
+            <h1 class="hero-title" data-split="chars" aria-label="Sultan Herawan">Sultan<br>Herawan</h1>
             <p class="hero-role" data-i18n="hero.role">Information Systems student · Data &amp; AI workflow automation</p>
             <div class="hero-meta-row">
               <span class="meta-chip" data-i18n="hero.avail">Internship Ready · Jan/Feb 2027</span>
@@ -154,7 +163,7 @@
       <div class="panel-inner about-grid">
         <div class="about-left" data-reveal>
           <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="about.eyebrow">01 / ABOUT</span></div>
-          <h2 class="section-display" data-i18n="about.title">SYSTEMS THINKER.<br>PRACTICAL BUILDER.</h2>
+          <h2 class="section-display" data-i18n="about.title">Systems Thinker.<br>Practical Builder.</h2>
           <p class="lead-text" data-i18n="about.lead">
             Muhammad Sultan Hafidz Herawan is a fifth-semester Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS), Faculty of Smart Technology (FTC), Semarang.
           </p>
@@ -192,7 +201,7 @@
         <div class="section-head" data-reveal>
           <div>
             <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="numbers.eyebrow">02 / MEASURED NUMBERS</span></div>
-            <h2 class="section-display" data-i18n="numbers.title">ACADEMIC &amp;<br>WORK STATS</h2>
+            <h2 class="section-display" data-i18n="numbers.title">Academic &amp;<br>Work Stats</h2>
           </div>
           <p class="section-note" data-i18n="numbers.note">Every figure below comes directly from academic transcripts, completed datasets, verified certificates, and live GitHub repositories.</p>
         </div>
@@ -238,7 +247,7 @@
         <span class="skew-bar sb--ink"></span>
       </div>
       <div class="quote-sweep">
-        <p class="quote-giant" data-split="chars" data-i18n="quote.one">SYSTEMS FIRST. TOOLS SECOND.</p>
+        <p class="quote-giant" data-split="chars" data-i18n="quote.one">Systems First. Tools Second.</p>
         <span class="quote-sub" data-i18n="quote.one_sub">Understand the business flow and verify the data before writing a single line of automation.</span>
       </div>
       <div class="skew-curtain skew-curtain--out" aria-hidden="true">
@@ -256,7 +265,7 @@
         <div class="section-head section-head--compact" data-reveal>
           <div>
             <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="comp.eyebrow">03 / CORE COMPETENCIES</span></div>
-            <h2 class="section-display" data-i18n="comp.title">FOUR PILLARS OF EXECUTION</h2>
+            <h2 class="section-display" data-i18n="comp.title">Four Pillars of Execution</h2>
           </div>
           <p class="section-note" data-i18n="comp.note">Select any card to inspect tools, methods, and concrete evidence.</p>
         </div>
@@ -268,7 +277,7 @@
             </div>
             <div class="comp-body">
               <div class="comp-head-row">
-                <h3 data-i18n="comp.c1_title">SYSTEMS ANALYSIS &amp; DESIGN</h3>
+                <h3 data-i18n="comp.c1_title">Systems Analysis &amp; Design</h3>
                 <span class="comp-arrow" aria-hidden="true">&rarr;</span>
               </div>
               <p data-i18n="comp.c1_desc">As-is vs to-be workflows, BPMN/UML/DFD modeling, Fishbone root-cause analysis, and Software QA test matrices.</p>
@@ -281,7 +290,7 @@
             </div>
             <div class="comp-body">
               <div class="comp-head-row">
-                <h3 data-i18n="comp.c2_title">WEB &amp; DATABASES</h3>
+                <h3 data-i18n="comp.c2_title">Web &amp; Databases</h3>
                 <span class="comp-arrow" aria-hidden="true">&rarr;</span>
               </div>
               <p data-i18n="comp.c2_desc">Structured PHP 8 MVC routing, MySQL/SQLite schemas, AJAX live search, REST API integration, and responsive interfaces.</p>
@@ -294,7 +303,7 @@
             </div>
             <div class="comp-body">
               <div class="comp-head-row">
-                <h3 data-i18n="comp.c3_title">IS GOVERNANCE, SECURITY &amp; DATA</h3>
+                <h3 data-i18n="comp.c3_title">IS Governance, Security &amp; Data</h3>
                 <span class="comp-arrow" aria-hidden="true">&rarr;</span>
               </div>
               <p data-i18n="comp.c3_desc">ISO/IEC 27001/27002 audit, PDCA/ITSM controls, Python data cleaning, K-Means &amp; Apriori/FP-Growth analytics.</p>
@@ -307,7 +316,7 @@
             </div>
             <div class="comp-body">
               <div class="comp-head-row">
-                <h3 data-i18n="comp.c4_title">AI WORKFLOW AUTOMATION</h3>
+                <h3 data-i18n="comp.c4_title">AI Workflow Automation</h3>
                 <span class="comp-arrow" aria-hidden="true">&rarr;</span>
               </div>
               <p data-i18n="comp.c4_desc">Scheduled Python scrapers, HTTP/MCP knowledge hubs with SQLite FTS5, and audited AI-assisted task pipelines.</p>
@@ -323,7 +332,7 @@
         <div class="section-head" data-reveal>
           <div>
             <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="time.eyebrow">04 / ACADEMIC &amp; CAREER CALENDAR</span></div>
-            <h2 class="section-display" data-i18n="time.title">MILESTONE TRACK</h2>
+            <h2 class="section-display" data-i18n="time.title">Milestone Track</h2>
           </div>
           <p class="section-note" data-i18n="time.note">Targeted progression from Semester 5 coursework to internship and 3.5-year graduation.</p>
         </div>
@@ -359,7 +368,7 @@
         <div class="section-head" data-reveal>
           <div>
             <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="cred.eyebrow">06 / ISSUERS &amp; CREDENTIALS</span></div>
-            <h2 class="section-display" data-i18n="cred.title">VERIFIED CERTIFICATES</h2>
+            <h2 class="section-display" data-i18n="cred.title">Verified Certificates</h2>
           </div>
           <p class="section-note" data-i18n="cred.note">8 Professional Specializations and 56 verified course credentials completed via Coursera (October 2026).</p>
         </div>
@@ -408,7 +417,7 @@
         <span class="skew-bar sb--ink"></span>
       </div>
       <div class="quote-sweep">
-        <p class="quote-giant" data-split="chars" data-i18n="quote.two">CLEAN DATA. CLEAR LOGIC.</p>
+        <p class="quote-giant" data-split="chars" data-i18n="quote.two">Clean Data. Clear Logic.</p>
         <span class="quote-sub" data-i18n="quote.two_sub">AI accelerates execution, while human audit guarantees every number and edge case holds up.</span>
       </div>
       <div class="skew-curtain skew-curtain--out" aria-hidden="true">
@@ -426,7 +435,7 @@
         <div class="section-head section-head--row" data-reveal>
           <div>
             <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="proj.eyebrow">05 / SELECTED WORK</span></div>
-            <h2 class="section-display" data-i18n="proj.title">PROJECTS &amp; REPOSITORIES</h2>
+            <h2 class="section-display" data-i18n="proj.title">Projects &amp; Repositories</h2>
           </div>
           <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects">
             <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="proj.f_all">All</button>
@@ -451,7 +460,7 @@
       <div class="tunnel-view">
         <div class="tunnel-hud">
           <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="tunnel.eyebrow">08 / VISUAL &amp; DATA ARCHIVE</span></div>
-          <h2 class="section-display tunnel-heading" data-i18n="tunnel.title">DEPTH OF PROOF</h2>
+          <h2 class="section-display tunnel-heading" data-i18n="tunnel.title">Depth of Proof</h2>
         </div>
 
         <div class="tunnel-inner" id="tunnel-inner">
@@ -524,7 +533,7 @@
       <div class="panel-inner contacts-grid">
         <div class="contacts-left" data-reveal>
           <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="cont.eyebrow">07 / CONTACTS &amp; RESUME</span></div>
-          <h2 class="section-display" data-i18n="cont.title">INTERNSHIP INQUIRIES<br>&amp; CV DOWNLOADS</h2>
+          <h2 class="section-display" data-i18n="cont.title">Internship Inquiries<br>&amp; CV Downloads</h2>
           <p class="lead-text" data-i18n="cont.lead">
             Open for January/February 2027 internship opportunities (WFO Semarang/Kudus, Hybrid, or Remote) in Data/BI, Systems Analysis, QA, or AI &amp; Digital Operations.
           </p>
@@ -575,7 +584,7 @@
       <div class="footer-inner">
         <div class="footer-top">
           <div class="footer-brand">
-            <div class="footer-wordmark">SULTAN<br>HERAWAN</div>
+            <div class="footer-wordmark">Sultan<br>Herawan</div>
             <p class="footer-tag" data-i18n="footer.tag">Information Systems Undergraduate · UDINUS Semarang · NIM A12.2024.07163</p>
           </div>
           <div class="footer-cols">
@@ -605,10 +614,15 @@
         </div>
 
         <div class="footer-bottom">
-          <div class="footer-lang">
-            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
-            <span class="lang-sep">/</span>
-            <button type="button" class="lang-btn" data-lang="id">ID</button>
+          <div class="footer-controls">
+            <div class="footer-lang">
+              <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+              <span class="lang-sep">/</span>
+              <button type="button" class="lang-btn" data-lang="id">ID</button>
+            </div>
+            <button type="button" class="pill-btn pill-btn--outline-light pill-btn--sm motion-toggle-btn" aria-pressed="false">
+              <span class="btn-slide"><span class="lbl-a" data-i18n="motion.on">Motion: ON</span><span class="lbl-b" aria-hidden="true" data-i18n="motion.on">Motion: ON</span></span>
+            </button>
           </div>
           <p class="footer-copy" data-i18n="footer.copy">&copy; 2026 Muhammad Sultan Hafidz Herawan &mdash; Static Portfolio on GitHub Pages</p>
         </div>
@@ -637,8 +651,8 @@
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/data/certificates.js?v=3"></script>
-  <script src="assets/js/stage.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="assets/data/certificates.js?v=4"></script>
+  <script src="assets/js/stage.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
