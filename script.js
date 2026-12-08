@@ -59,7 +59,7 @@
       "stat.rows_label": "RETAIL ROWS AUDITED",
       "stat.rows_det": "397,884 clean rows · 4,275 RFM customer profiles",
       "stat.repos_label": "PUBLIC GITHUB REPOS",
-      "stat.repos_det": "github.com/E6nola · PHP, Python, Kotlin, Web",
+      "stat.repos_det": "github.com/E6nola · 22 Live Demos · PHP, Python, Web",
       "comp.eyebrow": "03 / CORE COMPETENCIES",
       "comp.title": "Four Pillars of Execution",
       "comp.c1_title": "Systems Analysis & Design",
@@ -175,7 +175,7 @@
       "stat.rows_label": "BARIS DATA DIAUDIT",
       "stat.rows_det": "397.884 baris bersih · 4.275 profil pelanggan RFM",
       "stat.repos_label": "REPO GITHUB PUBLIK",
-      "stat.repos_det": "github.com/E6nola · PHP, Python, Kotlin, Web",
+      "stat.repos_det": "github.com/E6nola · 22 Demo Live · PHP, Python, Web",
       "comp.eyebrow": "03 / KOMPETENSI INTI",
       "comp.title": "Empat Pilar Eksekusi",
       "comp.c1_title": "Analisis & Perancangan Sistem",
@@ -488,132 +488,268 @@
       ]
     },
     {
-      cat: "web",
-      badge: { en: "WEB · LIVE DEMO", id: "WEB · LIVE DEMO" },
-      title: { en: "Live IDR Exchange Rate Monitor", id: "Monitor Kurs Rupiah Live" },
+      cat: "data",
+      badge: { en: "ANALYTICS · LIVE DEMO", id: "ANALITIKA · LIVE DEMO" },
+      title: { en: "RFM Customer Segmentation & K-Means Studio", id: "Studio Segmentasi Pelanggan RFM & K-Means" },
       summary: {
-        en: "Clean responsive currency dashboard tracking live IDR exchange rates.",
-        id: "Dashboard responsif pemantau nilai tukar Rupiah secara langsung."
+        en: "Interactive cohort explorer for 4,275 buyers with R/F/M weight sliders, dynamic SVG quadrant charts, campaign playbooks, custom CSV paste, and export.",
+        id: "Eksplorasi kohort 4.275 pembeli dengan slider bobot R/F/M, grafik kuadran SVG dinamis, strategi kampanye, impor CSV kustom, dan ekspor data."
       },
-      tags: ["HTML5", "CSS3", "JavaScript"],
+      tags: ["RFM", "K-Means", "SVG Charts", "CSV Export"],
+      repo: "https://github.com/E6nola/rfm-customer-segmentation-studio",
+      demo: "https://e6nola.github.io/rfm-customer-segmentation-studio/"
+    },
+    {
+      cat: "data",
+      badge: { en: "DATABASE · LIVE DEMO", id: "BASIS DATA · LIVE DEMO" },
+      title: { en: "SQL Query Sandbox & 1NF–3NF Workbench", id: "Sandbox Kueri SQL & Normalisasi 1NF–3NF" },
+      summary: {
+        en: "Client-side relational SQL playground supporting JOIN, WHERE, GROUP BY, aggregates, and interactive step-by-step Unnormalized to 3NF decomposition.",
+        id: "Sandbox SQL relasional di browser dengan dukungan JOIN, WHERE, GROUP BY, agregasi, serta simulasi dekomposisi Unnormalized hingga 3NF."
+      },
+      tags: ["SQL Engine", "ERD", "1NF–3NF", "CSV Export"],
+      repo: "https://github.com/E6nola/sql-query-sandbox-si",
+      demo: "https://e6nola.github.io/sql-query-sandbox-si/"
+    },
+    {
+      cat: "data",
+      badge: { en: "FINANCE · LIVE DEMO", id: "KEUANGAN · LIVE DEMO" },
+      title: { en: "Venture BEP, Unit Economics & P&L Planner", id: "Perencana BEP, Unit Economics & P&L Bisnis" },
+      summary: {
+        en: "Interactive financial cockpit calculating Break-Even Point, LTV/CAC, runway months, 12-month SVG BEP intersection chart, and scenario modeling.",
+        id: "Kokpit keuangan interaktif menghitung Break-Even Point, rasio LTV/CAC, runway kas, grafik titik impas SVG 12 bulan, dan skenario sensitivitas."
+      },
+      tags: ["BEP Analysis", "LTV / CAC", "12M P&L", "SVG Chart"],
+      repo: "https://github.com/E6nola/venture-bep-pl-planner",
+      demo: "https://e6nola.github.io/venture-bep-pl-planner/"
+    },
+    {
+      cat: "systems",
+      badge: { en: "ERP & MRP · LIVE DEMO", id: "ERP & MRP · LIVE DEMO" },
+      title: { en: "Custom Order ERP & MRP-to-Ledger Simulator", id: "Simulator ERP Pemesanan & MRP ke Buku Besar" },
+      summary: {
+        en: "Multi-level Bill of Materials explosion, stock shortfall check, Order-to-GL workflow pipeline, and automated double-entry accounting journal preview.",
+        id: "Simulasi eksplosi Bill of Materials, analisis kekurangan stok, alur Order hingga posting Buku Besar, dan pratinjau jurnal akuntansi otomatis."
+      },
+      tags: ["ERP", "MRP / BOM", "General Ledger", "LocalStorage"],
+      repo: "https://github.com/E6nola/erp-mrp-order-simulator",
+      demo: "https://e6nola.github.io/erp-mrp-order-simulator/"
+    },
+    {
+      cat: "systems",
+      badge: { en: "GOVERNANCE · LIVE DEMO", id: "TATA KELOLA · LIVE DEMO" },
+      title: { en: "ISO/IEC 27001:2022 Annex A Audit Hub", id: "Hub Audit ISO/IEC 27001:2022 & Register Risiko" },
+      summary: {
+        en: "Annex A security control compliance tracker paired with a live 5x5 Likelihood-by-Impact SVG risk heatmap, evidence logging, and printable audit brief.",
+        id: "Pelacak kepatuhan kontrol Annex A ISO 27001 dengan peta risiko 5x5 SVG dinamis, catatan bukti audit, serta ekspor laporan siap cetak."
+      },
+      tags: ["ISO 27001", "Risk Heatmap", "Audit Report"],
+      repo: "https://github.com/E6nola/iso27001-audit-checklist-hub",
+      demo: "https://e6nola.github.io/iso27001-audit-checklist-hub/"
+    },
+    {
+      cat: "systems",
+      badge: { en: "QA & TESTING · LIVE DEMO", id: "QA & PENGUJIAN · LIVE DEMO" },
+      title: { en: "Black-Box EP/BVA & McCabe Complexity Workbench", id: "Workbench QA Black-Box EP/BVA & Kompleksitas McCabe" },
+      summary: {
+        en: "Generates Boundary Value & Equivalence Partition test suites, computes Cyclomatic Complexity V(G) with SVG flow graphs, and tracks QA execution.",
+        id: "Menghasilkan test case Equivalence Partitioning & BVA, menghitung V(G) McCabe dengan flow graph SVG, serta mencatat status eksekusi QA."
+      },
+      tags: ["EP / BVA", "Cyclomatic V(G)", "QA Matrix"],
+      repo: "https://github.com/E6nola/qa-test-matrix-workbench",
+      demo: "https://e6nola.github.io/qa-test-matrix-workbench/"
+    },
+    {
+      cat: "systems",
+      badge: { en: "ACCOUNTING IS · LIVE DEMO", id: "SIA AKUNTANSI · LIVE DEMO" },
+      title: { en: "Double-Entry General Ledger, Trial Balance & Neraca", id: "Sistem Informasi Akuntansi: Jurnal, Buku Besar & Neraca" },
+      summary: {
+        en: "Accounting IS simulator enforcing Debit = Credit entry validation with live General Ledger T-accounts, Trial Balance, Income Statement, and Balance Sheet.",
+        id: "Simulator SIA pencatatan berpasangan (Debit = Kredit) dengan Buku Besar, Neraca Saldo seimbang, Laporan Laba Rugi, dan Neraca otomatis."
+      },
+      tags: ["Double-Entry", "General Ledger", "Financial Reports"],
+      repo: "https://github.com/E6nola/accounting-ledger-neraca-si",
+      demo: "https://e6nola.github.io/accounting-ledger-neraca-si/"
+    },
+    {
+      cat: "systems",
+      badge: { en: "ITSM · LIVE DEMO", id: "ITSM · LIVE DEMO" },
+      title: { en: "ITIL v4 Service Desk, SLA & Change Portal", id: "Portal IT Service Desk ITIL v4, SLA & Manajemen Perubahan" },
+      summary: {
+        en: "Manages P1–P4 incidents with live SLA countdown trackers, Change Advisory Board risk scoring, ticket lifecycle actions, and SVG SLA charts.",
+        id: "Pengelolaan insiden P1–P4 dengan pemantau target SLA, kalkulator risiko Change Advisory Board, pembaruan status tiket, dan grafik SLA SVG."
+      },
+      tags: ["ITIL v4", "SLA Tracking", "Change Risk"],
+      repo: "https://github.com/E6nola/it-service-desk-itsm-board",
+      demo: "https://e6nola.github.io/it-service-desk-itsm-board/"
+    },
+    {
+      cat: "systems",
+      badge: { en: "BPM · LIVE DEMO", id: "BPM · LIVE DEMO" },
+      title: { en: "As-Is vs To-Be & Ishikawa Fishbone Studio", id: "Studio Efisiensi Proses As-Is/To-Be & Diagram Fishbone" },
+      summary: {
+        en: "Compares manual vs automated cycle times to quantify annual hours saved alongside an interactive 6M Ishikawa Fishbone SVG diagram builder.",
+        id: "Membandingkan waktu siklus proses manual vs terotomasi untuk menghitung penghematan jam tahunan serta membangun diagram Fishbone 6M SVG."
+      },
+      tags: ["As-Is / To-Be", "Ishikawa 6M", "KPI Scorecard"],
+      repo: "https://github.com/E6nola/process-kpi-fishbone-mapper",
+      demo: "https://e6nola.github.io/process-kpi-fishbone-mapper/"
+    },
+    {
+      cat: "web",
+      badge: { en: "RETAIL POS · LIVE DEMO", id: "POS RETAIL · LIVE DEMO" },
+      title: { en: "UMKM Point-of-Sale & FIFO Inventory Hub", id: "Sistem Kasir POS UMKM & Valuasi Stok FIFO" },
+      summary: {
+        en: "Interactive cashier checkout with SKU search, Cash/QRIS settlement, printable receipts, automatic stock deduction, and FIFO inventory movement ledger.",
+        id: "Antarmuka kasir interaktif dengan pencarian SKU, pembayaran Tunai/QRIS, struk siap cetak, pemotongan stok otomatis, dan buku mutasi FIFO."
+      },
+      tags: ["Point of Sale", "FIFO Ledger", "Receipt Print"],
+      repo: "https://github.com/E6nola/umkm-pos-inventory-hub",
+      demo: "https://e6nola.github.io/umkm-pos-inventory-hub/"
+    },
+    {
+      cat: "web",
+      badge: { en: "TREASURY · LIVE DEMO", id: "TREASURY · LIVE DEMO" },
+      title: { en: "Executive IDR FX & Treasury Monitor", id: "Monitor Kurs Rupiah & Kalkulator Spread Treasury" },
+      summary: {
+        en: "Live IDR currency dashboard featuring multi-currency conversion, 30-day SVG trend chart, bank spread/fee estimator, and persistent pinned watchlist.",
+        id: "Dashboard nilai tukar Rupiah dengan konversi multi-mata uang, grafik tren 30 hari SVG, kalkulator spread bank, dan watchlist tersimpan."
+      },
+      tags: ["REST API", "SVG Charts", "LocalStorage"],
       repo: "https://github.com/E6nola/kursrupiah-live",
       demo: "https://e6nola.github.io/kursrupiah-live/"
     },
     {
       cat: "web",
-      badge: { en: "WEB · LIVE DEMO", id: "WEB · LIVE DEMO" },
-      title: { en: "Social Aid Logistics Portal (Bansos Sembako)", id: "Portal Distribusi Bansos Sembako Digital" },
+      badge: { en: "CIVIC TECH · LIVE DEMO", id: "CIVIC TECH · LIVE DEMO" },
+      title: { en: "Social Aid Distribution & Transparency Portal", id: "Portal Transparansi & Pelacakan Bansos Sembako" },
       summary: {
-        en: "Mobile-first public information portal for transparent food-aid distribution built with Bootstrap 5.",
-        id: "Portal informasi publik responsif (mobile-first) untuk transparansi distribusi bantuan sembako dengan Bootstrap 5."
+        en: "Citizen-facing aid portal featuring NIK/district lookup, regional allocation SVG chart, warehouse batch status tracker, and verified receipt reporting.",
+        id: "Portal distribusi bantuan publik dengan pencarian NIK/wilayah, grafik alokasi SVG, pelacak batch gudang, dan formulir verifikasi penerimaan."
       },
-      tags: ["HTML5", "Bootstrap 5", "JavaScript"],
+      tags: ["Civic Portal", "SVG Charts", "Lookup & Audit"],
       repo: "https://github.com/E6nola/portal-bansos-sembako",
       demo: "https://e6nola.github.io/portal-bansos-sembako/"
     },
     {
       cat: "web",
-      badge: { en: "WEB · LIVE DEMO", id: "WEB · LIVE DEMO" },
-      title: { en: "Gaming Mouse Product Landing Page", id: "Landing Page Produk Mouse" },
+      badge: { en: "HARDWARE UI · LIVE DEMO", id: "HARDWARE UI · LIVE DEMO" },
+      title: { en: "Pulsar X2H Interactive Showcase & Grip Fit Tool", id: "Showcase Produk Mouse & Kalkulator Ergonomi Genggaman" },
       summary: {
-        en: "Product showcase landing page featuring specification comparison and responsive layout.",
-        id: "Halaman arahan katalog produk mouse dengan tabel spesifikasi dan tata letak responsif."
+        en: "Monochrome flagship hardware storefront featuring a hand-size & grip-style fit calculator, 3-mouse spec comparator, and saved configurator drawer.",
+        id: "Etalase perangkat keras monokrom dengan kalkulator kecocokan ukuran tangan, komparator spesifikasi 3 mouse kompetitor, dan laci konfigurasi."
       },
-      tags: ["HTML", "CSS", "Responsive UI"],
+      tags: ["Product UI", "Fit Calculator", "Spec Comparator"],
       repo: "https://github.com/E6nola/landing-page-produk-mouse",
       demo: "https://e6nola.github.io/landing-page-produk-mouse/"
     },
     {
       cat: "web",
-      badge: { en: "WEB · LIVE DEMO", id: "WEB · LIVE DEMO" },
-      title: { en: "Audio Hardware Catalog", id: "Katalog Audio Hardware" },
+      badge: { en: "CATALOG · LIVE DEMO", id: "KATALOG · LIVE DEMO" },
+      title: { en: "Studio Audio Hardware Catalog & Comparator", id: "Katalog Audio Studio & Komparator Spesifikasi" },
       summary: {
-        en: "Static product catalog interface for audio gear browsing and specification cards.",
-        id: "Antarmuka katalog statis perangkat audio dengan kartu spesifikasi produk."
+        en: "Faceted audio hardware explorer with price/impedance filters, 3-slot side-by-side comparison modal, and inline SVG frequency-response profiles.",
+        id: "Katalog perangkat audio studio dengan filter harga/impedansi, modal perbandingan 3 produk sejajar, serta grafik respons frekuensi SVG."
       },
-      tags: ["HTML", "CSS"],
+      tags: ["Faceted Search", "SVG Response", "Comparator"],
       repo: "https://github.com/E6nola/katalog-audio-hardware",
       demo: "https://e6nola.github.io/katalog-audio-hardware/"
     },
     {
       cat: "web",
-      badge: { en: "WEB · LIVE DEMO", id: "WEB · LIVE DEMO" },
-      title: { en: "Multimedia News Portal", id: "Portal Berita Multimedia" },
+      badge: { en: "NEWSROOM · LIVE DEMO", id: "PORTAL BERITA · LIVE DEMO" },
+      title: { en: "Campus & Tech Multimedia Newsroom", id: "Portal Berita Multimedia Kampus & Teknologi" },
       summary: {
-        en: "Editorial multi-column news layout with category navigation and responsive grid.",
-        id: "Tata letak portal berita multi-kolom dengan navigasi kategori dan grid responsif."
+        en: "Swiss broadsheet newsroom with category filters, live search, article reader modal, persisted bookmarks, embedded video playback speed controls, and desk intake.",
+        id: "Portal berita editorial dengan filter kategori, pencarian langsung, modal pembaca artikel, bookmark tersimpan, kontrol video, dan form konsultasi."
       },
-      tags: ["HTML", "CSS", "Layout Grid"],
+      tags: ["Editorial Grid", "Reader Modal", "Bookmarks"],
       repo: "https://github.com/E6nola/portal-berita-multimedia",
       demo: "https://e6nola.github.io/portal-berita-multimedia/"
     },
     {
       cat: "web",
-      badge: { en: "WEB · LIVE DEMO", id: "WEB · LIVE DEMO" },
-      title: { en: "Culinary Catalog (Kebab)", id: "Katalog Kuliner Kebab" },
+      badge: { en: "STOREFRONT · LIVE DEMO", id: "UMKM ORDER · LIVE DEMO" },
+      title: { en: "Artisan Kebab Catalog & WhatsApp Checkout", id: "Katalog Kuliner Kebab & Generator Pesanan WhatsApp" },
       summary: {
-        en: "Clean UMKM food menu and promotional showcase page hosted on GitHub Pages.",
-        id: "Halaman katalog menu kuliner UMKM dan tampilan promosi di GitHub Pages."
+        en: "Interactive culinary storefront with category/spice filters, item customization modal, persisted shopping cart drawer, and one-click WhatsApp order formatter.",
+        id: "Katalog kuliner interaktif dengan filter kategori/pedas, kustomisasi porsi, keranjang belanja persisten, dan pembuat pesan order WhatsApp otomatis."
       },
-      tags: ["HTML", "CSS"],
+      tags: ["Custom Order", "Cart Drawer", "WhatsApp API"],
       repo: "https://github.com/E6nola/katalog-kuliner-kebab",
       demo: "https://e6nola.github.io/katalog-kuliner-kebab/"
     },
     {
       cat: "web",
-      badge: { en: "PHP 8 · MVC", id: "PHP 8 · MVC" },
-      title: { en: "Library Circulation System (PHP MVC)", id: "Sistem Manajemen Perpustakaan (MVC)" },
+      badge: { en: "PHP 8 MVC · LIVE DEMO", id: "PHP 8 MVC · LIVE DEMO" },
+      title: { en: "Library Circulation System (PHP MVC)", id: "Sistem Manajemen Sirkulasi Perpustakaan (MVC)" },
       summary: {
-        en: "Native PHP 8 Model-View-Controller application with custom router, session auth, book CRUD, and borrow tracking.",
-        id: "Aplikasi PHP 8 Native berarsitektur MVC dengan custom router, autentikasi sesi, CRUD buku, dan pelacakan sirkulasi peminjaman."
+        en: "Native PHP 8 MVC engine paired with an interactive client-side Live Demo featuring ISBN search, borrow/return workflows, overdue fine calc, and SVG loan stats.",
+        id: "Aplikasi PHP 8 MVC dilengkapi Live Demo interaktif: pencarian ISBN, alur pinjam/kembali, kalkulator denda keterlambatan, dan grafik sirkulasi SVG."
       },
-      tags: ["PHP 8", "MySQL", "MVC Pattern"],
-      repo: "https://github.com/E6nola/perpustakaan-mvc-php"
+      tags: ["PHP 8", "MySQL", "MVC Pattern", "Live Demo"],
+      repo: "https://github.com/E6nola/perpustakaan-mvc-php",
+      demo: "https://e6nola.github.io/perpustakaan-mvc-php/"
     },
     {
       cat: "web",
-      badge: { en: "PHP · AJAX · EXPORT", id: "PHP · AJAX · EKSPOR" },
-      title: { en: "Student Directory with Live Search & PDF/XLSX Export", id: "Portal Data Mahasiswa Live Search & Ekspor" },
+      badge: { en: "PHP + AJAX · LIVE DEMO", id: "PHP + AJAX · LIVE DEMO" },
+      title: { en: "Student Directory Live Search & Export", id: "Portal Data Mahasiswa Live Search & Ekspor" },
       summary: {
-        en: "MVC student records manager featuring asynchronous AJAX search and automated PhpSpreadsheet / Dompdf exports.",
-        id: "Manajemen data mahasiswa berbasis MVC dengan live search AJAX serta ekspor otomatis XLSX (PhpSpreadsheet) dan PDF (Dompdf)."
+        en: "PHP MVC student directory + Dompdf/PhpSpreadsheet backend alongside a live interactive web demo with instant NIM search, GPA filters, and CSV/Print exports.",
+        id: "Direktori mahasiswa PHP MVC dengan live search AJAX, filter fakultas/IPK, CRUD tersimpan, serta ekspor CSV/cetak laporan di browser."
       },
-      tags: ["PHP", "AJAX", "PhpSpreadsheet", "Dompdf"],
-      repo: "https://github.com/E6nola/mahasiswa-crud-livesearch"
+      tags: ["PHP", "AJAX", "CSV / Print", "Live Demo"],
+      repo: "https://github.com/E6nola/mahasiswa-crud-livesearch",
+      demo: "https://e6nola.github.io/mahasiswa-crud-livesearch/"
     },
     {
       cat: "web",
-      badge: { en: "PHP · MYSQL", id: "PHP · MYSQL" },
+      badge: { en: "PHP PDO · LIVE DEMO", id: "PHP PDO · LIVE DEMO" },
       title: { en: "Office Asset Inventory & Valuation Dashboard", id: "Dashboard Inventaris & Valuasi Aset ATK" },
       summary: {
-        en: "Inventory tracking dashboard calculating total SKU stock valuation using PDO Prepared Statements.",
-        id: "Dashboard pemantauan stok dan valuasi aset perlengkapan kantor menggunakan PDO Prepared Statements."
+        en: "PDO inventory tracker with an interactive static demo offering category valuation SVG bars, quick stock adjustments with audit trail, and low-stock alerts.",
+        id: "Sistem inventaris PDO dilengkapi demo langsung berisi grafik valuasi per kategori SVG, penyesuaian stok cepat dengan log audit, dan peringatan stok menipis."
       },
-      tags: ["PHP", "MySQL", "PDO"],
-      repo: "https://github.com/E6nola/inventaris-atk-php"
+      tags: ["PHP", "MySQL PDO", "Valuation SVG", "Live Demo"],
+      repo: "https://github.com/E6nola/inventaris-atk-php",
+      demo: "https://e6nola.github.io/inventaris-atk-php/"
     },
     {
       cat: "web",
-      badge: { en: "PHP · DEMO", id: "PHP · DEMO" },
-      title: { en: "Academic Task Tracker", id: "Manajemen & Pelacakan Tugas Kuliah" },
+      badge: { en: "PHP CRUD · LIVE DEMO", id: "PHP CRUD · LIVE DEMO" },
+      title: { en: "Warehouse Stock & SKU Assets CRUD", id: "Manajemen Stok Gudang & Aset SKU (CRUD)" },
       summary: {
-        en: "Student assignment tracker organized by course deadlines and completion status.",
-        id: "Aplikasi pelacakan penugasan kuliah berdasarkan tenggat waktu dan status penyelesaian."
+        en: "PHP/MySQL warehouse asset manager with a live browser demo seeded with 20 SKUs, stock-health filters, inline quantity controls, and CSV export.",
+        id: "Aplikasi inventaris gudang PHP/MySQL dengan demo interaktif berisi 20 SKU awal, filter kesehatan stok, kontrol kuantitas langsung, dan ekspor CSV."
       },
-      tags: ["PHP", "MySQL", "Session"],
+      tags: ["PHP", "MySQL", "Stock Ledger", "Live Demo"],
+      repo: "https://github.com/E6nola/crud-inventaris-dasar",
+      demo: "https://e6nola.github.io/crud-inventaris-dasar/"
+    },
+    {
+      cat: "web",
+      badge: { en: "KANBAN · LIVE DEMO", id: "KANBAN · LIVE DEMO" },
+      title: { en: "Academic Task & Deadline Kanban Tracker", id: "Manajemen Tugas Kuliah (Kanban & Beban SKS)" },
+      summary: {
+        en: "Student assignment workspace with Kanban + Table view toggle, deadline urgency badges, SVG course workload distribution chart, and CRUD persistence.",
+        id: "Aplikasi pelacakan tugas kuliah dengan tampilan Kanban & Tabel, indikator tenggat waktu, grafik beban mata kuliah SVG, dan penyimpanan lokal."
+      },
+      tags: ["PHP", "Kanban UI", "SVG Chart", "Live Demo"],
       repo: "https://github.com/E6nola/manajemen-tugas-kuliah",
       demo: "https://e6nola.github.io/manajemen-tugas-kuliah/"
     },
     {
       cat: "web",
-      badge: { en: "PHP · REST API", id: "PHP · REST API" },
-      title: { en: "Multi-Courier Shipping Cost Checker (RajaOngkir)", id: "Portal Cek Tarif Logistik (RajaOngkir API)" },
+      badge: { en: "LOGISTICS · LIVE DEMO", id: "LOGISTIK · LIVE DEMO" },
+      title: { en: "Multi-Courier Volumetric Shipping Estimator", id: "Kalkulator Tarif & Volumetrik Multi-Kurir" },
       summary: {
-        en: "Consumes RajaOngkir REST API to compare domestic shipping rates across JNE, POS, and TIKI.",
-        id: "Integrasi REST API RajaOngkir untuk membandingkan ongkos kirim lintas kurir (JNE, POS, TIKI)."
+        en: "RajaOngkir PHP integration paired with a live tariff comparison studio across JNE, POS, TIKI, SiCepat, and J&T with dimensional weight calculation.",
+        id: "Integrasi RajaOngkir PHP disertai demo langsung komparasi ongkir JNE, POS, TIKI, SiCepat, dan J&T lengkap dengan kalkulator berat volumetrik."
       },
-      tags: ["PHP", "REST API", "JSON"],
-      repo: "https://github.com/E6nola/cek-ongkir-rajaongkir"
+      tags: ["PHP", "REST API", "Volumetric Calc", "Live Demo"],
+      repo: "https://github.com/E6nola/cek-ongkir-rajaongkir",
+      demo: "https://e6nola.github.io/cek-ongkir-rajaongkir/"
     },
     {
       cat: "systems",
@@ -891,7 +1027,7 @@
 
   function visualSrc(name, lang) {
     const code = (lang || currentLang) === "id" ? "id" : "en";
-    return `assets/visuals/${code}/${name}.webp?v=4`;
+    return `assets/visuals/${code}/${name}.webp?v=5`;
   }
 
   function resolveImageSpec(im, lang) {
