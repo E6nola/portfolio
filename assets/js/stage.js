@@ -25,6 +25,7 @@
     isGoing: false,
     isSnapping: false,
     snapTween: null,
+    kinTl: null,
     snapLockUntil: 0,
     lastWheelAt: 0,
     wheelAccum: 0,
@@ -59,6 +60,13 @@
       cur = cur.parentElement;
     }
     return false;
+  }
+
+  function isInsideTunnelZone(el) {
+    if (!el || !el.closest) return false;
+    const stop = state.stops[state.stopIdx];
+    if (!stop || stop.id !== "tunnel") return false;
+    return Boolean(el.closest("#tunnel-inner"));
   }
 
   function setFloatingCta(progress, footerEl) {
@@ -143,16 +151,199 @@
   }
 
   function onStageMouseMove(e) {
-    if (!state.active || isBlocked() || state.stopIdx > 0 || !window.gsap) return;
+    if (!state.active || isBlocked() || !window.gsap) return;
     const nx = (e.clientX / Math.max(1, state.vw) - 0.5) * 2;
     const ny = (e.clientY / Math.max(1, state.vh) - 0.5) * 2;
-    const wrap = document.querySelector("#hero .hero-portrait-wrap");
-    const backdrop = document.querySelector("#hero .hero-backdrop-type");
-    if (wrap) {
-      window.gsap.to(wrap, { x: nx * 10, y: ny * 7, duration: 0.6, ease: "power2.out", overwrite: "auto" });
+    if (state.stopIdx === 0) {
+      const wrap = document.querySelector("#hero .hero-portrait-wrap");
+      const backdrop = document.querySelector("#hero .hero-backdrop-type");
+      if (wrap) {
+        window.gsap.to(wrap, { x: nx * 10, y: ny * 7, duration: 0.6, ease: "power2.out", overwrite: "auto" });
+      }
+      if (backdrop) {
+        window.gsap.to(backdrop, { x: -nx * 18, duration: 0.6, ease: "power2.out", overwrite: "auto" });
+      }
+      return;
     }
-    if (backdrop) {
-      window.gsap.to(backdrop, { x: -nx * 18, duration: 0.6, ease: "power2.out", overwrite: "auto" });
+    const stop = state.stops[state.stopIdx];
+    if (stop && stop.type === "track" && stop.scene) {
+      const bars = stop.scene.querySelectorAll(".skew-bar");
+      if (bars.length) {
+        window.gsap.to(bars, {
+          x: -nx * 14,
+          skewX: -11 + nx * 2.5,
+          duration: 0.8,
+          ease: "power2.out",
+          overwrite: "auto"
+        });
+      }
+    }
+  }
+
+  function triggerEdgeKinetics(fromIdx, toIdx, toStop) {
+    const gsap = window.gsap;
+    const host = document.getElementById("stage-kinetics");
+    if (!gsap || !host || !state.active) return;
+
+    if (state.kinTl) {
+      state.kinTl.kill();
+      state.kinTl = null;
+    }
+
+    const dir = toIdx >= fromIdx ? 1 : -1;
+    const isHorizontal = Boolean(
+      toStop && (toStop.type === "track" || toStop.type === "pass" || toStop.type === "tunnel")
+    );
+
+    const rightBlades = host.querySelectorAll(".kin-cluster--right .kin-blade");
+    const leftBlades = host.querySelectorAll(".kin-cluster--left .kin-blade");
+    const topBlades = host.querySelectorAll(".kin-cluster--top .kin-top-blade");
+
+    const ktl = gsap.timeline({
+      onComplete: () => {
+        if (state.kinTl === ktl) state.kinTl = null;
+      }
+    });
+
+    if (rightBlades.length) {
+      const rPeakX = isHorizontal ? -18 : 18;
+      ktl
+        .fromTo(
+          rightBlades,
+          { xPercent: 125, skewX: -11.5, scaleX: 0.7, opacity: 0 },
+          {
+            xPercent: rPeakX,
+            skewX: isHorizontal ? -15 : -11.5,
+            scaleX: 1.35,
+            opacity: 0.92,
+            duration: 0.36,
+            stagger: { each: 0.026, from: dir > 0 ? "start" : "end" },
+            ease: "power3.out",
+            overwrite: "auto"
+          },
+          0
+        )
+        .to(
+          rightBlades,
+          {
+            xPercent: 130,
+            skewX: -11.5,
+            scaleX: 0.8,
+            opacity: 0,
+            duration: 0.5,
+            stagger: { each: 0.026, from: dir > 0 ? "end" : "start" },
+            ease: "power3.inOut",
+            overwrite: "auto"
+          },
+          0.34
+        );
+    }
+
+    if (leftBlades.length) {
+      const lPeakX = isHorizontal ? 16 : -14;
+      ktl
+        .fromTo(
+          leftBlades,
+          { xPercent: -125, skewX: 10.5, scaleX: 0.7, opacity: 0 },
+          {
+            xPercent: lPeakX,
+            skewX: isHorizontal ? 14 : 10.5,
+            scaleX: 1.25,
+            opacity: 0.86,
+            duration: 0.36,
+            stagger: { each: 0.028, from: dir > 0 ? "end" : "start" },
+            ease: "power3.out",
+            overwrite: "auto"
+          },
+          0.02
+        )
+        .to(
+          leftBlades,
+          {
+            xPercent: -130,
+            skewX: 10.5,
+            scaleX: 0.8,
+            opacity: 0,
+            duration: 0.48,
+            stagger: { each: 0.028, from: dir > 0 ? "start" : "end" },
+            ease: "power3.inOut",
+            overwrite: "auto"
+          },
+          0.36
+        );
+    }
+
+    if (topBlades.length) {
+      const tPeakY = isHorizontal ? -38 : 6;
+      ktl
+        .fromTo(
+          topBlades,
+          { yPercent: -125, skewX: -12, scaleY: 0.6, opacity: 0 },
+          {
+            yPercent: tPeakY,
+            skewX: -12,
+            scaleY: 1.18,
+            opacity: 0.88,
+            duration: 0.34,
+            stagger: { each: 0.024, from: dir > 0 ? "edges" : "center" },
+            ease: "power3.out",
+            overwrite: "auto"
+          },
+          0.01
+        )
+        .to(
+          topBlades,
+          {
+            yPercent: -130,
+            skewX: -12,
+            scaleY: 0.65,
+            opacity: 0,
+            duration: 0.48,
+            stagger: { each: 0.024, from: dir > 0 ? "center" : "edges" },
+            ease: "power2.inOut",
+            overwrite: "auto"
+          },
+          0.35
+        );
+    }
+
+    state.kinTl = ktl;
+  }
+
+  function animateSceneEntrance(stop, dir) {
+    const gsap = window.gsap;
+    if (!gsap || !stop || !stop.scene) return;
+    const sc = stop.scene;
+
+    if (stop.type === "track") {
+      const chars = sc.querySelectorAll(".quote-giant .ch");
+      const sub = sc.querySelector(".quote-sub");
+      if (chars.length) {
+        gsap.fromTo(
+          chars,
+          { yPercent: dir * 24, opacity: 0.2 },
+          { yPercent: 0, opacity: 1, duration: 0.72, stagger: 0.012, ease: "power3.out", overwrite: "auto" }
+        );
+      }
+      if (sub) {
+        gsap.fromTo(
+          sub,
+          { y: dir * 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, delay: 0.1, ease: "power3.out", overwrite: "auto" }
+        );
+      }
+      return;
+    }
+
+    const items = sc.querySelectorAll(
+      ".stat-card, .comp-card, .timeline-item, .spec-card, .proj-card, .contact-item, .cv-link"
+    );
+    if (items.length) {
+      gsap.fromTo(
+        items,
+        { y: dir * 24, opacity: 0.45 },
+        { y: 0, opacity: 1, duration: 0.72, stagger: 0.045, ease: "power3.out", overwrite: "auto" }
+      );
     }
   }
 
@@ -186,18 +377,22 @@
       const type = scene.dataset.type || "rise";
       scene.style.zIndex = String(idx + 1);
       if (type === "base") {
-        gsap.set(scene, { x: 0, y: 0, autoAlpha: 1 });
-      } else if (type === "track" || type === "pass" || type === "tunnel") {
-        gsap.set(scene, { x: W, y: 0 });
+        gsap.set(scene, { x: 0, y: 0, scale: 1, autoAlpha: 1 });
+      } else if (type === "track") {
+        gsap.set(scene, { x: W, y: 0, scale: 1 });
+      } else if (type === "pass" || type === "tunnel") {
+        gsap.set(scene, { x: W, y: 0, scale: 0.96 });
+      } else if (type === "footer-rise") {
+        gsap.set(scene, { x: 0, y: V, scale: 1 });
       } else {
-        gsap.set(scene, { x: 0, y: V });
+        gsap.set(scene, { x: 0, y: V, scale: 0.96 });
       }
     });
 
     const allBars = stage.querySelectorAll(".skew-bar");
-    gsap.set(allBars, { clearProps: "clipPath" });
+    gsap.set(allBars, { clearProps: "transform,opacity,clipPath" });
     gsap.set(stage.querySelectorAll(".stat-card, .hero-portrait-frame, .hero-copy, .contact-item, .cv-link"), {
-      clearProps: "x,y,scale,xPercent"
+      clearProps: "x,y,scale,xPercent,opacity"
     });
 
     const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
@@ -221,10 +416,10 @@
         const photoFrame = scene.querySelector(".hero-portrait-frame");
         const heroCopy = scene.querySelector(".hero-copy");
         if (photoFrame) {
-          tl.fromTo(photoFrame, { scale: 1 }, { scale: 0.92, duration: 1, ease: "sine.inOut" }, 0);
+          tl.fromTo(photoFrame, { scale: 1 }, { scale: 0.92, duration: 1, ease: "none" }, 0);
         }
         if (heroCopy) {
-          tl.fromTo(heroCopy, { y: 0 }, { y: -48, duration: 1, ease: "sine.out" }, 0);
+          tl.fromTo(heroCopy, { y: 0 }, { y: -48, duration: 1, ease: "none" }, 0);
         }
         tl.set(scene, { autoAlpha: 0 }, 1.02);
 
@@ -256,45 +451,54 @@
           // Shift contacts upward by exact footer height so footer docks cleanly at bottom
           tl.fromTo(
             prevScene,
-            { y: prevRestY, x: 0 },
-            { y: prevRestY - h, x: 0, duration: transDur, ease: "sine.inOut", immediateRender: false },
+            { y: prevRestY, x: 0, scale: 1 },
+            { y: prevRestY - h, x: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
             t
           );
         } else if (prevType === "track") {
           tl.fromTo(
             prevScene,
-            { x: prevCenterX, y: 0 },
-            { x: -prevTrackW, y: 0, duration: transDur, ease: "sine.inOut", immediateRender: false },
+            { x: prevCenterX, y: 0, scale: 1 },
+            { x: -prevTrackW, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
             t
           );
           const barsOut = prevScene.querySelectorAll(".skew-curtain--out .skew-bar");
           if (barsOut.length) {
             tl.fromTo(
               barsOut,
-              { clipPath: "inset(100% 0% 0% 0%)" },
-              { clipPath: "inset(0% 0% 0% 0%)", duration: 0.65, stagger: 0.04, ease: "power2.in", immediateRender: false },
+              { scaleY: 0.82, yPercent: 0, opacity: 0.65 },
+              {
+                scaleY: 1.22,
+                yPercent: -14,
+                opacity: 0.98,
+                duration: 0.72,
+                stagger: 0.035,
+                ease: "none",
+                transformOrigin: "bottom center",
+                immediateRender: false
+              },
               t
             );
           }
         } else if (prevType === "rise-turn" || prevType === "pass") {
           tl.fromTo(
             prevScene,
-            { x: 0, y: prevRestY },
-            { x: -W, y: prevRestY, duration: transDur, ease: "sine.inOut", immediateRender: false },
+            { x: 0, y: prevRestY, scale: 1 },
+            { x: -W, y: prevRestY, scale: 0.94, duration: transDur, ease: "none", immediateRender: false },
             t
           );
         } else if (prevType === "tunnel") {
           tl.fromTo(
             prevScene,
-            { x: 0, y: 0 },
-            { x: 0, y: -V, duration: transDur, ease: "sine.inOut", immediateRender: false },
+            { x: 0, y: 0, scale: 1 },
+            { x: 0, y: -V, scale: 0.94, duration: transDur, ease: "none", immediateRender: false },
             t
           );
         } else {
           tl.fromTo(
             prevScene,
-            { x: 0, y: prevRestY },
-            { x: 0, y: -prevH, duration: transDur, ease: "sine.inOut", immediateRender: false },
+            { x: 0, y: prevRestY, scale: 1 },
+            { x: 0, y: -prevH, scale: 0.94, duration: transDur, ease: "none", immediateRender: false },
             t
           );
         }
@@ -307,17 +511,26 @@
         const centerX = qs ? -(qs.offsetLeft + qs.offsetWidth / 2 - W / 2) : -Math.round(W * 0.45);
         tl.fromTo(
           scene,
-          { x: W, y: 0 },
-          { x: centerX, y: 0, duration: transDur, ease: "sine.inOut", immediateRender: false },
+          { x: W, y: 0, scale: 1 },
+          { x: centerX, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
           t
         );
         const barsIn = scene.querySelectorAll(".skew-curtain--in .skew-bar");
         if (barsIn.length) {
           tl.fromTo(
             barsIn,
-            { clipPath: "inset(0% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 100% 0%)", duration: 0.7, stagger: 0.04, ease: "power2.out", immediateRender: false },
-            t + 0.12
+            { scaleY: 1.18, yPercent: 22, opacity: 0.95 },
+            {
+              scaleY: 0.82,
+              yPercent: 0,
+              opacity: 0.65,
+              duration: 0.78,
+              stagger: 0.035,
+              ease: "none",
+              transformOrigin: "top center",
+              immediateRender: false
+            },
+            t + 0.08
           );
         }
         prevCenterX = centerX;
@@ -325,22 +538,22 @@
       } else if (type === "pass" || type === "tunnel") {
         tl.fromTo(
           scene,
-          { x: W, y: 0 },
-          { x: 0, y: 0, duration: transDur, ease: "sine.inOut", immediateRender: false },
+          { x: W, y: 0, scale: 0.96 },
+          { x: 0, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
           t
         );
       } else if (type === "footer-rise") {
         tl.fromTo(
           scene,
-          { x: 0, y: V },
-          { x: 0, y: V - h, duration: transDur, ease: "sine.inOut", immediateRender: false },
+          { x: 0, y: V, scale: 1 },
+          { x: 0, y: V - h, scale: 1, duration: transDur, ease: "none", immediateRender: false },
           t
         );
       } else {
         tl.fromTo(
           scene,
-          { x: 0, y: V },
-          { x: 0, y: 0, duration: transDur, ease: "sine.inOut", immediateRender: false },
+          { x: 0, y: V, scale: 0.96 },
+          { x: 0, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
           t
         );
         if (id === "contacts") {
@@ -349,7 +562,7 @@
             tl.fromTo(
               cards,
               { xPercent: (i) => 12 * (i + 1) },
-              { xPercent: 0, duration: transDur * 0.9, ease: "sine.out", immediateRender: false },
+              { xPercent: 0, duration: transDur * 0.9, ease: "none", immediateRender: false },
               t
             );
           }
@@ -420,6 +633,7 @@
 
   function snapToStop(nextIdx, edge) {
     if (!state.active || !state.master || !state.stops.length) return;
+    const prevIdx = state.stopIdx;
     const idx = clamp(nextIdx, 0, state.stops.length - 1);
     const stop = state.stops[idx];
     const destPx = edge === "bottom" ? stop.bottomPx : stop.topPx;
@@ -433,17 +647,25 @@
     state.target = destPx;
     syncStageDots();
 
+    if (idx !== prevIdx) {
+      triggerEdgeKinetics(prevIdx, idx, stop);
+      animateSceneEntrance(stop, idx > prevIdx ? 1 : -1);
+    }
+
     if (!window.gsap) {
       applyProgress(destPx);
       return;
     }
 
+    const jumpDist = Math.abs(idx - prevIdx);
+    const dur = clamp(0.86 + jumpDist * 0.06, 0.88, 1.15);
+
     state.isSnapping = true;
     const proxy = { px: state.current };
     state.snapTween = window.gsap.to(proxy, {
       px: destPx,
-      duration: 0.62,
-      ease: "power3.out",
+      duration: dur,
+      ease: "power4.out",
       onUpdate: () => {
         applyProgress(proxy.px);
       },
@@ -477,11 +699,11 @@
     }
 
     const now = performance.now();
-    if (state.isSnapping || now < state.snapLockUntil) return;
+    if (now < state.snapLockUntil) return;
 
     const nextIdx = clamp(state.stopIdx + dir, 0, state.stops.length - 1);
     if (nextIdx !== state.stopIdx) {
-      state.snapLockUntil = now + 560;
+      state.snapLockUntil = now + 280;
       state.wheelAccum = 0;
       snapToStop(nextIdx, dir < 0 ? "bottom" : "top");
     }
@@ -489,7 +711,7 @@
 
   function onWheel(e) {
     if (!state.active || state.isGoing || isBlocked()) return;
-    if (isScrollableChild(e.target)) return;
+    if (isScrollableChild(e.target) || isInsideTunnelZone(e.target)) return;
 
     let delta = e.deltaY || e.deltaX || 0;
     if (e.deltaMode === 1) delta *= 24;
@@ -510,7 +732,7 @@
       }
     }
 
-    if (state.isSnapping || now < state.snapLockUntil) {
+    if (now < state.snapLockUntil) {
       state.lastWheelAt = now;
       return;
     }
@@ -566,6 +788,7 @@
 
   function onPointerDown(e) {
     if (!state.active || state.isGoing || isBlocked()) return;
+    if (isInsideTunnelZone(e.target)) return;
     if (e.pointerType !== "touch" && e.pointerType !== "pen") return;
     if (e.target.closest("a, button, input")) return;
     state.dragging = true;
@@ -697,9 +920,13 @@
       return;
     }
 
+    const prevIdx = state.stopIdx;
     const stage = document.getElementById("stage");
     if (!stage || !window.gsap) return;
     state.isGoing = true;
+    if (idx !== prevIdx) {
+      triggerEdgeKinetics(prevIdx, idx, state.stops[idx]);
+    }
     window.gsap.to(stage, {
       opacity: 0,
       duration: 0.24,
@@ -709,6 +936,7 @@
         state.target = destPx;
         applyProgress(destPx);
         syncStageDots();
+        animateSceneEntrance(state.stops[idx], idx >= prevIdx ? 1 : -1);
         window.gsap.to(stage, {
           opacity: 1,
           duration: 0.28,
@@ -761,9 +989,17 @@
       state.snapTween = null;
       state.isSnapping = false;
     }
+    if (state.kinTl) {
+      state.kinTl.kill();
+      state.kinTl = null;
+    }
     if (state.master) {
       state.master.kill();
       state.master = null;
+    }
+    const kinHost = document.getElementById("stage-kinetics");
+    if (kinHost && window.gsap) {
+      window.gsap.set(kinHost.querySelectorAll(".kin-blade, .kin-top-blade"), { clearProps: "all" });
     }
     const stage = document.getElementById("stage");
     if (stage && window.gsap) {

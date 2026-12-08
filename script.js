@@ -25,6 +25,7 @@
       "chap.contacts_plain": "Contacts & CV Downloads",
       "tunnel.eyebrow": "08 / VISUAL & DATA ARCHIVE",
       "tunnel.title": "Depth of Proof",
+      "tunnel.wheel_hint": "SCROLL CENTER ⇄",
       "tunnel.inspect": "Inspect Visual →",
       "drawer.kicker": "NAVIGATION",
       "drawer.bio": "Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang focused on data analytics, systems analysis, software QA, and Python process automation.",
@@ -143,6 +144,7 @@
       "chap.contacts_plain": "Kontak & Unduh CV",
       "tunnel.eyebrow": "08 / ARSIP VISUAL & DATA",
       "tunnel.title": "Kedalaman Bukti",
+      "tunnel.wheel_hint": "SCROLL TENGAH ⇄",
       "tunnel.inspect": "Lihat Detail Visual →",
       "drawer.kicker": "NAVIGASI",
       "drawer.bio": "Mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) Semarang dengan fokus analitika data, analisis sistem, software QA, dan otomasi proses Python.",
@@ -1372,8 +1374,9 @@
   }
 
   function initTunnelGallery() {
+    const tunnelInner = document.getElementById("tunnel-inner");
     const cards = Array.from(document.querySelectorAll("#tunnel .tunnel-card"));
-    if (!cards.length) return;
+    if (!tunnelInner || !cards.length) return;
 
     const prevBtn = document.getElementById("tunnel-prev");
     const nextBtn = document.getElementById("tunnel-next");
@@ -1383,7 +1386,36 @@
     const dotsWrap = document.getElementById("tunnel-dots");
     const inspectBtn = document.getElementById("tunnel-inspect-btn");
 
+    const n = cards.length;
+    let targetPos = 0;
+    let currentPos = 0;
     let activeIdx = 0;
+    let wheelAccum = 0;
+    let lastWheelAt = 0;
+    let wheelCooldownUntil = 0;
+    let isDragging = false;
+    let dragPointerId = null;
+    let dragStartX = 0;
+    let dragStartPos = 0;
+    let dragMoved = false;
+    let tickerAttached = false;
+
+    const wrapIndex = (idx) => ((Math.round(idx) % n) + n) % n;
+
+    function shortestDelta(from, to) {
+      let d = ((to - wrapIndex(from)) % n + n + n / 2) % n - n / 2;
+      if (d === -n / 2) d = n / 2;
+      return d;
+    }
+
+    function isUiOverlayOpen() {
+      if (document.body.classList.contains("is-preloading")) return true;
+      const dModal = document.getElementById("detail-modal") || document.getElementById("modal");
+      if (dModal && !dModal.hidden) return true;
+      const drawer = document.getElementById("menu-drawer");
+      if (drawer && !drawer.hidden) return true;
+      return false;
+    }
 
     function openCardModal(card) {
       const imgEl = card.querySelector("img");
@@ -1401,71 +1433,63 @@
       });
     }
 
-    if (dotsWrap) {
-      dotsWrap.innerHTML = "";
-      cards.forEach((card, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "tunnel-dot" + (i === 0 ? " is-active" : "");
-        dot.setAttribute("aria-label", "Visual " + String(i + 1));
-        dot.addEventListener("click", () => {
-          activeIdx = i;
-          renderTunnelState();
-        });
-        dotsWrap.appendChild(dot);
-      });
-    }
-
-    function renderTunnelState() {
-      const isStageMode = Boolean(window.Stage && window.Stage.isActive());
-      const n = cards.length;
-      const cur = cards[activeIdx];
-
+    function syncHud() {
+      const idx = wrapIndex(targetPos);
+      activeIdx = idx;
+      const cur = cards[idx];
       if (counterEl) {
-        counterEl.textContent = String(activeIdx + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+        counterEl.textContent = String(idx + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
       }
       if (capEyebrow && cur) capEyebrow.textContent = cur.dataset.eyebrow || "";
       if (capTitle && cur) capTitle.textContent = cur.dataset.title || "";
       if (dotsWrap) {
-        dotsWrap.querySelectorAll(".tunnel-dot").forEach((d, idx) => {
-          d.classList.toggle("is-active", idx === activeIdx);
+        dotsWrap.querySelectorAll(".tunnel-dot").forEach((d, i) => {
+          d.classList.toggle("is-active", i === idx);
         });
       }
+    }
 
+    function renderTunnelFrame(pos) {
+      const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+      const centerIdx = wrapIndex(pos);
       cards.forEach((card, i) => {
-        card.classList.toggle("is-center", i === activeIdx);
+        card.classList.toggle("is-center", i === centerIdx);
         if (!isStageMode) {
           card.style.transform = "";
           card.style.opacity = "";
           card.style.zIndex = "";
           card.style.pointerEvents = "";
+          delete card.dataset.dist;
           return;
         }
 
-        let d = i - activeIdx;
-        if (d > n / 2) d -= n;
-        if (d < -n / 2) d += n;
-
+        const d = ((i - pos) % n + n + n / 2) % n - n / 2;
         const absD = Math.abs(d);
-        if (absD === 0) {
-          card.style.transform = "translate(-50%, -50%) translate3d(0px, 0px, 0px) scale(1) rotateY(0deg)";
-          card.style.opacity = "1";
-          card.style.zIndex = "20";
-          card.style.pointerEvents = "auto";
-        } else if (absD === 1) {
-          const xPct = d * 64;
-          const ry = -16 * d;
-          card.style.transform = "translate(-50%, -50%) translate3d(" + xPct + "%, 0px, -170px) scale(0.82) rotateY(" + ry + "deg)";
-          card.style.opacity = "0.68";
-          card.style.zIndex = "15";
-          card.style.pointerEvents = "auto";
-        } else if (absD === 2) {
-          const xPct = d * 56;
-          const ry = -22 * Math.sign(d);
-          card.style.transform = "translate(-50%, -50%) translate3d(" + xPct + "%, 0px, -340px) scale(0.64) rotateY(" + ry + "deg)";
-          card.style.opacity = "0.24";
-          card.style.zIndex = "10";
-          card.style.pointerEvents = "auto";
+        const sign = d < 0 ? -1 : 1;
+        card.dataset.dist = absD.toFixed(2);
+
+        if (absD <= 2.65) {
+          const xPct = d * 68 - sign * Math.max(0, absD - 1) * 14;
+          const yPx = Math.pow(absD, 1.35) * 7;
+          const zPx = -175 * absD;
+          const scale = Math.max(0.52, 1 - absD * 0.18);
+          const rotY = Math.max(-32, Math.min(32, -18 * d));
+          const opacity = absD <= 1 ? 1 - absD * 0.30 : Math.max(0, 0.70 - (absD - 1) * 0.44);
+          card.style.transform =
+            "translate(-50%, -50%) translate3d(" +
+            xPct.toFixed(2) +
+            "%, " +
+            yPx.toFixed(2) +
+            "px, " +
+            zPx.toFixed(2) +
+            "px) scale(" +
+            scale.toFixed(4) +
+            ") rotateY(" +
+            rotY.toFixed(2) +
+            "deg)";
+          card.style.opacity = opacity.toFixed(3);
+          card.style.zIndex = String(Math.round(30 - absD * 10));
+          card.style.pointerEvents = absD < 2.2 ? "auto" : "none";
         } else {
           card.style.transform = "translate(-50%, -50%) translate3d(0px, 0px, -540px) scale(0.5)";
           card.style.opacity = "0";
@@ -1475,37 +1499,166 @@
       });
     }
 
+    function stepBy(deltaSteps) {
+      targetPos = Math.round(targetPos) + deltaSteps;
+      syncHud();
+      if (!window.gsap) {
+        currentPos = targetPos;
+        renderTunnelFrame(currentPos);
+      }
+    }
+
+    function goToNearest(idx) {
+      targetPos = Math.round(targetPos) + shortestDelta(targetPos, idx);
+      syncHud();
+      if (!window.gsap) {
+        currentPos = targetPos;
+        renderTunnelFrame(currentPos);
+      }
+    }
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = "";
+      cards.forEach((_card, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "tunnel-dot" + (i === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", "Visual " + String(i + 1));
+        dot.addEventListener("click", () => goToNearest(i));
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    if (window.gsap && !tickerAttached) {
+      tickerAttached = true;
+      window.gsap.ticker.add((_time, deltaMs) => {
+        const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+        if (!isStageMode) {
+          if (currentPos !== targetPos) {
+            currentPos = targetPos;
+            renderTunnelFrame(currentPos);
+          }
+          return;
+        }
+        const diff = targetPos - currentPos;
+        if (Math.abs(diff) < 0.0008) {
+          if (currentPos !== targetPos) {
+            currentPos = targetPos;
+            renderTunnelFrame(currentPos);
+          }
+          return;
+        }
+        const dt = Math.min(0.05, Math.max(0.001, (deltaMs || 16.67) / 1000));
+        currentPos += diff * (1 - Math.pow(1 - 0.14, dt * 60));
+        renderTunnelFrame(currentPos);
+      });
+    }
+
+    tunnelInner.addEventListener(
+      "wheel",
+      (e) => {
+        const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+        if (!isStageMode || isUiOverlayOpen()) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (e.deltaMode === 1) delta *= 24;
+        else if (e.deltaMode === 2) delta *= 300;
+        if (!delta) return;
+
+        const now = performance.now();
+        if (now - lastWheelAt > 180) wheelAccum = 0;
+        lastWheelAt = now;
+        wheelAccum += delta;
+
+        if (Math.abs(wheelAccum) >= 32 && now >= wheelCooldownUntil) {
+          const dir = wheelAccum > 0 ? 1 : -1;
+          wheelAccum = 0;
+          wheelCooldownUntil = now + 115;
+          stepBy(dir);
+        }
+      },
+      { passive: false }
+    );
+
+    tunnelInner.addEventListener("pointerdown", (e) => {
+      const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+      if (!isStageMode || isUiOverlayOpen()) return;
+      if (e.button && e.button !== 0) return;
+      if (e.target.closest("button, a")) return;
+      isDragging = true;
+      dragPointerId = e.pointerId;
+      dragStartX = e.clientX;
+      dragStartPos = targetPos;
+      dragMoved = false;
+      tunnelInner.classList.add("is-dragging");
+      try {
+        tunnelInner.setPointerCapture(e.pointerId);
+      } catch (err) {}
+    });
+
+    tunnelInner.addEventListener("pointermove", (e) => {
+      if (!isDragging || e.pointerId !== dragPointerId) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) >= 8) dragMoved = true;
+      targetPos = dragStartPos - dx / 220;
+      syncHud();
+      if (!window.gsap) {
+        currentPos = targetPos;
+        renderTunnelFrame(currentPos);
+      }
+    });
+
+    function endTunnelDrag(e) {
+      if (!isDragging || e.pointerId !== dragPointerId) return;
+      isDragging = false;
+      tunnelInner.classList.remove("is-dragging");
+      try {
+        tunnelInner.releasePointerCapture(e.pointerId);
+      } catch (err) {}
+      targetPos = Math.round(targetPos);
+      syncHud();
+      if (!window.gsap) {
+        currentPos = targetPos;
+        renderTunnelFrame(currentPos);
+      }
+      setTimeout(() => {
+        dragMoved = false;
+      }, 40);
+    }
+
+    tunnelInner.addEventListener("pointerup", endTunnelDrag);
+    tunnelInner.addEventListener("pointercancel", endTunnelDrag);
+
     cards.forEach((card, i) => {
       card.addEventListener("click", () => {
+        if (dragMoved) return;
         const isStageMode = Boolean(window.Stage && window.Stage.isActive());
         if (isStageMode && i !== activeIdx) {
-          activeIdx = i;
-          renderTunnelState();
+          goToNearest(i);
         } else {
           openCardModal(card);
         }
       });
     });
 
-    prevBtn?.addEventListener("click", () => {
-      activeIdx = (activeIdx - 1 + cards.length) % cards.length;
-      renderTunnelState();
-    });
-
-    nextBtn?.addEventListener("click", () => {
-      activeIdx = (activeIdx + 1) % cards.length;
-      renderTunnelState();
-    });
+    prevBtn?.addEventListener("click", () => stepBy(-1));
+    nextBtn?.addEventListener("click", () => stepBy(1));
 
     inspectBtn?.addEventListener("click", () => {
       if (cards[activeIdx]) openCardModal(cards[activeIdx]);
     });
 
     document.addEventListener("stage:modechange", () => {
-      setTimeout(renderTunnelState, 30);
+      setTimeout(() => {
+        syncHud();
+        renderTunnelFrame(currentPos);
+      }, 30);
     });
 
-    renderTunnelState();
+    syncHud();
+    renderTunnelFrame(currentPos);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

@@ -6,7 +6,7 @@
   <title>Sultan Herawan | Information Systems Portfolio</title>
   <meta name="description" content="Portfolio of Muhammad Sultan Hafidz Herawan — Information Systems undergraduate at UDINUS Semarang focused on data analytics, systems analysis, software QA, and process automation.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
@@ -110,6 +110,38 @@
 
   <!-- Magnetic Page Indicator Rail (desktop stage) -->
   <nav class="stage-dots" id="stage-dots" aria-label="Section progress"></nav>
+
+  <!-- Multi-Edge Kinetic Transition Ribbons (Right, Left, Top — desktop stage only) -->
+  <div class="stage-kinetics" id="stage-kinetics" aria-hidden="true">
+    <div class="kin-cluster kin-cluster--right">
+      <span class="kin-blade kb--deep"></span>
+      <span class="kin-blade kb--royal"></span>
+      <span class="kin-blade kb--sky"></span>
+      <span class="kin-blade kb--accent"></span>
+      <span class="kin-blade kb--slate"></span>
+      <span class="kin-blade kb--deep"></span>
+      <span class="kin-blade kb--sky"></span>
+      <span class="kin-blade kb--royal"></span>
+    </div>
+    <div class="kin-cluster kin-cluster--left">
+      <span class="kin-blade kb--royal"></span>
+      <span class="kin-blade kb--sky"></span>
+      <span class="kin-blade kb--deep"></span>
+      <span class="kin-blade kb--accent"></span>
+      <span class="kin-blade kb--slate"></span>
+      <span class="kin-blade kb--royal"></span>
+      <span class="kin-blade kb--sky"></span>
+    </div>
+    <div class="kin-cluster kin-cluster--top">
+      <span class="kin-top-blade ktb--deep"></span>
+      <span class="kin-top-blade ktb--sky"></span>
+      <span class="kin-top-blade ktb--royal"></span>
+      <span class="kin-top-blade ktb--accent"></span>
+      <span class="kin-top-blade ktb--slate"></span>
+      <span class="kin-top-blade ktb--sky"></span>
+      <span class="kin-top-blade ktb--deep"></span>
+    </div>
+  </div>
 
   <!-- Multi-Axis Stage (>=1024px virtual belok-belok, <1024px vertical flow) -->
   <main id="stage">
@@ -239,10 +271,13 @@
     <section id="quote-1" class="scene panel panel--quote" data-type="track" data-theme="dark" data-section="quote-1" aria-label="Editorial statement">
       <div class="skew-curtain skew-curtain--in" aria-hidden="true">
         <span class="skew-bar sb--royal"></span>
+        <span class="skew-bar sb--paper"></span>
         <span class="skew-bar sb--ink"></span>
         <span class="skew-bar sb--sky"></span>
         <span class="skew-bar sb--slate"></span>
         <span class="skew-bar sb--royal"></span>
+        <span class="skew-bar sb--paper"></span>
+        <span class="skew-bar sb--sky"></span>
         <span class="skew-bar sb--ink"></span>
       </div>
       <div class="quote-sweep">
@@ -251,9 +286,13 @@
       </div>
       <div class="skew-curtain skew-curtain--out" aria-hidden="true">
         <span class="skew-bar sb--ink"></span>
+        <span class="skew-bar sb--paper"></span>
         <span class="skew-bar sb--slate"></span>
         <span class="skew-bar sb--sky"></span>
         <span class="skew-bar sb--royal"></span>
+        <span class="skew-bar sb--sky"></span>
+        <span class="skew-bar sb--paper"></span>
+        <span class="skew-bar sb--slate"></span>
         <span class="skew-bar sb--ink"></span>
       </div>
     </section>
@@ -409,10 +448,13 @@
     <section id="quote-2" class="scene panel panel--quote" data-type="track" data-theme="dark" data-section="quote-2" aria-label="Editorial statement">
       <div class="skew-curtain skew-curtain--in" aria-hidden="true">
         <span class="skew-bar sb--sky"></span>
+        <span class="skew-bar sb--paper"></span>
         <span class="skew-bar sb--ink"></span>
         <span class="skew-bar sb--royal"></span>
         <span class="skew-bar sb--slate"></span>
         <span class="skew-bar sb--sky"></span>
+        <span class="skew-bar sb--paper"></span>
+        <span class="skew-bar sb--royal"></span>
         <span class="skew-bar sb--ink"></span>
       </div>
       <div class="quote-sweep">
@@ -421,8 +463,12 @@
       </div>
       <div class="skew-curtain skew-curtain--out" aria-hidden="true">
         <span class="skew-bar sb--ink"></span>
+        <span class="skew-bar sb--paper"></span>
         <span class="skew-bar sb--royal"></span>
         <span class="skew-bar sb--slate"></span>
+        <span class="skew-bar sb--sky"></span>
+        <span class="skew-bar sb--royal"></span>
+        <span class="skew-bar sb--paper"></span>
         <span class="skew-bar sb--sky"></span>
         <span class="skew-bar sb--ink"></span>
       </div>
@@ -463,6 +509,7 @@
             <h2 class="section-display tunnel-heading" data-i18n="tunnel.title">Depth of Proof</h2>
           </div>
           <div class="tunnel-nav-top" aria-label="Archive navigation">
+            <span class="tunnel-wheel-hint" data-i18n="tunnel.wheel_hint">SCROLL CENTER &rlarr;</span>
             <button type="button" class="tunnel-nav-btn" id="tunnel-prev" aria-label="Previous visual">&larr;</button>
             <span class="tunnel-counter mono" id="tunnel-counter">01 / 10</span>
             <button type="button" class="tunnel-nav-btn" id="tunnel-next" aria-label="Next visual">&rarr;</button>
@@ -660,7 +707,7 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/data/certificates.js?v=7"></script>
-  <script src="assets/js/stage.js?v=7"></script>
-  <script src="script.js?v=8"></script>
+  <script src="assets/js/stage.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
