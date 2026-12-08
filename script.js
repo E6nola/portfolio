@@ -25,8 +25,9 @@
       "chap.contacts_plain": "Contacts & CV Downloads",
       "tunnel.eyebrow": "08 / VISUAL & DATA ARCHIVE",
       "tunnel.title": "Depth of Proof",
+      "tunnel.inspect": "Inspect Visual →",
       "drawer.kicker": "NAVIGATION",
-      "drawer.bio": "Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang focused on data analytics, systems analysis, software QA, and Python workflow automation.",
+      "drawer.bio": "Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang focused on data analytics, systems analysis, software QA, and Python process automation.",
       "cta.download_cv": "Download CV",
       "motion.on": "Motion: ON",
       "motion.off": "Motion: Static",
@@ -37,7 +38,7 @@
       "about.eyebrow": "01 / ABOUT",
       "about.title": "Systems Thinker.<br>Practical Builder.",
       "about.lead": "Muhammad Sultan Hafidz Herawan is an Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS), Faculty of Smart Technology (FTC), Semarang.",
-      "about.body": "His work sits at the intersection of Information Systems: translating business workflows into structured system designs, auditing complex datasets, executing methodical QA testing, and building Python & AI automation pipelines.",
+      "about.body": "His work sits at the intersection of Information Systems: translating business workflows into structured system designs, auditing complex datasets, executing methodical QA testing, and building Python automation pipelines—with AI tools applied flexibly where they accelerate delivery.",
       "about.label_name": "FULL NAME",
       "about.label_campus": "UNIVERSITY & PROGRAM",
       "about.val_campus": "S1 Information Systems · Faculty of Smart Technology (FTC) · UDINUS",
@@ -69,10 +70,10 @@
       "comp.c2_desc": "Structured PHP 8 MVC routing, MySQL/SQLite schemas, AJAX live search, REST API integration, and responsive interfaces.",
       "comp.c3_title": "IS Governance, Security & Data",
       "comp.c3_desc": "ISO/IEC 27001/27002 audit, PDCA/ITSM controls, Python data cleaning, K-Means & Apriori/FP-Growth analytics.",
-      "comp.c4_title": "AI Workflow Automation",
-      "comp.c4_desc": "Scheduled Python scrapers, HTTP/MCP knowledge hubs with SQLite FTS5, and audited AI-assisted task pipelines.",
+      "comp.c4_title": "Process Automation & Tooling",
+      "comp.c4_desc": "Scheduled Python services, REST API integrations, desktop utilities, and AI-assisted workflows when rapid execution matters.",
       "quote.two": "Clean Data. Clear Logic.",
-      "quote.two_sub": "AI accelerates execution, while human audit guarantees every number and edge case holds up.",
+      "quote.two_sub": "Sound engineering and clean data come first; modern AI tools simply amplify speed when needed.",
       "time.eyebrow": "04 / ACADEMIC & PROJECT TRACK",
       "time.title": "Milestone Track",
       "time.note": "Key academic, engineering, and certification milestones completed to date.",
@@ -87,7 +88,7 @@
       "proj.eyebrow": "05 / SELECTED WORK",
       "proj.title": "Projects & Repositories",
       "proj.f_all": "All",
-      "proj.f_data": "Data & AI",
+      "proj.f_data": "Data & Automation",
       "proj.f_sys": "Systems & Business",
       "proj.f_web": "Web & Live Demos",
       "proj.show_all": "Show All Projects",
@@ -142,8 +143,9 @@
       "chap.contacts_plain": "Kontak & Unduh CV",
       "tunnel.eyebrow": "08 / ARSIP VISUAL & DATA",
       "tunnel.title": "Kedalaman Bukti",
+      "tunnel.inspect": "Lihat Detail Visual →",
       "drawer.kicker": "NAVIGASI",
-      "drawer.bio": "Mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) Semarang dengan fokus analitika data, analisis sistem, software QA, dan otomasi workflow Python.",
+      "drawer.bio": "Mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) Semarang dengan fokus analitika data, analisis sistem, software QA, dan otomasi proses Python.",
       "cta.download_cv": "Unduh CV",
       "motion.on": "Animasi: AKTIF",
       "motion.off": "Animasi: Statis",
@@ -154,7 +156,7 @@
       "about.eyebrow": "01 / TENTANG SAYA",
       "about.title": "Pemikir Sistem.<br>Eksekutor Praktis.",
       "about.lead": "Muhammad Sultan Hafidz Herawan adalah mahasiswa Program Studi S1 Sistem Informasi, Fakultas Teknologi Cerdas (FTC), Universitas Dian Nuswantoro (UDINUS) Semarang.",
-      "about.body": "Fokus keahliannya berada di inti disiplin Sistem Informasi: menerjemahkan proses bisnis menjadi rancangan sistem terstruktur, mengaudit dataset kompleks, menjalankan pengujian QA secara metodis, serta membangun pipeline otomasi Python dan AI.",
+      "about.body": "Fokus keahliannya berada di inti disiplin Sistem Informasi: menerjemahkan proses bisnis menjadi rancangan sistem terstruktur, mengaudit dataset kompleks, menjalankan pengujian QA secara metodis, serta membangun pipeline otomasi Python—dengan pemanfaatan AI secara fleksibel untuk mempercepat eksekusi.",
       "about.label_name": "NAMA LENGKAP",
       "about.label_campus": "UNIVERSITAS & PRODI",
       "about.val_campus": "S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS",
@@ -186,10 +188,10 @@
       "comp.c2_desc": "Arsitektur PHP 8 MVC, skema MySQL/SQLite, live search AJAX, integrasi REST API, dan UI responsif.",
       "comp.c3_title": "Tata Kelola SI, Keamanan & Data",
       "comp.c3_desc": "Audit ISO/IEC 27001/27002, kontrol PDCA/ITSM, pembersihan data Python, K-Means & Apriori/FP-Growth.",
-      "comp.c4_title": "Otomasi Workflow AI",
-      "comp.c4_desc": "Penjadwal Python terotomatisasi, hub pengetahuan HTTP/MCP SQLite FTS5, dan pipeline kerja teraudit.",
+      "comp.c4_title": "Otomasi Proses & Integrasi Sistem",
+      "comp.c4_desc": "Layanan penjadwal Python, integrasi REST API, utilitas desktop, serta pemanfaatan AI secara fleksibel untuk mempercepat eksekusi kerja.",
       "quote.two": "Data Bersih. Logika Jelas.",
-      "quote.two_sub": "AI mempercepat pengerjaan, sementara audit manusia memastikan setiap angka dan kasus tepi valid.",
+      "quote.two_sub": "Rekayasa sistem dan kebersihan data adalah fondasi utama; alat AI modern melengkapi kecepatan kerja secara terukur.",
       "time.eyebrow": "04 / REKAM JEJAK AKADEMIK & PROYEK",
       "time.title": "Linimasa Pencapaian",
       "time.note": "Tonggak utama akademik, proyek rekayasa sistem, dan sertifikasi profesional yang telah diselesaikan.",
@@ -204,7 +206,7 @@
       "proj.eyebrow": "05 / KARYA PILIHAN",
       "proj.title": "Proyek & Repositori",
       "proj.f_all": "Semua",
-      "proj.f_data": "Data & AI",
+      "proj.f_data": "Data & Otomasi",
       "proj.f_sys": "Sistem & Bisnis",
       "proj.f_web": "Web & Live Demo",
       "proj.show_all": "Tampilkan Semua Proyek",
@@ -262,9 +264,9 @@
       },
       tags: ["BPMN / UML", "DFD Level 0-1", "Fishbone", "Black-Box (EP/BVA)", "White-Box", "Design Thinking"],
       images: [
-        { src: "assets/mahar-usecase.jpg", caption: "Use Case Diagram — Mahar Indah Kudus" },
-        { src: "assets/mahar-dfd0.jpg", caption: "DFD Level 0 — Mahar Indah Kudus" },
-        { src: "assets/mahar-menu.jpg", caption: "Product Flow UI — Mahar Indah Kudus" }
+        { src: "assets/visuals/comp-01-systems.webp", caption: "Systems Analysis & QA Test Matrix" },
+        { src: "assets/visuals/arch-01-uml.webp", caption: "Use Case Architecture — Custom Order IS" },
+        { src: "assets/visuals/arch-03-dfd.webp", caption: "DFD Level 0 — Process Architecture" }
       ]
     },
     web: {
@@ -288,7 +290,8 @@
       },
       tags: ["PHP 8 MVC", "MySQL / SQLite", "AJAX", "REST API", "HTML5 / CSS3", "GitHub Pages"],
       images: [
-        { src: "assets/mahar-menu.jpg", caption: "Web Catalog & Database UI" }
+        { src: "assets/visuals/comp-02-web.webp", caption: "Web Engineering & Relational SQL Mockup" },
+        { src: "assets/visuals/arch-05-web-mvc.webp", caption: "MVC Web Catalog & Live Search UI" }
       ]
     },
     governance: {
@@ -300,56 +303,62 @@
       },
       points: {
         en: [
-          "Audited 541,909 UCI Online Retail rows across 38 countries; filtered 24.93% missing CustomerIDs and return invoices to 397,884 clean rows and 4,275 customer profiles.",
+          "Audited 541,909 retail transaction rows across 38 markets; filtered 24.93% missing CustomerIDs and return invoices to 397,884 clean rows and 4,275 customer profiles.",
           "Built RFM clustering (log1p, Z-Score, K-Means) and Market Basket Analysis (Apriori & FP-Growth) in Python.",
           "Mapped legacy-to-ERP transformation (SD, PP, MM, FI/CO modules and multi-level BOM/MRP) and REA accounting data models."
         ],
         id: [
-          "Mengaudit 541.909 baris transaksi UCI Online Retail (38 negara); menyaring 24,93% CustomerID kosong & faktur retur menjadi 397.884 baris bersih dan 4.275 profil.",
+          "Mengaudit 541.909 baris transaksi ritel (38 pasar); menyaring 24,93% CustomerID kosong & faktur retur menjadi 397.884 baris bersih dan 4.275 profil.",
           "Menerapkan klastering RFM (log1p, Z-Score, K-Means) serta Market Basket Analysis (Apriori & FP-Growth) di Python.",
           "Memetakan transformasi sistem legacy ke ERP (modul SD, PP, MM, FI/CO & MRP/BOM) serta model data semantik akuntansi REA."
         ]
       },
       tags: ["Python (Pandas/Scikit-learn)", "RFM & K-Means", "ISO/IEC 27001", "ERP / MRP", "REA Accounting", "Excel P&L"],
       images: [
-        { src: "assets/erp-tobe.jpg", caption: "To-Be Enterprise ERP Architecture" }
+        { src: "assets/visuals/comp-03-governance.webp", caption: "Governance, ERP & Data Audit Overview" },
+        { src: "assets/visuals/arch-02-rfm-data.webp", caption: "Transaction Audit & RFM Clustering Visualization" },
+        { src: "assets/visuals/arch-07-erp-flow.webp", caption: "Enterprise ERP To-Be Architecture" }
       ]
     },
     ai: {
       eyebrow: { en: "COMPETENCY 04", id: "KOMPETENSI 04" },
-      title: { en: "Python & AI Workflow Automation", id: "Otomasi Workflow Python & Agen AI" },
+      title: { en: "Process Automation & System Tooling", id: "Otomasi Proses & Rekayasa Utilitas" },
       summary: {
-        en: "Designing reliable local automation scripts, indexed knowledge hubs, and desktop utilities with strict human verification.",
-        id: "Merancang skrip otomasi lokal yang andal, hub pengetahuan terindeks, dan utilitas desktop dengan verifikasi manusia."
+        en: "Designing reliable local automation pipelines, indexed knowledge hubs, and desktop utilities—applying AI selectively for speed while verifying every result.",
+        id: "Merancang pipeline otomasi lokal yang andal, hub pengetahuan terindeks, dan utilitas desktop—memanfaatkan AI secara terukur sambil memvalidasi setiap hasil."
       },
       points: {
         en: [
-          "Academic Portal Sync & Notification Service: scheduled Python scripts syncing recurring academic schedules and LMS deadlines to Markdown knowledge bases, webhooks, and Google Calendar.",
-          "Multi-Agent Knowledge Hub & Local LLM Gateway: HTTP/MCP server with SQLite FTS5 indexing across local Markdown knowledge bases.",
-          "Peripheral Gear Hub: lightweight Windows Rust Win32 tray daemon + PyQt6 UI managing HID profiles across 4 hardware devices."
+          "Automated Multi-Platform Operations & Notification Pipeline: scheduled Python services syncing external portals and REST APIs to Markdown knowledge bases, webhooks, and Google Calendar.",
+          "Unified Knowledge Indexing Hub & API Routing Service: local HTTP/MCP hub with SQLite FTS5 indexing across structured Markdown repositories.",
+          "Cross-Device Hardware Configuration Suite: lightweight Windows Rust Win32 tray daemon + PyQt6 UI managing USB-HID profiles across 4 hardware peripherals."
         ],
         id: [
-          "Academic Portal Sync & Notification Service: penjadwal Python yang menyinkronkan jadwal akademik berulang dan tenggat LMS ke basis pengetahuan Markdown, webhook, dan Google Calendar.",
-          "Multi-Agent Knowledge Hub & Gateway LLM Lokal: hub HTTP/MCP dengan indeks pencarian SQLite FTS5 pada basis pengetahuan Markdown.",
-          "Peripheral Gear Hub: tray daemon Rust Win32 ringan + antarmuka PyQt6 untuk manajemen profil HID 4 perangkat keras."
+          "Pipeline Otomasi Sinkronisasi Data & Notifikasi Multi-Platform: penjadwal Python yang menyinkronkan portal eksternal dan REST API ke basis pengetahuan Markdown, webhook, dan Google Calendar.",
+          "Hub Indeks Pengetahuan Terpadu & Layanan Routing API: hub HTTP/MCP lokal dengan indeks pencarian SQLite FTS5 pada repositori Markdown.",
+          "Sistem Konfigurasi Perangkat Keras Terpadu: tray daemon Rust Win32 ringan + antarmuka PyQt6 untuk manajemen profil USB-HID 4 perangkat."
         ]
       },
-      tags: ["Python Automation", "HTTP / MCP", "SQLite FTS5", "Rust Win32 + PyQt6", "Playwright", "REST APIs"],
-      images: []
+      tags: ["Python Automation", "HTTP / MCP", "SQLite FTS5", "Rust Win32 + PyQt6", "Playwright", "AI-Assisted Workflows"],
+      images: [
+        { src: "assets/visuals/comp-04-automation.webp", caption: "Process Automation & Integration Topology" },
+        { src: "assets/visuals/arch-04-sync-pipeline.webp", caption: "Multi-Platform Sync Pipeline" },
+        { src: "assets/visuals/arch-06-knowledge-hub.webp", caption: "Unified Knowledge Hub & FTS5 Index" }
+      ]
     }
   };
 
   const PROJECTS_DATA = [
     {
       cat: "data",
-      badge: { en: "DATA MINING · PYTHON", id: "DATA MINING · PYTHON" },
+      badge: { en: "DATA ANALYTICS · PYTHON", id: "ANALITIKA DATA · PYTHON" },
       title: {
-        en: "Online Retail Customer Segmentation (RFM & Data Mining)",
-        id: "Segmentasi Pelanggan Ritel Online (RFM & Data Mining)"
+        en: "Large-Scale E-Commerce Transaction Audit & Customer Segmentation",
+        id: "Audit Data Transaksi E-Commerce & Segmentasi Pelanggan Skala Besar"
       },
       summary: {
-        en: "Audited 541,909 UCI Online Retail rows across 38 countries, cleaning return invoices and missing IDs to 397,884 clean rows and 4,275 profiles for K-Means & Apriori/FP-Growth.",
-        id: "Mengaudit 541.909 baris UCI Online Retail (38 negara), membersihkan faktur retur dan ID kosong menjadi 397.884 baris bersih (4.275 profil) untuk K-Means & Apriori/FP-Growth."
+        en: "Audited and normalized 541,909 cross-border retail rows across 38 markets, cleaning return invoices and missing IDs into 397,884 verified records across 4,275 RFM customer profiles.",
+        id: "Mengaudit dan menormalisasi 541.909 baris transaksi ritel lintas negara (38 pasar), menyaring faktur retur dan ID kosong menjadi 397.884 baris bersih mencakup 4.275 profil RFM."
       },
       tags: ["Python", "Pandas", "K-Means", "Apriori / FP-Growth"],
       points: {
@@ -361,83 +370,95 @@
           "Mengidentifikasi 24,93% CustomerID kosong, faktur retur ('C'), dan anomali harga sebelum pemodelan.",
           "Menerapkan transformasi log1p, filter outlier P99, dan standardisasi Z-Score sebelum klastering."
         ]
-      }
+      },
+      images: [
+        { src: "assets/visuals/arch-02-rfm-data.webp", caption: "Data Cleaning Waterfall & RFM K-Means Clusters" }
+      ]
     },
     {
       cat: "data",
       badge: { en: "AUTOMATION · PYTHON", id: "OTOMASI · PYTHON" },
       title: {
-        en: "Academic Portal Sync & Notification Service",
-        id: "Academic Portal Sync & Notification Service"
+        en: "Automated Multi-Platform Operations & Notification Pipeline",
+        id: "Pipeline Otomasi Sinkronisasi Data & Notifikasi Multi-Platform"
       },
       summary: {
-        en: "Scheduled Python services tracking academic portal schedules and LMS deadlines, pushing structured alerts to Markdown knowledge bases, webhooks, and Google Calendar.",
-        id: "Layanan penjadwal Python yang memantau jadwal portal akademik dan tenggat LMS secara otomatis ke basis pengetahuan Markdown, webhook, dan Google Calendar."
+        en: "Scheduled Python services integrating external web portals and REST APIs with Markdown knowledge bases, webhook alerts, and Google Calendar.",
+        id: "Layanan penjadwal Python yang mengintegrasikan portal web dan REST API ke basis pengetahuan Markdown, notifikasi webhook, dan Google Calendar."
       },
       tags: ["Python", "Playwright", "REST API", "Google Calendar"],
       points: {
         en: [
-          "Eliminated repetitive manual portal checks through recurring academic portal and LMS synchronization.",
+          "Eliminated repetitive manual portal checks through recurring synchronization across active schedules and deadlines.",
           "Stores encrypted local session credentials using Windows DPAPI."
         ],
         id: [
-          "Mengeliminasi pengecekan manual berulang melalui sinkronisasi portal akademik dan LMS berkala.",
+          "Mengeliminasi pengecekan manual berulang melalui sinkronisasi portal dan tenggat berkala.",
           "Menyimpan token sesi lokal dengan enkripsi Windows DPAPI."
         ]
-      }
+      },
+      images: [
+        { src: "assets/visuals/arch-04-sync-pipeline.webp", caption: "Multi-Platform Sync & DPAPI Pipeline" }
+      ]
     },
     {
       cat: "data",
-      badge: { en: "SYSTEMS & AI OPS", id: "SISTEM & AI OPS" },
+      badge: { en: "SYSTEMS INTEGRATION", id: "INTEGRASI SISTEM" },
       title: {
-        en: "Multi-Agent Knowledge Hub & Local LLM Gateway",
-        id: "Multi-Agent Knowledge Hub & Gateway LLM Lokal"
+        en: "Unified Knowledge Indexing Hub & API Routing Service",
+        id: "Hub Indeks Pengetahuan Terpadu & Layanan Routing API"
       },
       summary: {
-        en: "Unified local HTTP/MCP hub with SQLite FTS5 indexing across Markdown knowledge bases and multi-provider routing across CLI coding agents.",
-        id: "Hub HTTP/MCP lokal terpadu dengan indeks pencarian SQLite FTS5 pada basis pengetahuan Markdown dan routing multi-provider lintas agen CLI."
+        en: "Local HTTP/MCP integration service with SQLite FTS5 full-text search indexing across structured Markdown repositories and automated multi-endpoint routing.",
+        id: "Layanan integrasi HTTP/MCP lokal dengan pencarian teks penuh SQLite FTS5 untuk repositori Markdown terstruktur serta routing permintaan lintas endpoint."
       },
       tags: ["HTTP / MCP", "SQLite FTS5", "Python", "Markdown"],
       points: {
         en: [
-          "Cross-agent session lookup and centralized note indexing without cloud lock-in."
+          "Cross-session lookup and centralized note indexing without cloud lock-in."
         ],
         id: [
-          "Pencarian sesi lintas agen dan pengindeksan catatan terpusat secara lokal."
+          "Pencarian lintas sesi dan pengindeksan catatan terpusat secara lokal."
         ]
-      }
+      },
+      images: [
+        { src: "assets/visuals/arch-06-knowledge-hub.webp", caption: "Local HTTP/MCP Hub & SQLite FTS5 Topology" }
+      ]
     },
     {
       cat: "data",
       badge: { en: "DESKTOP · RUST + PYTHON", id: "DESKTOP · RUST + PYTHON" },
       title: {
-        en: "Peripheral Gear Hub (Windows Utility)",
-        id: "Peripheral Gear Hub (Utilitas Desktop Windows)"
+        en: "Cross-Device Hardware Configuration Suite (Windows Desktop)",
+        id: "Sistem Konfigurasi Perangkat Keras Terpadu (Aplikasi Desktop Windows)"
       },
       summary: {
-        en: "Lightweight Rust Win32 tray daemon paired with a PyQt6 configuration UI managing HID button maps, DPI profiles, and lighting across 4 hardware devices.",
-        id: "Tray daemon ringan berbasis Rust Win32 bersama antarmuka PyQt6 untuk mengelola pemetaan tombol HID, profil DPI, dan pencahayaan 4 perangkat keras."
+        en: "Lightweight Rust Win32 tray daemon paired with a PyQt6 configuration UI managing USB-HID button maps, sensor profiles, and lighting across 4 peripherals.",
+        id: "Tray daemon ringan berbasis Rust Win32 bersama antarmuka PyQt6 untuk mengelola pemetaan tombol USB-HID, profil sensor, dan pencahayaan 4 perangkat."
       },
-      tags: ["Rust Win32", "PyQt6", "HID Protocol"],
+      tags: ["Rust Win32", "PyQt6", "USB-HID"],
       points: {
         en: [
-          "Separates low-footprint background tray service from the desktop settings UI."
+          "Separates low-footprint background tray service (~4.2 MB) from the desktop settings UI."
         ],
         id: [
-          "Memisahkan daemon latar belakang berbeban ringan dari antarmuka pengaturan desktop."
+          "Memisahkan daemon latar belakang berbeban ringan (~4,2 MB) dari antarmuka pengaturan desktop."
         ]
-      }
+      },
+      images: [
+        { src: "assets/visuals/arch-08-hardware-hub.webp", caption: "Cross-Device Hardware Suite UI & Curve" }
+      ]
     },
     {
       cat: "systems",
-      badge: { en: "TECHNOPRENEURSHIP", id: "TECHNOPRENEURSHIP" },
+      badge: { en: "VENTURE & FINANCIALS", id: "BISNIS & KEUANGAN" },
       title: {
-        en: "PawCare — Venture Plan, P&L & Pitch Deck",
-        id: "PawCare — Model Bisnis, Proyeksi P&L & Pitch Deck"
+        en: "Commercial Venture Blueprint & P&L Financial Model (Wadhwani 97%)",
+        id: "Perencanaan Model Bisnis & Proyeksi Keuangan P&L (Wadhwani 97%)"
       },
       summary: {
-        en: "Pet healthcare venture blueprint developed under the Wadhwani Entrepreneurship program (97% progress), featuring a structured Excel P&L model and 10-minute pitch deck.",
-        id: "Rencana bisnis layanan kesehatan hewan peliharaan pada program Wadhwani Entrepreneurship (progres 97%), lengkap dengan proyeksi P&L Excel dan dek presentasi 10 menit."
+        en: "End-to-end service venture blueprint developed under the Wadhwani Entrepreneurship program (97% progress), featuring a structured multi-period Excel P&L model and 10-minute pitch deck.",
+        id: "Rencana bisnis layanan komersial pada program Wadhwani Entrepreneurship (progres 97%), lengkap dengan proyeksi P&L Excel multi-periode dan dek presentasi 10 menit."
       },
       tags: ["Business Model", "Excel P&L", "Pitch Deck"],
       points: {
@@ -447,7 +468,10 @@
         id: [
           "Penyusunan asumsi pendapatan, rincian biaya operasional, dan analisis titik impas."
         ]
-      }
+      },
+      images: [
+        { src: "assets/visuals/arch-09-venture-pl.webp", caption: "12-Month Revenue vs OpEx & Break-Even Model" }
+      ]
     },
     {
       cat: "systems",
@@ -462,9 +486,9 @@
       },
       tags: ["Use Case", "DFD Level 0-1", "Fishbone", "UI Prototype"],
       images: [
-        { src: "assets/mahar-usecase.jpg", caption: "Use Case Diagram" },
-        { src: "assets/mahar-dfd0.jpg", caption: "DFD Level 0" },
-        { src: "assets/mahar-menu.jpg", caption: "Catalog UI" }
+        { src: "assets/visuals/arch-01-uml.webp", caption: "Use Case Architecture Diagram" },
+        { src: "assets/visuals/arch-03-dfd.webp", caption: "DFD Level 0 Process Architecture" },
+        { src: "assets/visuals/arch-05-web-mvc.webp", caption: "MVC Web Catalog & Live Search UI" }
       ]
     },
     {
@@ -604,7 +628,7 @@
         id: "Studi kasus integrasi silo penjualan, produksi (MRP/BOM), pengadaan, dan akuntansi ke dalam modul ERP terpadu."
       },
       tags: ["ERP", "MRP / BOM", "As-Is / To-Be"],
-      images: [{ src: "assets/erp-tobe.jpg", caption: "To-Be ERP Process Flow" }]
+      images: [{ src: "assets/visuals/arch-07-erp-flow.webp", caption: "To-Be Enterprise ERP Process Flow" }]
     },
     {
       cat: "systems",
@@ -1342,11 +1366,149 @@
     });
   }
 
+  function initTunnelGallery() {
+    const cards = Array.from(document.querySelectorAll("#tunnel .tunnel-card"));
+    if (!cards.length) return;
+
+    const prevBtn = document.getElementById("tunnel-prev");
+    const nextBtn = document.getElementById("tunnel-next");
+    const counterEl = document.getElementById("tunnel-counter");
+    const capEyebrow = document.getElementById("tunnel-caption-eyebrow");
+    const capTitle = document.getElementById("tunnel-caption-title");
+    const dotsWrap = document.getElementById("tunnel-dots");
+    const inspectBtn = document.getElementById("tunnel-inspect-btn");
+
+    let activeIdx = 0;
+
+    function openCardModal(card) {
+      const imgEl = card.querySelector("img");
+      const title = card.dataset.title || card.querySelector("strong")?.textContent || "";
+      const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
+      const eyebrow = card.dataset.eyebrow || "VISUAL ARCHIVE";
+      openModal({
+        eyebrow,
+        title,
+        summary: desc,
+        points: [],
+        tags: [],
+        images: imgEl ? [{ src: imgEl.getAttribute("src"), caption: title }] : [],
+        links: []
+      });
+    }
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = "";
+      cards.forEach((card, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "tunnel-dot" + (i === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", "Visual " + String(i + 1));
+        dot.addEventListener("click", () => {
+          activeIdx = i;
+          renderTunnelState();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function renderTunnelState() {
+      const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+      const n = cards.length;
+      const cur = cards[activeIdx];
+
+      if (counterEl) {
+        counterEl.textContent = String(activeIdx + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+      }
+      if (capEyebrow && cur) capEyebrow.textContent = cur.dataset.eyebrow || "";
+      if (capTitle && cur) capTitle.textContent = cur.dataset.title || "";
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll(".tunnel-dot").forEach((d, idx) => {
+          d.classList.toggle("is-active", idx === activeIdx);
+        });
+      }
+
+      cards.forEach((card, i) => {
+        card.classList.toggle("is-center", i === activeIdx);
+        if (!isStageMode) {
+          card.style.transform = "";
+          card.style.opacity = "";
+          card.style.zIndex = "";
+          card.style.pointerEvents = "";
+          return;
+        }
+
+        let d = i - activeIdx;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+
+        const absD = Math.abs(d);
+        if (absD === 0) {
+          card.style.transform = "translate(-50%, -50%) translate3d(0px, 0px, 0px) scale(1) rotateY(0deg)";
+          card.style.opacity = "1";
+          card.style.zIndex = "20";
+          card.style.pointerEvents = "auto";
+        } else if (absD === 1) {
+          const xPct = d * 64;
+          const ry = -16 * d;
+          card.style.transform = "translate(-50%, -50%) translate3d(" + xPct + "%, 0px, -170px) scale(0.82) rotateY(" + ry + "deg)";
+          card.style.opacity = "0.68";
+          card.style.zIndex = "15";
+          card.style.pointerEvents = "auto";
+        } else if (absD === 2) {
+          const xPct = d * 56;
+          const ry = -22 * Math.sign(d);
+          card.style.transform = "translate(-50%, -50%) translate3d(" + xPct + "%, 0px, -340px) scale(0.64) rotateY(" + ry + "deg)";
+          card.style.opacity = "0.24";
+          card.style.zIndex = "10";
+          card.style.pointerEvents = "auto";
+        } else {
+          card.style.transform = "translate(-50%, -50%) translate3d(0px, 0px, -540px) scale(0.5)";
+          card.style.opacity = "0";
+          card.style.zIndex = "1";
+          card.style.pointerEvents = "none";
+        }
+      });
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener("click", () => {
+        const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+        if (isStageMode && i !== activeIdx) {
+          activeIdx = i;
+          renderTunnelState();
+        } else {
+          openCardModal(card);
+        }
+      });
+    });
+
+    prevBtn?.addEventListener("click", () => {
+      activeIdx = (activeIdx - 1 + cards.length) % cards.length;
+      renderTunnelState();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      activeIdx = (activeIdx + 1) % cards.length;
+      renderTunnelState();
+    });
+
+    inspectBtn?.addEventListener("click", () => {
+      if (cards[activeIdx]) openCardModal(cards[activeIdx]);
+    });
+
+    document.addEventListener("stage:modechange", () => {
+      setTimeout(renderTunnelState, 30);
+    });
+
+    renderTunnelState();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     bindUI();
     splitAllChars();
     applyLanguage(currentLang);
     initScrollArchitecture();
+    initTunnelGallery();
     runPreloader();
   });
 })();

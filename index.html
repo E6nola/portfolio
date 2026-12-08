@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sultan Herawan | Information Systems Portfolio</title>
-  <meta name="description" content="Portfolio of Muhammad Sultan Hafidz Herawan — Information Systems undergraduate at UDINUS Semarang focused on data analytics, systems analysis, QA, and Python workflow automation.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <meta name="description" content="Portfolio of Muhammad Sultan Hafidz Herawan — Information Systems undergraduate at UDINUS Semarang focused on data analytics, systems analysis, software QA, and process automation.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
@@ -77,7 +77,7 @@
           <a href="#contacts" data-chapter="contacts"><span class="idx">09</span><span data-i18n="chap.contacts_plain">Contacts &amp; CV Downloads</span></a>
         </nav>
         <div class="drawer-meta">
-          <p class="drawer-bio" data-i18n="drawer.bio">Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang focused on data analytics, systems analysis, software QA, and Python workflow automation.</p>
+          <p class="drawer-bio" data-i18n="drawer.bio">Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang focused on data analytics, systems analysis, software QA, and Python process automation.</p>
           <div class="drawer-actions">
             <a class="pill-btn pill-btn--blue" href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" target="_blank" rel="noopener">
               <span class="btn-slide"><span class="lbl-a" data-i18n="cta.download_cv">Download CV</span><span class="lbl-b" aria-hidden="true" data-i18n="cta.download_cv">Download CV</span></span>
@@ -107,6 +107,9 @@
     <span class="hud-sep">&middot;</span>
     <span id="stage-hud-pct">0%</span>
   </div>
+
+  <!-- Magnetic Page Indicator Rail (desktop stage) -->
+  <nav class="stage-dots" id="stage-dots" aria-label="Section progress"></nav>
 
   <!-- Multi-Axis Stage (>=1024px virtual belok-belok, <1024px vertical flow) -->
   <main id="stage">
@@ -164,7 +167,7 @@
             Muhammad Sultan Hafidz Herawan is an Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS), Faculty of Smart Technology (FTC), Semarang.
           </p>
           <p class="body-text" data-i18n="about.body">
-            His work sits at the intersection of Information Systems: translating business workflows into structured system designs, auditing complex datasets, executing methodical QA testing, and building Python &amp; AI automation pipelines.
+            His work sits at the intersection of Information Systems: translating business workflows into structured system designs, auditing complex datasets, executing methodical QA testing, and building Python automation pipelines—with AI tools applied flexibly where they accelerate delivery.
           </p>
         </div>
 
@@ -269,7 +272,7 @@
         <div class="comp-cards" id="comp-cards" data-reveal>
           <button type="button" class="comp-card comp-card--1" data-comp="systems">
             <div class="comp-media">
-              <img src="assets/mahar-usecase.jpg" alt="Use case diagram modeling" loading="lazy">
+              <img src="assets/visuals/comp-01-systems.webp" alt="Systems analysis, BPMN, Use Case and QA matrix schematic" loading="lazy">
             </div>
             <div class="comp-body">
               <div class="comp-head-row">
@@ -282,7 +285,7 @@
 
           <button type="button" class="comp-card comp-card--2" data-comp="web">
             <div class="comp-media">
-              <img src="assets/mahar-menu.jpg" alt="Web MVC catalog and database interface" loading="lazy">
+              <img src="assets/visuals/comp-02-web.webp" alt="Web MVC catalog and relational database UI" loading="lazy">
             </div>
             <div class="comp-body">
               <div class="comp-head-row">
@@ -295,7 +298,7 @@
 
           <button type="button" class="comp-card comp-card--3" data-comp="governance">
             <div class="comp-media">
-              <img src="assets/erp-tobe.jpg" alt="Enterprise ERP to-be architecture" loading="lazy">
+              <img src="assets/visuals/comp-03-governance.webp" alt="IS governance, ERP pipeline and RFM data audit dashboard" loading="lazy">
             </div>
             <div class="comp-body">
               <div class="comp-head-row">
@@ -308,14 +311,14 @@
 
           <button type="button" class="comp-card comp-card--4" data-comp="ai">
             <div class="comp-media">
-              <img src="assets/mahar-dfd0.jpg" alt="Data flow diagram for automated systems" loading="lazy">
+              <img src="assets/visuals/comp-04-automation.webp" alt="Process automation and system integration topology" loading="lazy">
             </div>
             <div class="comp-body">
               <div class="comp-head-row">
-                <h3 data-i18n="comp.c4_title">AI Workflow Automation</h3>
+                <h3 data-i18n="comp.c4_title">Process Automation &amp; Tooling</h3>
                 <span class="comp-arrow" aria-hidden="true">&rarr;</span>
               </div>
-              <p data-i18n="comp.c4_desc">Scheduled Python scrapers, HTTP/MCP knowledge hubs with SQLite FTS5, and audited AI-assisted task pipelines.</p>
+              <p data-i18n="comp.c4_desc">Scheduled Python services, REST API integrations, desktop utilities, and AI-assisted workflows when rapid execution matters.</p>
             </div>
           </button>
         </div>
@@ -414,7 +417,7 @@
       </div>
       <div class="quote-sweep">
         <p class="quote-giant" data-split="chars" data-i18n="quote.two">Clean Data. Clear Logic.</p>
-        <span class="quote-sub" data-i18n="quote.two_sub">AI accelerates execution, while human audit guarantees every number and edge case holds up.</span>
+        <span class="quote-sub" data-i18n="quote.two_sub">Sound engineering and clean data come first; modern AI tools simply amplify speed when needed.</span>
       </div>
       <div class="skew-curtain skew-curtain--out" aria-hidden="true">
         <span class="skew-bar sb--ink"></span>
@@ -435,7 +438,7 @@
           </div>
           <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects">
             <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="proj.f_all">All</button>
-            <button type="button" class="filter-chip" data-filter="data" data-i18n="proj.f_data">Data &amp; AI</button>
+            <button type="button" class="filter-chip" data-filter="data" data-i18n="proj.f_data">Data &amp; Automation</button>
             <button type="button" class="filter-chip" data-filter="systems" data-i18n="proj.f_sys">Systems &amp; Business</button>
             <button type="button" class="filter-chip" data-filter="web" data-i18n="proj.f_web">Web &amp; Live Demos</button>
           </div>
@@ -451,75 +454,84 @@
       </div>
     </section>
 
-    <!-- 10. 3D Z-TUNNEL ARCHIVE (tunnel: enter X -> 3D Z fly-through -> exit Y, dark) -->
+    <!-- 10. 3D Z-TUNNEL ARCHIVE (tunnel: 1 magnetic stop with interactive 3D Coverflow, dark) -->
     <section id="tunnel" class="scene panel panel--tunnel" data-type="tunnel" data-theme="dark" data-section="tunnel">
       <div class="tunnel-view">
         <div class="tunnel-hud">
-          <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="tunnel.eyebrow">08 / VISUAL &amp; DATA ARCHIVE</span></div>
-          <h2 class="section-display tunnel-heading" data-i18n="tunnel.title">Depth of Proof</h2>
+          <div>
+            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="tunnel.eyebrow">08 / VISUAL &amp; DATA ARCHIVE</span></div>
+            <h2 class="section-display tunnel-heading" data-i18n="tunnel.title">Depth of Proof</h2>
+          </div>
+          <div class="tunnel-nav-top" aria-label="Archive navigation">
+            <button type="button" class="tunnel-nav-btn" id="tunnel-prev" aria-label="Previous visual">&larr;</button>
+            <span class="tunnel-counter mono" id="tunnel-counter">01 / 10</span>
+            <button type="button" class="tunnel-nav-btn" id="tunnel-next" aria-label="Next visual">&rarr;</button>
+          </div>
         </div>
 
         <div class="tunnel-inner" id="tunnel-inner">
-          <article class="tunnel-card tunnel-card--img" data-eyebrow="UML ARCHITECTURE · 01" data-title="Use Case Modeling — Mahar Indah Kudus">
-            <img src="assets/mahar-usecase.jpg" alt="Use Case Diagram Mahar Indah Kudus" loading="lazy">
-            <div class="tunnel-card-meta"><span>UML · MAHAR INDAH</span><strong>Use Case Modeling</strong></div>
+          <article class="tunnel-card" data-index="0" data-eyebrow="UML ARCHITECTURE · 01" data-title="Use Case Modeling — Custom Order IS" data-desc="5 actors and 9 role-based workflows mapped end-to-end for order verification, invoicing, and fulfillment.">
+            <img src="assets/visuals/arch-01-uml.webp" alt="UML Use Case Architecture Diagram" loading="lazy">
+            <div class="tunnel-card-meta"><span>01 · UML ARCHITECTURE</span><strong>Use Case Modeling</strong><p>5 actors &amp; 9 role-based workflows mapped across Customer, Admin, Courier, Production &amp; Owner.</p></div>
           </article>
 
-          <article class="tunnel-card tunnel-card--stat" data-eyebrow="DATA MINING · 02" data-title="541,909 → 397,884 rows · RFM + K-Means">
-            <span class="tc-kicker">UCI ONLINE RETAIL</span>
-            <strong>541,909 &rarr; 397,884</strong>
-            <p>Cleaned return rows &amp; missing IDs across 4,275 customer profiles using RFM, K-Means &amp; Apriori.</p>
+          <article class="tunnel-card" data-index="1" data-eyebrow="DATA AUDIT &amp; RFM · 02" data-title="541,909 → 397,884 Rows · K-Means &amp; Apriori" data-desc="Cross-border retail dataset normalized across 38 markets and 4,275 customer profiles.">
+            <img src="assets/visuals/arch-02-rfm-data.webp" alt="E-Commerce Data Audit and RFM Clustering Visualization" loading="lazy">
+            <div class="tunnel-card-meta"><span>02 · DATA AUDIT &amp; RFM</span><strong>541,909 &rarr; 397,884 Rows</strong><p>Filtered 24.93% missing IDs &amp; return invoices across 38 markets into 4,275 segmented RFM profiles.</p></div>
           </article>
 
-          <article class="tunnel-card tunnel-card--img" data-eyebrow="SYSTEMS FLOW · 03" data-title="DFD Level 0 — Process Architecture">
-            <img src="assets/mahar-dfd0.jpg" alt="Data Flow Diagram Level 0" loading="lazy">
-            <div class="tunnel-card-meta"><span>DFD LEVEL 0 · PROCESS</span><strong>Data Flow Architecture</strong></div>
+          <article class="tunnel-card" data-index="2" data-eyebrow="PROCESS ARCHITECTURE · 03" data-title="DFD Level 0 — Process Architecture" data-desc="Balanced Level-0 Data Flow Diagram linking external entities, 5 core processes, and 3 operational stores.">
+            <img src="assets/visuals/arch-03-dfd.webp" alt="Data Flow Diagram Level 0" loading="lazy">
+            <div class="tunnel-card-meta"><span>03 · DFD LEVEL 0</span><strong>Process Architecture</strong><p>Balanced order-to-settlement flow connecting Customer, Owner, 5 core processes, and 3 data stores.</p></div>
           </article>
 
-          <article class="tunnel-card tunnel-card--stat" data-eyebrow="PYTHON SERVICES · 04" data-title="Academic Portal Sync Service">
-            <span class="tc-kicker">WORKFLOW AUTOMATION</span>
-            <strong>Academic Portal Sync Service</strong>
-            <p>Scheduled Python Playwright &amp; REST API services syncing portal schedules and LMS deadlines to Markdown, webhooks, and Google Calendar.</p>
+          <article class="tunnel-card" data-index="3" data-eyebrow="PYTHON SYNC PIPELINE · 04" data-title="Multi-Platform Sync &amp; Notification Service" data-desc="Scheduled Python runners synchronizing portals and REST APIs to Markdown, webhooks, and Google Calendar.">
+            <img src="assets/visuals/arch-04-sync-pipeline.webp" alt="Multi-Platform Python Sync Pipeline Architecture" loading="lazy">
+            <div class="tunnel-card-meta"><span>04 · PYTHON AUTOMATION</span><strong>Multi-Platform Sync Service</strong><p>Scheduled REST API &amp; Playwright pipelines protected with Windows DPAPI credential encryption.</p></div>
           </article>
 
-          <article class="tunnel-card tunnel-card--img" data-eyebrow="WEB &amp; SQL INTERFACE · 05" data-title="Custom Order Web Catalog UI">
-            <img src="assets/mahar-menu.jpg" alt="Custom Order Web Catalog UI" loading="lazy">
-            <div class="tunnel-card-meta"><span>MVC CATALOG · UI</span><strong>Custom Order Interface</strong></div>
+          <article class="tunnel-card" data-index="4" data-eyebrow="WEB &amp; SQL INTERFACE · 05" data-title="MVC Web Catalog &amp; Live Search UI" data-desc="PHP 8 MVC catalog featuring asynchronous AJAX filtering, PDO prepared statements, and XLSX/PDF export.">
+            <img src="assets/visuals/arch-05-web-mvc.webp" alt="MVC Web Catalog and Live Search UI Mockup" loading="lazy">
+            <div class="tunnel-card-meta"><span>05 · PHP 8 MVC · AJAX</span><strong>Web Catalog Interface</strong><p>Structured MVC routing, AJAX live search facets, CSRF protection, and automated PDF/XLSX export.</p></div>
           </article>
 
-          <article class="tunnel-card tunnel-card--stat" data-eyebrow="AI SYSTEMS · 06" data-title="Multi-Agent Knowledge Hub">
-            <span class="tc-kicker">HTTP · MCP · FTS5</span>
-            <strong>Multi-Agent Knowledge Hub</strong>
-            <p>SQLite FTS5 indexing across local Markdown knowledge bases and multi-provider routing across CLI agents.</p>
+          <article class="tunnel-card" data-index="5" data-eyebrow="KNOWLEDGE HUB · 06" data-title="Unified Knowledge Indexing &amp; API Router" data-desc="Local HTTP/MCP server indexing Markdown knowledge repositories with SQLite FTS5 BM25 search.">
+            <img src="assets/visuals/arch-06-knowledge-hub.webp" alt="Unified Knowledge Indexing Hub and API Router Diagram" loading="lazy">
+            <div class="tunnel-card-meta"><span>06 · HTTP · MCP · FTS5</span><strong>Knowledge Indexing Hub</strong><p>Sub-50ms SQLite FTS5 full-text search across Markdown repositories with multi-endpoint routing.</p></div>
           </article>
 
-          <article class="tunnel-card tunnel-card--img" data-eyebrow="ERP ARCHITECTURE · 07" data-title="To-Be Enterprise Workflow">
-            <img src="assets/erp-tobe.jpg" alt="Enterprise ERP To-Be Workflow" loading="lazy">
-            <div class="tunnel-card-meta"><span>ERP WORKFLOW · TO-BE</span><strong>Procurement &amp; Inventory Flow</strong></div>
+          <article class="tunnel-card" data-index="6" data-eyebrow="ERP ARCHITECTURE · 07" data-title="Enterprise ERP To-Be Transformation" data-desc="Cross-module SD, PP (MRP/BOM), MM, and FI/CO architecture eliminating manual spreadsheet silos.">
+            <img src="assets/visuals/arch-07-erp-flow.webp" alt="Enterprise ERP To-Be Integration Architecture" loading="lazy">
+            <div class="tunnel-card-meta"><span>07 · ENTERPRISE ERP</span><strong>Order-to-Ledger To-Be Flow</strong><p>Integrated SD, PP (MRP/BOM), MM, and real-time FI/CO ledger synchronization replacing siloed sheets.</p></div>
           </article>
 
-          <article class="tunnel-card tunnel-card--stat" data-eyebrow="DESKTOP UTILITY · 08" data-title="Peripheral Gear Hub · Rust + PyQt6">
-            <span class="tc-kicker">RUST WIN32 · PYQT6 HID</span>
-            <strong>Peripheral Gear Hub</strong>
-            <p>Low-overhead Win32 tray daemon paired with PyQt6 UI managing HID profiles across 4 devices.</p>
+          <article class="tunnel-card" data-index="7" data-eyebrow="DESKTOP UTILITY · 08" data-title="Cross-Device Hardware Suite (Rust + PyQt6)" data-desc="Decoupled Win32 tray daemon paired with PyQt6 UI managing USB-HID profiles across 4 hardware devices.">
+            <img src="assets/visuals/arch-08-hardware-hub.webp" alt="Cross-Device Hardware Configuration Suite Mockup" loading="lazy">
+            <div class="tunnel-card-meta"><span>08 · RUST WIN32 · PYQT6</span><strong>Hardware Configuration Suite</strong><p>Low-footprint (~4.2 MB) Win32 background daemon paired with PyQt6 UI across 4 USB-HID peripherals.</p></div>
           </article>
 
-          <article class="tunnel-card tunnel-card--stat" data-eyebrow="VENTURE PLAN · 09" data-title="PawCare · Wadhwani 97%">
-            <span class="tc-kicker">WADHWANI FOUNDATION</span>
-            <strong>PawCare · 97%</strong>
-            <p>End-to-end pet healthcare venture blueprint, structured Excel P&amp;L model &amp; 10-min pitch deck.</p>
+          <article class="tunnel-card" data-index="8" data-eyebrow="VENTURE PLAN · 09" data-title="Commercial Venture Blueprint &amp; P&amp;L Model" data-desc="Wadhwani Entrepreneurship (97%) business model, multi-period Excel P&amp;L, break-even chart, and pitch deck.">
+            <img src="assets/visuals/arch-09-venture-pl.webp" alt="Commercial Venture Blueprint and P&amp;L Financial Chart" loading="lazy">
+            <div class="tunnel-card-meta"><span>09 · WADHWANI 97%</span><strong>Venture Plan &amp; P&amp;L Model</strong><p>12-month Revenue vs OpEx projections, break-even point analysis, and 10-minute investor pitch deck.</p></div>
           </article>
 
-          <article class="tunnel-card tunnel-card--stat" data-eyebrow="CREDENTIALS · 10" data-title="8 Specializations · 56 Courses">
-            <span class="tc-kicker">COURSERA VERIFIED (OCT 2026)</span>
-            <strong>8 Specializations · 56 Courses</strong>
-            <p>IBM BI, Google Data Analytics, Applied Data Science, UIUC Data Mining, CISA, CISSP &amp; SkillUp.</p>
+          <article class="tunnel-card" data-index="9" data-eyebrow="CREDENTIALS · 10" data-title="8 Specializations · 64 Verified Credentials" data-desc="Distribution across Data &amp; BI (35), IS Audit &amp; Security (16), Digital Marketing (8), and Enterprise Data (5).">
+            <img src="assets/visuals/arch-10-credentials.webp" alt="64 Verified Coursera Credentials Distribution Chart" loading="lazy">
+            <div class="tunnel-card-meta"><span>10 · COURSERA (OCT 2026)</span><strong>8 Specializations · 64 Certs</strong><p>Verified portfolio across IBM, Google, University of Illinois, Packt, Infosec, and SkillUp.</p></div>
           </article>
         </div>
 
-        <div class="tunnel-caption" id="tunnel-caption">
-          <span class="tunnel-cap-eyebrow" id="tunnel-caption-eyebrow">UML ARCHITECTURE · 01</span>
-          <strong class="tunnel-cap-title" id="tunnel-caption-title">Use Case Modeling — Mahar Indah Kudus</strong>
+        <div class="tunnel-controls-bar">
+          <div class="tunnel-caption" id="tunnel-caption">
+            <span class="tunnel-cap-eyebrow" id="tunnel-caption-eyebrow">UML ARCHITECTURE · 01</span>
+            <strong class="tunnel-cap-title" id="tunnel-caption-title">Use Case Modeling — Custom Order IS</strong>
+          </div>
+          <div class="tunnel-controls-right">
+            <div class="tunnel-dots" id="tunnel-dots" aria-label="Select archive item"></div>
+            <button type="button" class="pill-btn pill-btn--blue pill-btn--sm" id="tunnel-inspect-btn">
+              <span class="btn-slide"><span class="lbl-a" data-i18n="tunnel.inspect">Inspect Visual &rarr;</span><span class="lbl-b" aria-hidden="true" data-i18n="tunnel.inspect">Inspect Visual &rarr;</span></span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -647,8 +659,8 @@
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/data/certificates.js?v=6"></script>
-  <script src="assets/js/stage.js?v=6"></script>
-  <script src="script.js?v=6"></script>
+  <script src="assets/data/certificates.js?v=7"></script>
+  <script src="assets/js/stage.js?v=7"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
