@@ -262,7 +262,8 @@
       images: [
         { visual: "comp-01-systems", caption: { en: "Systems Analysis & QA Test Matrix", id: "Analisis Sistem & Matriks Uji QA" } },
         { visual: "arch-01-uml", caption: { en: "Use Case Architecture — Custom Order IS", id: "Arsitektur Use Case — SI Pemesanan Kustom" } },
-        { visual: "arch-03-dfd", caption: { en: "DFD Level 0 — Process Architecture", id: "DFD Level 0 — Arsitektur Proses Inti" } }
+        { visual: "arch-03-dfd", caption: { en: "DFD Level 0 — Process Architecture", id: "DFD Level 0 — Arsitektur Proses Inti" } },
+        { visual: "thumb-comp-01-systems", caption: { en: "Thumbnail — Systems Analysis & QA", id: "Thumbnail — Analisis Sistem & QA" } }
       ]
     },
     web: {
@@ -287,7 +288,8 @@
       tags: ["PHP 8 MVC", "MySQL / SQLite", "AJAX", "REST API", "HTML5 / CSS3", "GitHub Pages"],
       images: [
         { visual: "comp-02-web", caption: { en: "Web MVC Architecture & Relational SQL", id: "Arsitektur Web MVC & Basis Data Relasional" } },
-        { visual: "arch-05-web-mvc", caption: { en: "MVC Web Catalog & Live Search UI", id: "Katalog Web MVC & Antarmuka Live Search" } }
+        { visual: "arch-05-web-mvc", caption: { en: "MVC Web Catalog & Live Search UI", id: "Katalog Web MVC & Antarmuka Live Search" } },
+        { visual: "thumb-comp-02-web", caption: { en: "Thumbnail — Web & SQL Engineering", id: "Thumbnail — Rekayasa Web & SQL" } }
       ]
     },
     governance: {
@@ -313,7 +315,8 @@
       images: [
         { visual: "comp-03-governance", caption: { en: "IS Governance, Security & Data Analytics", id: "Tata Kelola SI, Keamanan & Analitika Data" } },
         { visual: "arch-02-rfm-data", caption: { en: "Transaction Audit & RFM Clustering", id: "Audit Transaksi & Segmentasi RFM" } },
-        { visual: "arch-07-erp-flow", caption: { en: "Enterprise ERP To-Be Architecture", id: "Transformasi Arsitektur ERP (To-Be)" } }
+        { visual: "arch-07-erp-flow", caption: { en: "Enterprise ERP To-Be Architecture", id: "Transformasi Arsitektur ERP (To-Be)" } },
+        { visual: "thumb-comp-03-governance", caption: { en: "Thumbnail — IS Audit, ERP & Data", id: "Thumbnail — Audit SI, ERP & Data" } }
       ]
     },
     ai: {
@@ -339,7 +342,8 @@
       images: [
         { visual: "comp-04-automation", caption: { en: "Process Automation & System Tooling", id: "Otomasi Proses & Integrasi Sistem" } },
         { visual: "arch-04-sync-pipeline", caption: { en: "Multi-Platform Python Sync Pipeline", id: "Pipeline Sinkronisasi & Notifikasi Python" } },
-        { visual: "arch-06-knowledge-hub", caption: { en: "Unified Knowledge Hub & FTS5 Index", id: "Hub Indeks Pengetahuan SQLite FTS5" } }
+        { visual: "arch-06-knowledge-hub", caption: { en: "Unified Knowledge Hub & FTS5 Index", id: "Hub Indeks Pengetahuan SQLite FTS5" } },
+        { visual: "thumb-comp-04-automation", caption: { en: "Thumbnail — Process Automation", id: "Thumbnail — Otomasi & Integrasi" } }
       ]
     }
   };
@@ -1321,11 +1325,10 @@
     });
   }
 
-  // Modal helpers
   const modal = document.getElementById("detail-modal");
   let activeModalSource = null;
 
-  function openModal({ eyebrow, title, summary, points, tags, images, links, mediaFirst, source, preserveScroll }) {
+  function openModal({ eyebrow, title, summary, points, tags, images, links, mediaFirst, peekIndex, source, preserveScroll }) {
     activeModalSource = source || null;
     const modalBox = modal.querySelector(".detail-modal-box");
     if (modalBox) {
@@ -1356,8 +1359,12 @@
 
     const gal = document.getElementById("modal-gallery");
     gal.innerHTML = "";
+    gal.classList.remove("is-peek");
     const galleryItems = images || [];
-    galleryItems.forEach((im, imgIdx) => {
+    const isPeek = typeof peekIndex === "number" && galleryItems.length > 1;
+    let cur = isPeek ? Math.max(0, Math.min(galleryItems.length - 1, peekIndex)) : 0;
+    const slides = [];
+    const buildFig = (im, imgIdx) => {
       const resolved = resolveImageSpec(im, currentLang);
       const fig = document.createElement("figure");
       const btn = document.createElement("button");
@@ -1369,12 +1376,57 @@
       if (resolved.visual) img.setAttribute("data-visual", resolved.visual);
       img.alt = resolved.caption || title || "";
       btn.appendChild(img);
-      btn.addEventListener("click", () => openLightbox(galleryItems, imgIdx));
+      btn.addEventListener("click", () => {
+        if (isPeek && cur !== imgIdx) {
+          cur = imgIdx;
+          syncPeek();
+          return;
+        }
+        openLightbox(galleryItems, imgIdx);
+      });
       const cap = document.createElement("figcaption");
       cap.textContent = resolved.caption || "";
       fig.append(btn, cap);
-      gal.appendChild(fig);
-    });
+      return fig;
+    };
+    let peekWrap, prevBtn, nextBtn;
+    const syncPeek = () => {
+      if (!peekWrap) return;
+      peekWrap.setAttribute("data-peek-pos", String(cur));
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === cur));
+      prevBtn.hidden = cur === 0;
+      nextBtn.hidden = cur === galleryItems.length - 1;
+    };
+    if (isPeek) {
+      gal.classList.add("is-peek");
+      peekWrap = document.createElement("div");
+      peekWrap.className = "modal-peek";
+      const track = document.createElement("div");
+      track.className = "modal-peek-track";
+      galleryItems.forEach((im, imgIdx) => {
+        const fig = buildFig(im, imgIdx);
+        fig.className = "modal-peek-slide";
+        slides.push(fig);
+        track.appendChild(fig);
+      });
+      prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "modal-peek-btn is-prev";
+      prevBtn.setAttribute("aria-label", "Previous visual");
+      prevBtn.textContent = "\u2190";
+      prevBtn.addEventListener("click", () => { cur = Math.max(0, cur - 1); syncPeek(); });
+      nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "modal-peek-btn is-next";
+      nextBtn.setAttribute("aria-label", "Next visual");
+      nextBtn.textContent = "\u2192";
+      nextBtn.addEventListener("click", () => { cur = Math.min(galleryItems.length - 1, cur + 1); syncPeek(); });
+      peekWrap.append(track, prevBtn, nextBtn);
+      gal.appendChild(peekWrap);
+      syncPeek();
+    } else {
+      galleryItems.forEach((im, imgIdx) => gal.appendChild(buildFig(im, imgIdx)));
+    }
     gal.hidden = galleryItems.length === 0;
 
     const lnk = document.getElementById("modal-links");
@@ -1458,7 +1510,6 @@
     });
   }
 
-  // Horizontal Scroll Engine (GSAP + ScrollTrigger + Lenis, >=1024px & motion allowed)
   let lenisInstance = null;
   let mobileTickerFn = null;
   let mobileTriggers = [];
@@ -1900,7 +1951,9 @@
       const idx = Number(card.dataset.index);
       const detail = TUNNEL_DETAILS[idx];
       const imgEl = card.querySelector("img");
-      const visualName = imgEl ? (imgEl.getAttribute("data-detail-visual") || imgEl.getAttribute("data-visual")) : "";
+      const thumbName = imgEl ? imgEl.getAttribute("data-visual") : "";
+      const detailName = imgEl ? imgEl.getAttribute("data-detail-visual") : "";
+      const visualName = detailName || thumbName;
       const title = detail
         ? (detail.title[currentLang] || detail.title.en)
         : (card.dataset.title || card.querySelector("strong")?.textContent || "");
@@ -1912,9 +1965,15 @@
         : (card.dataset.eyebrow || "VISUAL ARCHIVE");
       const points = detail ? (detail.points[currentLang] || detail.points.en || []) : [];
       const tags = detail ? (detail.tags || []) : [];
-      const imgList = visualName
-        ? [{ visual: visualName, caption: detail ? detail.title : { en: title, id: title } }]
-        : (imgEl ? [{ src: imgEl.getAttribute("src"), caption: title }] : []);
+      const capObj = detail ? detail.title : { en: title, id: title };
+      const imgList = (thumbName && detailName && thumbName !== detailName)
+        ? [
+            { visual: thumbName, caption: { en: "Thumbnail — " + capObj.en, id: "Thumbnail — " + capObj.id } },
+            { visual: detailName, caption: capObj }
+          ]
+        : visualName
+          ? [{ visual: visualName, caption: capObj }]
+          : (imgEl ? [{ src: imgEl.getAttribute("src"), caption: title }] : []);
       openModal({
         eyebrow,
         title,
@@ -1924,6 +1983,7 @@
         images: imgList,
         links: [],
         mediaFirst: true,
+        peekIndex: imgList.length > 1 ? 1 : undefined,
         source: { kind: "tunnel", idx },
         preserveScroll
       });

@@ -1,9 +1,3 @@
-/**
- * Desktop multi-axis magnetic-scroll stage engine (>=1024px, motion allowed).
- * Coordinates clean, non-overlapping GSAP timelines (Y rise, curved L-turns,
- * horizontal quote tracks, 3D archive showcase, and footer dock) with true
- * magnetic page-to-page snapping and tall-section overflow support.
- */
 (function () {
   "use strict";
 
@@ -294,10 +288,9 @@
 
       const transDur = 1.0;
 
-      // Animate outgoing previous scene cleanly off-screen
       if (prevScene) {
         if (prevType === "base") {
-          // Handled during [0..1]
+
         } else if (type === "footer-rise") {
           tl.fromTo(
             prevScene,
@@ -336,7 +329,6 @@
         }
       }
 
-      // Animate incoming current scene cleanly to its settled viewport position
       if (type === "track") {
         tl.fromTo(
           scene,
@@ -382,7 +374,6 @@
       const topTime = t;
       tl.addLabel(id, topTime);
 
-      // Internal vertical scroll range ONLY when scene content genuinely exceeds viewport height
       let bottomTime = topTime;
       let restY = 0;
       if (type !== "track" && type !== "tunnel" && type !== "footer-rise" && h > V + 48) {
@@ -421,7 +412,6 @@
     const totalUnits = Math.max(1, tl.duration());
     state.maxPx = totalUnits * V;
 
-    // Recompute pixel bounds cleanly from exact duration
     state.stops.forEach((s) => {
       s.topPx = clamp(s.topTime * V, 0, state.maxPx);
       s.bottomPx = clamp(s.bottomTime * V, 0, state.maxPx);
@@ -531,7 +521,6 @@
     const hasOverflow = stop && stop.bottomPx - stop.topPx > 4;
     const dir = delta > 0 ? 1 : -1;
 
-    // Allow smooth internal scroll when viewing an expanded tall section
     if (hasOverflow) {
       if ((dir > 0 && state.current < stop.bottomPx - 4) || (dir < 0 && state.current > stop.topPx + 4)) {
         state.target = clamp(state.target + delta * 0.85, stop.topPx, stop.bottomPx);
