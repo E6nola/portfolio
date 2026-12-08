@@ -161,7 +161,7 @@ button {
   font-weight: 900;
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-size: clamp(88px, 18vh, 170px);
-  line-height: 0.94;
+  line-height: 1.06;
   letter-spacing: -0.02em;
   color: var(--paper);
   transform: skewX(-4deg);
@@ -494,7 +494,7 @@ html[data-header-theme="dark"] .lang-btn.is-active {
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-variant-numeric: lining-nums;
   font-size: var(--fs-disp);
-  line-height: 1.04;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
@@ -530,7 +530,9 @@ html[data-header-theme="dark"] .lang-btn.is-active {
   position: relative;
   display: inline-flex;
   overflow: hidden;
-  line-height: 1.2;
+  line-height: 1.35;
+  padding: 0.08em 0;
+  margin: -0.08em 0;
 }
 .btn-slide .lbl-a,
 .btn-slide .lbl-b {
@@ -552,11 +554,11 @@ html[data-header-theme="dark"] .lang-btn.is-active {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding: 0.12em 0.04em 0.34em;
+  margin: -0.12em -0.04em -0.34em;
 }
 .hero-title {
-  line-height: 1;
+  line-height: 1.12;
 }
 .ch {
   display: inline-block;
@@ -697,7 +699,7 @@ html[data-header-theme="dark"] .lang-btn.is-active {
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-variant-numeric: lining-nums;
   font-size: var(--fs-hero);
-  line-height: 1;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--paper);
 }
@@ -819,7 +821,7 @@ html[data-header-theme="dark"] .lang-btn.is-active {
   font-weight: 900;
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-size: clamp(54px, 10.5vw, 156px);
-  line-height: 0.98;
+  line-height: 1.18;
   letter-spacing: -0.02em;
   color: var(--paper);
 }
@@ -1435,7 +1437,7 @@ html[data-header-theme="dark"] .lang-btn.is-active {
   font-weight: 900;
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   font-size: clamp(46px, 5.6vw, 80px);
-  line-height: 0.96;
+  line-height: 1.10;
   letter-spacing: -0.02em;
   margin-bottom: 14px;
 }
@@ -1801,7 +1803,7 @@ body.is-stage .scene[data-type="track"] .quote-sweep {
 
 body.is-stage .scene[data-type="track"] .quote-giant {
   font-size: clamp(3rem, 6vw, 5.6rem);
-  line-height: 1.05;
+  line-height: 1.18;
   text-wrap: balance;
 }
 

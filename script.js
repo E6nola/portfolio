@@ -1027,7 +1027,7 @@
 
   function visualSrc(name, lang) {
     const code = (lang || currentLang) === "id" ? "id" : "en";
-    return `assets/visuals/${code}/${name}.webp?v=6`;
+    return `assets/visuals/${code}/${name}.webp?v=7`;
   }
 
   function resolveImageSpec(im, lang) {
@@ -1900,7 +1900,7 @@
       const idx = Number(card.dataset.index);
       const detail = TUNNEL_DETAILS[idx];
       const imgEl = card.querySelector("img");
-      const visualName = imgEl ? imgEl.getAttribute("data-visual") : "";
+      const visualName = imgEl ? (imgEl.getAttribute("data-detail-visual") || imgEl.getAttribute("data-visual")) : "";
       const title = detail
         ? (detail.title[currentLang] || detail.title.en)
         : (card.dataset.title || card.querySelector("strong")?.textContent || "");
