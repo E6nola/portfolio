@@ -292,18 +292,17 @@
         return;
       }
 
-      const transDur = type === "footer-rise" ? clamp(u(h), 0.55, 0.95) : 1.0;
+      const transDur = 1.0;
 
       // Animate outgoing previous scene cleanly off-screen
       if (prevScene) {
         if (prevType === "base") {
           // Handled during [0..1]
         } else if (type === "footer-rise") {
-          // Shift contacts upward by exact footer height so footer docks cleanly at bottom
           tl.fromTo(
             prevScene,
             { y: prevRestY, x: 0, scale: 1 },
-            { y: prevRestY - h, x: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
+            { y: -prevH, x: 0, scale: 0.94, duration: transDur, ease: "none", immediateRender: false },
             t
           );
         } else if (prevType === "track") {
@@ -356,7 +355,7 @@
         tl.fromTo(
           scene,
           { x: 0, y: V, scale: 1 },
-          { x: 0, y: V - h, scale: 1, duration: transDur, ease: "none", immediateRender: false },
+          { x: 0, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
           t
         );
       } else {

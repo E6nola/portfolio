@@ -260,9 +260,9 @@
       },
       tags: ["BPMN / UML", "DFD Level 0-1", "Fishbone", "Black-Box (EP/BVA)", "White-Box", "Design Thinking"],
       images: [
-        { src: "assets/visuals/comp-01-systems.webp?v=3", caption: "Systems Analysis & QA Test Matrix" },
-        { src: "assets/visuals/arch-01-uml.webp?v=3", caption: "Use Case Architecture — Custom Order IS" },
-        { src: "assets/visuals/arch-03-dfd.webp?v=3", caption: "DFD Level 0 — Process Architecture" }
+        { visual: "comp-01-systems", caption: { en: "Systems Analysis & QA Test Matrix", id: "Analisis Sistem & Matriks Uji QA" } },
+        { visual: "arch-01-uml", caption: { en: "Use Case Architecture — Custom Order IS", id: "Arsitektur Use Case — SI Pemesanan Kustom" } },
+        { visual: "arch-03-dfd", caption: { en: "DFD Level 0 — Process Architecture", id: "DFD Level 0 — Arsitektur Proses Inti" } }
       ]
     },
     web: {
@@ -286,8 +286,8 @@
       },
       tags: ["PHP 8 MVC", "MySQL / SQLite", "AJAX", "REST API", "HTML5 / CSS3", "GitHub Pages"],
       images: [
-        { src: "assets/visuals/comp-02-web.webp?v=3", caption: "Web Engineering & Relational SQL Mockup" },
-        { src: "assets/visuals/arch-05-web-mvc.webp?v=3", caption: "MVC Web Catalog & Live Search UI" }
+        { visual: "comp-02-web", caption: { en: "Web MVC Architecture & Relational SQL", id: "Arsitektur Web MVC & Basis Data Relasional" } },
+        { visual: "arch-05-web-mvc", caption: { en: "MVC Web Catalog & Live Search UI", id: "Katalog Web MVC & Antarmuka Live Search" } }
       ]
     },
     governance: {
@@ -311,9 +311,9 @@
       },
       tags: ["Python (Pandas/Scikit-learn)", "RFM & K-Means", "ISO/IEC 27001", "ERP / MRP", "REA Accounting", "Excel P&L"],
       images: [
-        { src: "assets/visuals/comp-03-governance.webp?v=3", caption: "Governance, ERP & Data Audit Overview" },
-        { src: "assets/visuals/arch-02-rfm-data.webp?v=3", caption: "Transaction Audit & RFM Clustering Visualization" },
-        { src: "assets/visuals/arch-07-erp-flow.webp?v=3", caption: "Enterprise ERP To-Be Architecture" }
+        { visual: "comp-03-governance", caption: { en: "IS Governance, Security & Data Analytics", id: "Tata Kelola SI, Keamanan & Analitika Data" } },
+        { visual: "arch-02-rfm-data", caption: { en: "Transaction Audit & RFM Clustering", id: "Audit Transaksi & Segmentasi RFM" } },
+        { visual: "arch-07-erp-flow", caption: { en: "Enterprise ERP To-Be Architecture", id: "Transformasi Arsitektur ERP (To-Be)" } }
       ]
     },
     ai: {
@@ -337,9 +337,9 @@
       },
       tags: ["Python Automation", "HTTP / MCP", "SQLite FTS5", "Rust Win32 + PyQt6", "Playwright", "AI-Assisted Workflows"],
       images: [
-        { src: "assets/visuals/comp-04-automation.webp?v=3", caption: "Process Automation & Integration Topology" },
-        { src: "assets/visuals/arch-04-sync-pipeline.webp?v=3", caption: "Multi-Platform Sync Pipeline" },
-        { src: "assets/visuals/arch-06-knowledge-hub.webp?v=3", caption: "Unified Knowledge Hub & FTS5 Index" }
+        { visual: "comp-04-automation", caption: { en: "Process Automation & System Tooling", id: "Otomasi Proses & Integrasi Sistem" } },
+        { visual: "arch-04-sync-pipeline", caption: { en: "Multi-Platform Python Sync Pipeline", id: "Pipeline Sinkronisasi & Notifikasi Python" } },
+        { visual: "arch-06-knowledge-hub", caption: { en: "Unified Knowledge Hub & FTS5 Index", id: "Hub Indeks Pengetahuan SQLite FTS5" } }
       ]
     }
   };
@@ -368,7 +368,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-02-rfm-data.webp?v=3", caption: "Data Cleaning Waterfall & RFM K-Means Clusters" }
+        { visual: "arch-02-rfm-data", caption: { en: "Data Cleaning Waterfall & RFM K-Means Clusters", id: "Audit Data Ritel & Klasterisasi RFM K-Means" } }
       ]
     },
     {
@@ -394,7 +394,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-04-sync-pipeline.webp?v=3", caption: "Multi-Platform Sync & DPAPI Pipeline" }
+        { visual: "arch-04-sync-pipeline", caption: { en: "Multi-Platform Sync & DPAPI Pipeline", id: "Pipeline Sinkronisasi & Keamanan DPAPI" } }
       ]
     },
     {
@@ -418,7 +418,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-06-knowledge-hub.webp?v=3", caption: "Local HTTP/MCP Hub & SQLite FTS5 Topology" }
+        { visual: "arch-06-knowledge-hub", caption: { en: "Local HTTP/MCP Hub & SQLite FTS5 Topology", id: "Hub HTTP/MCP Lokal & Indeks SQLite FTS5" } }
       ]
     },
     {
@@ -442,7 +442,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-08-hardware-hub.webp?v=3", caption: "Cross-Device Hardware Suite UI & Curve" }
+        { visual: "arch-08-hardware-hub", caption: { en: "Cross-Device Hardware Suite (Rust + PyQt6)", id: "Suite Konfigurasi Perangkat Keras (Rust + PyQt6)" } }
       ]
     },
     {
@@ -466,7 +466,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-09-venture-pl.webp?v=3", caption: "12-Month Revenue vs OpEx & Break-Even Model" }
+        { visual: "arch-09-venture-pl", caption: { en: "12-Month Revenue vs OpEx & Break-Even Model", id: "Model P&L 12 Bulan & Titik Impas PawCare" } }
       ]
     },
     {
@@ -482,9 +482,9 @@
       },
       tags: ["Use Case", "DFD Level 0-1", "Fishbone", "UI Prototype"],
       images: [
-        { src: "assets/visuals/arch-01-uml.webp?v=3", caption: "Use Case Architecture Diagram" },
-        { src: "assets/visuals/arch-03-dfd.webp?v=3", caption: "DFD Level 0 Process Architecture" },
-        { src: "assets/visuals/arch-05-web-mvc.webp?v=3", caption: "MVC Web Catalog & Live Search UI" }
+        { visual: "arch-01-uml", caption: { en: "Use Case Architecture Diagram", id: "Diagram Use Case — SI Pemesanan Kustom" } },
+        { visual: "arch-03-dfd", caption: { en: "DFD Level 0 Process Architecture", id: "DFD Level 0 — Alur Proses Inti" } },
+        { visual: "arch-05-web-mvc", caption: { en: "MVC Web Catalog & Live Search UI", id: "Katalog Web MVC & Live Search" } }
       ]
     },
     {
@@ -624,7 +624,7 @@
         id: "Studi kasus integrasi silo penjualan, produksi (MRP/BOM), pengadaan, dan akuntansi ke dalam modul ERP terpadu."
       },
       tags: ["ERP", "MRP / BOM", "As-Is / To-Be"],
-      images: [{ src: "assets/visuals/arch-07-erp-flow.webp?v=3", caption: "To-Be Enterprise ERP Process Flow" }]
+      images: [{ visual: "arch-07-erp-flow", caption: { en: "To-Be Enterprise ERP Process Flow", id: "Alur Proses ERP Terintegrasi (To-Be)" } }]
     },
     {
       cat: "systems",
@@ -889,6 +889,20 @@
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
   }
 
+  function visualSrc(name, lang) {
+    const code = (lang || currentLang) === "id" ? "id" : "en";
+    return `assets/visuals/${code}/${name}.webp?v=4`;
+  }
+
+  function resolveImageSpec(im, lang) {
+    const l = lang || currentLang;
+    const cap = typeof im.caption === "object" && im.caption !== null
+      ? (im.caption[l] || im.caption.en || "")
+      : (im.caption || "");
+    const src = im.visual ? visualSrc(im.visual, l) : im.src;
+    return { visual: im.visual || "", src, caption: cap };
+  }
+
   function splitElementChars(el) {
     if (!el) return;
     if (!el.dataset.rawHtml) {
@@ -990,11 +1004,46 @@
     renderProjects();
     renderSpecializations();
     renderCertList();
+    syncVisualLanguage();
     document.dispatchEvent(new CustomEvent("tunnel:langchange"));
     if (window.Stage && window.Stage.isActive()) {
       window.Stage.refresh();
     } else if (window.ScrollTrigger) {
       window.ScrollTrigger.refresh();
+    }
+  }
+
+  function syncVisualLanguage() {
+    document.querySelectorAll("img[data-visual]").forEach((img) => {
+      const vis = img.getAttribute("data-visual");
+      if (vis) img.src = visualSrc(vis, currentLang);
+    });
+    if (activeModalSource && !modal.hidden) {
+      if (activeModalSource.kind === "comp") {
+        const item = COMPETENCIES[activeModalSource.key];
+        if (item) {
+          openModal({
+            eyebrow: item.eyebrow[currentLang],
+            title: item.title[currentLang],
+            summary: item.summary[currentLang],
+            points: item.points[currentLang],
+            tags: item.tags,
+            images: item.images,
+            links: [],
+            source: activeModalSource,
+            preserveScroll: true
+          });
+        }
+      } else if (activeModalSource.kind === "proj") {
+        openProjectModal(activeModalSource.proj, true);
+      } else if (activeModalSource.kind === "tunnel") {
+        const card = document.querySelector(`#tunnel .tunnel-card[data-index="${activeModalSource.idx}"]`);
+        if (card) document.dispatchEvent(new CustomEvent("tunnel:refreshmodal", { detail: { card } }));
+      }
+    }
+    const lb = document.getElementById("image-lightbox");
+    if (lb && !lb.hidden) {
+      renderLightbox();
     }
   }
 
@@ -1138,11 +1187,14 @@
 
   // Modal helpers
   const modal = document.getElementById("detail-modal");
-  function openModal({ eyebrow, title, summary, points, tags, images, links, mediaFirst }) {
+  let activeModalSource = null;
+
+  function openModal({ eyebrow, title, summary, points, tags, images, links, mediaFirst, source, preserveScroll }) {
+    activeModalSource = source || null;
     const modalBox = modal.querySelector(".detail-modal-box");
     if (modalBox) {
       modalBox.classList.toggle("is-media-first", Boolean(mediaFirst));
-      modalBox.scrollTop = 0;
+      if (!preserveScroll) modalBox.scrollTop = 0;
     }
     document.getElementById("modal-eyebrow").textContent = eyebrow;
     document.getElementById("modal-title").textContent = title;
@@ -1170,18 +1222,20 @@
     gal.innerHTML = "";
     const galleryItems = images || [];
     galleryItems.forEach((im, imgIdx) => {
+      const resolved = resolveImageSpec(im, currentLang);
       const fig = document.createElement("figure");
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "modal-gal-trigger";
-      btn.setAttribute("aria-label", "Enlarge " + (im.caption || title || "image"));
+      btn.setAttribute("aria-label", "Enlarge " + (resolved.caption || title || "image"));
       const img = document.createElement("img");
-      img.src = im.src;
-      img.alt = im.caption || title || "";
+      img.src = resolved.src;
+      if (resolved.visual) img.setAttribute("data-visual", resolved.visual);
+      img.alt = resolved.caption || title || "";
       btn.appendChild(img);
       btn.addEventListener("click", () => openLightbox(galleryItems, imgIdx));
       const cap = document.createElement("figcaption");
-      cap.textContent = im.caption || "";
+      cap.textContent = resolved.caption || "";
       fig.append(btn, cap);
       gal.appendChild(fig);
     });
@@ -1214,9 +1268,11 @@
     const nextEl = document.getElementById("lightbox-next");
     const item = lightboxImages[lightboxIdx];
     if (!item || !imgEl) return;
-    imgEl.src = item.src;
-    imgEl.alt = item.caption || "";
-    if (capEl) capEl.textContent = item.caption || "";
+    const resolved = resolveImageSpec(item, currentLang);
+    imgEl.src = resolved.src;
+    if (resolved.visual) imgEl.setAttribute("data-visual", resolved.visual);
+    imgEl.alt = resolved.caption || "";
+    if (capEl) capEl.textContent = resolved.caption || "";
     const multi = lightboxImages.length > 1;
     if (counterEl) {
       counterEl.textContent = multi ? String(lightboxIdx + 1) + " / " + String(lightboxImages.length) : "";
@@ -1244,11 +1300,12 @@
 
   function closeModal() {
     closeLightbox();
+    activeModalSource = null;
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
   }
 
-  function openProjectModal(proj) {
+  function openProjectModal(proj, preserveScroll) {
     const links = [];
     if (proj.repo) links.push({ href: proj.repo, label: t("btn.repo") });
     if (proj.demo) links.push({ href: proj.demo, label: t("btn.demo") });
@@ -1259,7 +1316,9 @@
       points: proj.points ? (proj.points[currentLang] || proj.points.en) : [],
       tags: proj.tags,
       images: proj.images || [],
-      links
+      links,
+      source: { kind: "proj", proj },
+      preserveScroll
     });
   }
 
@@ -1564,7 +1623,8 @@
           points: item.points[currentLang],
           tags: item.tags,
           images: item.images,
-          links: []
+          links: [],
+          source: { kind: "comp", key: card.dataset.comp }
         });
       });
     });
@@ -1700,10 +1760,11 @@
       return false;
     }
 
-    function openCardModal(card) {
+    function openCardModal(card, preserveScroll) {
       const idx = Number(card.dataset.index);
       const detail = TUNNEL_DETAILS[idx];
       const imgEl = card.querySelector("img");
+      const visualName = imgEl ? imgEl.getAttribute("data-visual") : "";
       const title = detail
         ? (detail.title[currentLang] || detail.title.en)
         : (card.dataset.title || card.querySelector("strong")?.textContent || "");
@@ -1715,15 +1776,40 @@
         : (card.dataset.eyebrow || "VISUAL ARCHIVE");
       const points = detail ? (detail.points[currentLang] || detail.points.en || []) : [];
       const tags = detail ? (detail.tags || []) : [];
+      const imgList = visualName
+        ? [{ visual: visualName, caption: detail ? detail.title : { en: title, id: title } }]
+        : (imgEl ? [{ src: imgEl.getAttribute("src"), caption: title }] : []);
       openModal({
         eyebrow,
         title,
         summary: desc,
         points,
         tags,
-        images: imgEl ? [{ src: imgEl.getAttribute("src"), caption: title }] : [],
+        images: imgList,
         links: [],
-        mediaFirst: true
+        mediaFirst: true,
+        source: { kind: "tunnel", idx },
+        preserveScroll
+      });
+    }
+
+    function syncCardsLocale() {
+      cards.forEach((card) => {
+        const idx = Number(card.dataset.index);
+        const detail = TUNNEL_DETAILS[idx];
+        if (!detail) return;
+        const metaSpan = card.querySelector(".tunnel-card-meta span");
+        const metaStrong = card.querySelector(".tunnel-card-meta strong");
+        const metaP = card.querySelector(".tunnel-card-meta p");
+        const eyebrow = detail.eyebrow[currentLang] || detail.eyebrow.en;
+        const title = detail.title[currentLang] || detail.title.en;
+        const summary = detail.summary[currentLang] || detail.summary.en;
+        card.dataset.eyebrow = eyebrow;
+        card.dataset.title = title;
+        card.dataset.desc = summary;
+        if (metaSpan) metaSpan.textContent = eyebrow;
+        if (metaStrong) metaStrong.textContent = title;
+        if (metaP) metaP.textContent = summary.replace(/^(Function|Fungsi):\s*/i, "");
       });
     }
 
@@ -1952,7 +2038,14 @@
       if (e.detail && e.detail.dir) stepBy(e.detail.dir);
     });
 
-    document.addEventListener("tunnel:langchange", syncHud);
+    document.addEventListener("tunnel:langchange", () => {
+      syncCardsLocale();
+      syncHud();
+    });
+
+    document.addEventListener("tunnel:refreshmodal", (e) => {
+      if (e.detail && e.detail.card) openCardModal(e.detail.card, true);
+    });
 
     document.addEventListener("stage:modechange", () => {
       setTimeout(() => {
@@ -1961,6 +2054,7 @@
       }, 30);
     });
 
+    syncCardsLocale();
     syncHud();
     renderTunnelFrame(currentPos);
   }

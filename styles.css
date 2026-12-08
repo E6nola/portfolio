@@ -2023,8 +2023,13 @@ body.is-stage .panel--credentials {
 }
 
 body.is-stage .panel--footer {
-  min-height: 70vh;
-  padding: 52px 52px 82px;
+  min-height: 100vh;
+  height: 100vh;
+  padding: 96px 64px 64px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ink);
   border-right: 0;
 }
 
