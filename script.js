@@ -1027,7 +1027,7 @@
 
   function visualSrc(name, lang) {
     const code = (lang || currentLang) === "id" ? "id" : "en";
-    return `assets/visuals/${code}/${name}.webp?v=5`;
+    return `assets/visuals/${code}/${name}.webp?v=6`;
   }
 
   function resolveImageSpec(im, lang) {
