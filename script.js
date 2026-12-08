@@ -23,8 +23,8 @@
       "chap.credentials_plain": "Certifications (64)",
       "chap.tunnel_plain": "3D Gallery Archive",
       "chap.contacts_plain": "Contacts & CV Downloads",
-      "tunnel.eyebrow": "08 / VISUAL & DATA ARCHIVE",
-      "tunnel.title": "Depth of Proof",
+      "tunnel.eyebrow": "08 / ARCHITECTURE & DATA",
+      "tunnel.title": "Visual Showcase",
       "drawer.kicker": "NAVIGATION",
       "drawer.bio": "Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang focused on data analytics, systems analysis, software QA, and Python process automation.",
       "cta.download_cv": "Download CV",
@@ -139,8 +139,8 @@
       "chap.credentials_plain": "Sertifikasi Coursera (64)",
       "chap.tunnel_plain": "Arsip Visual 3D",
       "chap.contacts_plain": "Kontak & Unduh CV",
-      "tunnel.eyebrow": "08 / ARSIP VISUAL & DATA",
-      "tunnel.title": "Kedalaman Bukti",
+      "tunnel.eyebrow": "08 / ARSITEKTUR & DATA",
+      "tunnel.title": "Galeri Visual",
       "drawer.kicker": "NAVIGASI",
       "drawer.bio": "Mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) Semarang dengan fokus analitika data, analisis sistem, software QA, dan otomasi proses Python.",
       "cta.download_cv": "Unduh CV",
@@ -260,9 +260,9 @@
       },
       tags: ["BPMN / UML", "DFD Level 0-1", "Fishbone", "Black-Box (EP/BVA)", "White-Box", "Design Thinking"],
       images: [
-        { src: "assets/visuals/comp-01-systems.webp?v=2", caption: "Systems Analysis & QA Test Matrix" },
-        { src: "assets/visuals/arch-01-uml.webp?v=2", caption: "Use Case Architecture — Custom Order IS" },
-        { src: "assets/visuals/arch-03-dfd.webp?v=2", caption: "DFD Level 0 — Process Architecture" }
+        { src: "assets/visuals/comp-01-systems.webp?v=3", caption: "Systems Analysis & QA Test Matrix" },
+        { src: "assets/visuals/arch-01-uml.webp?v=3", caption: "Use Case Architecture — Custom Order IS" },
+        { src: "assets/visuals/arch-03-dfd.webp?v=3", caption: "DFD Level 0 — Process Architecture" }
       ]
     },
     web: {
@@ -286,8 +286,8 @@
       },
       tags: ["PHP 8 MVC", "MySQL / SQLite", "AJAX", "REST API", "HTML5 / CSS3", "GitHub Pages"],
       images: [
-        { src: "assets/visuals/comp-02-web.webp?v=2", caption: "Web Engineering & Relational SQL Mockup" },
-        { src: "assets/visuals/arch-05-web-mvc.webp?v=2", caption: "MVC Web Catalog & Live Search UI" }
+        { src: "assets/visuals/comp-02-web.webp?v=3", caption: "Web Engineering & Relational SQL Mockup" },
+        { src: "assets/visuals/arch-05-web-mvc.webp?v=3", caption: "MVC Web Catalog & Live Search UI" }
       ]
     },
     governance: {
@@ -311,9 +311,9 @@
       },
       tags: ["Python (Pandas/Scikit-learn)", "RFM & K-Means", "ISO/IEC 27001", "ERP / MRP", "REA Accounting", "Excel P&L"],
       images: [
-        { src: "assets/visuals/comp-03-governance.webp?v=2", caption: "Governance, ERP & Data Audit Overview" },
-        { src: "assets/visuals/arch-02-rfm-data.webp?v=2", caption: "Transaction Audit & RFM Clustering Visualization" },
-        { src: "assets/visuals/arch-07-erp-flow.webp?v=2", caption: "Enterprise ERP To-Be Architecture" }
+        { src: "assets/visuals/comp-03-governance.webp?v=3", caption: "Governance, ERP & Data Audit Overview" },
+        { src: "assets/visuals/arch-02-rfm-data.webp?v=3", caption: "Transaction Audit & RFM Clustering Visualization" },
+        { src: "assets/visuals/arch-07-erp-flow.webp?v=3", caption: "Enterprise ERP To-Be Architecture" }
       ]
     },
     ai: {
@@ -337,9 +337,9 @@
       },
       tags: ["Python Automation", "HTTP / MCP", "SQLite FTS5", "Rust Win32 + PyQt6", "Playwright", "AI-Assisted Workflows"],
       images: [
-        { src: "assets/visuals/comp-04-automation.webp?v=2", caption: "Process Automation & Integration Topology" },
-        { src: "assets/visuals/arch-04-sync-pipeline.webp?v=2", caption: "Multi-Platform Sync Pipeline" },
-        { src: "assets/visuals/arch-06-knowledge-hub.webp?v=2", caption: "Unified Knowledge Hub & FTS5 Index" }
+        { src: "assets/visuals/comp-04-automation.webp?v=3", caption: "Process Automation & Integration Topology" },
+        { src: "assets/visuals/arch-04-sync-pipeline.webp?v=3", caption: "Multi-Platform Sync Pipeline" },
+        { src: "assets/visuals/arch-06-knowledge-hub.webp?v=3", caption: "Unified Knowledge Hub & FTS5 Index" }
       ]
     }
   };
@@ -368,7 +368,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-02-rfm-data.webp?v=2", caption: "Data Cleaning Waterfall & RFM K-Means Clusters" }
+        { src: "assets/visuals/arch-02-rfm-data.webp?v=3", caption: "Data Cleaning Waterfall & RFM K-Means Clusters" }
       ]
     },
     {
@@ -394,7 +394,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-04-sync-pipeline.webp?v=2", caption: "Multi-Platform Sync & DPAPI Pipeline" }
+        { src: "assets/visuals/arch-04-sync-pipeline.webp?v=3", caption: "Multi-Platform Sync & DPAPI Pipeline" }
       ]
     },
     {
@@ -418,7 +418,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-06-knowledge-hub.webp?v=2", caption: "Local HTTP/MCP Hub & SQLite FTS5 Topology" }
+        { src: "assets/visuals/arch-06-knowledge-hub.webp?v=3", caption: "Local HTTP/MCP Hub & SQLite FTS5 Topology" }
       ]
     },
     {
@@ -442,7 +442,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-08-hardware-hub.webp?v=2", caption: "Cross-Device Hardware Suite UI & Curve" }
+        { src: "assets/visuals/arch-08-hardware-hub.webp?v=3", caption: "Cross-Device Hardware Suite UI & Curve" }
       ]
     },
     {
@@ -466,7 +466,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-09-venture-pl.webp?v=2", caption: "12-Month Revenue vs OpEx & Break-Even Model" }
+        { src: "assets/visuals/arch-09-venture-pl.webp?v=3", caption: "12-Month Revenue vs OpEx & Break-Even Model" }
       ]
     },
     {
@@ -482,9 +482,9 @@
       },
       tags: ["Use Case", "DFD Level 0-1", "Fishbone", "UI Prototype"],
       images: [
-        { src: "assets/visuals/arch-01-uml.webp?v=2", caption: "Use Case Architecture Diagram" },
-        { src: "assets/visuals/arch-03-dfd.webp?v=2", caption: "DFD Level 0 Process Architecture" },
-        { src: "assets/visuals/arch-05-web-mvc.webp?v=2", caption: "MVC Web Catalog & Live Search UI" }
+        { src: "assets/visuals/arch-01-uml.webp?v=3", caption: "Use Case Architecture Diagram" },
+        { src: "assets/visuals/arch-03-dfd.webp?v=3", caption: "DFD Level 0 Process Architecture" },
+        { src: "assets/visuals/arch-05-web-mvc.webp?v=3", caption: "MVC Web Catalog & Live Search UI" }
       ]
     },
     {
@@ -624,7 +624,7 @@
         id: "Studi kasus integrasi silo penjualan, produksi (MRP/BOM), pengadaan, dan akuntansi ke dalam modul ERP terpadu."
       },
       tags: ["ERP", "MRP / BOM", "As-Is / To-Be"],
-      images: [{ src: "assets/visuals/arch-07-erp-flow.webp?v=2", caption: "To-Be Enterprise ERP Process Flow" }]
+      images: [{ src: "assets/visuals/arch-07-erp-flow.webp?v=3", caption: "To-Be Enterprise ERP Process Flow" }]
     },
     {
       cat: "systems",
@@ -654,8 +654,8 @@
       eyebrow: { en: "UML ARCHITECTURE · 01", id: "ARSITEKTUR UML · 01" },
       title: { en: "Use Case Modeling — Custom Order IS", id: "Pemodelan Use Case — SI Pemesanan Kustom" },
       summary: {
-        en: "Purpose: Standardizes manual bespoke ordering into an accountable system specification for Mahar Indah Kudus (SME) so every role boundary, approval rule, and security constraint is clear before database or UI implementation.",
-        id: "Buat apa: Menstandarkan alur pemesanan kustom yang sebelumnya manual menjadi spesifikasi sistem terstruktur bagi UMKM Mahar Indah Kudus, agar batas hak akses, validasi order, dan tanggung jawab tiap aktor jelas sebelum tahap coding."
+        en: "Function: Standardizes manual bespoke ordering into an accountable system specification for Mahar Indah Kudus (SME) so every role boundary, approval rule, and security constraint is clear before database or UI implementation.",
+        id: "Fungsi: Menstandarkan alur pemesanan kustom yang sebelumnya manual menjadi spesifikasi sistem terstruktur bagi UMKM Mahar Indah Kudus, agar batas hak akses, validasi order, dan tanggung jawab tiap aktor jelas sebelum tahap coding."
       },
       points: {
         en: [
@@ -675,8 +675,8 @@
       eyebrow: { en: "DATA AUDIT & RFM · 02", id: "AUDIT DATA & RFM · 02" },
       title: { en: "541,909 → 397,884 Rows · K-Means & Apriori", id: "Audit 541.909 → 397.884 Baris · K-Means & Apriori" },
       summary: {
-        en: "Purpose: Prevents noisy transaction logs from corrupting customer segmentation metrics by auditing and normalizing raw cross-border e-commerce records before running clustering and association-rule models.",
-        id: "Buat apa: Mencegah data kotor merusak analisis segmentasi pelanggan dengan mengaudit serta menormalisasi data transaksi e-commerce mentah lintas negara sebelum pemodelan clustering dan market basket dijalankan."
+        en: "Function: Prevents noisy transaction logs from corrupting customer segmentation metrics by auditing and normalizing raw cross-border e-commerce records before running clustering and association-rule models.",
+        id: "Fungsi: Mencegah data kotor merusak analisis segmentasi pelanggan dengan mengaudit serta menormalisasi data transaksi e-commerce mentah lintas negara sebelum pemodelan clustering dan market basket dijalankan."
       },
       points: {
         en: [
@@ -696,8 +696,8 @@
       eyebrow: { en: "PROCESS ARCHITECTURE · 03", id: "ARSITEKTUR PROSES · 03" },
       title: { en: "DFD Level 0 — End-to-End Data Flow", id: "DFD Level 0 — Alur Data & Proses" },
       summary: {
-        en: "Purpose: Traces every data payload moving between external parties, validation processes, and persistent storage so schema design and audit trails stay balanced and complete without orphaned inputs or untracked state updates.",
-        id: "Buat apa: Melacak pergerakan setiap data antara entitas eksternal, proses inti, dan penyimpanan data agar desain basis data seimbang serta setiap mutasi stok dan keuangan memiliki jejak audit."
+        en: "Function: Traces every data payload moving between external parties, validation processes, and persistent storage so schema design and audit trails stay balanced and complete without orphaned inputs or untracked state updates.",
+        id: "Fungsi: Melacak pergerakan setiap data antara entitas eksternal, proses inti, dan penyimpanan data agar desain basis data seimbang serta setiap mutasi stok dan keuangan memiliki jejak audit."
       },
       points: {
         en: [
@@ -717,8 +717,8 @@
       eyebrow: { en: "PYTHON SYNC PIPELINE · 04", id: "PIPELINE OTOMASI PYTHON · 04" },
       title: { en: "Multi-Platform Sync & Notification Service", id: "Layanan Sinkronisasi & Notifikasi Multi-Platform" },
       summary: {
-        en: "Purpose: Eliminates repetitive manual checking across academic portals, schedules, and task dashboards by automatically collecting verified updates into personal productivity tools while keeping credentials encrypted locally.",
-        id: "Buat apa: Menghilangkan pengecekan manual berulang pada portal kampus, jadwal, dan daftar tugas dengan menyinkronkan pembaruan otomatis ke ruang kerja pribadi serta mengamankan kredensial secara lokal."
+        en: "Function: Eliminates repetitive manual checking across academic portals, schedules, and task dashboards by automatically collecting verified updates into personal productivity tools while keeping credentials encrypted locally.",
+        id: "Fungsi: Menghilangkan pengecekan manual berulang pada portal kampus, jadwal, dan daftar tugas dengan menyinkronkan pembaruan otomatis ke ruang kerja pribadi serta mengamankan kredensial secara lokal."
       },
       points: {
         en: [
@@ -738,8 +738,8 @@
       eyebrow: { en: "WEB & SQL INTERFACE · 05", id: "ANTARMUKA WEB & SQL · 05" },
       title: { en: "MVC Web Catalog & Live Search UI", id: "Katalog Web MVC & Pencarian Real-Time AJAX" },
       summary: {
-        en: "Purpose: Delivers a clean, maintainable storefront and inventory management app backed by parameterized SQL queries, instant client-side filtering, and one-click operational reporting.",
-        id: "Buat apa: Menyediakan aplikasi katalog produk dan manajemen inventori yang rapi serta aman dengan kueri SQL terparameter, filter instan tanpa muat ulang, dan ekspor laporan siap pakai."
+        en: "Function: Delivers a clean, maintainable storefront and inventory management app backed by parameterized SQL queries, instant client-side filtering, and one-click operational reporting.",
+        id: "Fungsi: Menyediakan aplikasi katalog produk dan manajemen inventori yang rapi serta aman dengan kueri SQL terparameter, filter instan tanpa muat ulang, dan ekspor laporan siap pakai."
       },
       points: {
         en: [
@@ -759,8 +759,8 @@
       eyebrow: { en: "KNOWLEDGE HUB · 06", id: "HUB PENGETAHUAN LOKAL · 06" },
       title: { en: "Unified Knowledge Indexing Hub & API Router", id: "Hub Indeks Pengetahuan SQLite FTS5 & Router API" },
       summary: {
-        en: "Purpose: Enables sub-50ms deterministic retrieval over structured Markdown vaults and unified endpoint routing across multiple local developer tools without external cloud lock-in.",
-        id: "Buat apa: Memungkinkan pencarian dokumen Markdown terstruktur di bawah 50ms serta routing antarmuka ke berbagai alat developer secara lokal tanpa ketergantungan cloud eksternal."
+        en: "Function: Enables sub-50ms deterministic retrieval over structured Markdown vaults and unified endpoint routing across multiple local developer tools without external cloud lock-in.",
+        id: "Fungsi: Memungkinkan pencarian dokumen Markdown terstruktur di bawah 50ms serta routing antarmuka ke berbagai alat developer secara lokal tanpa ketergantungan cloud eksternal."
       },
       points: {
         en: [
@@ -780,8 +780,8 @@
       eyebrow: { en: "ERP ARCHITECTURE · 07", id: "ARSITEKTUR ERP · 07" },
       title: { en: "Enterprise ERP To-Be Transformation", id: "Transformasi Arsitektur ERP Terintegrasi (To-Be)" },
       summary: {
-        en: "Purpose: Replaces fragmented departmental spreadsheets with an integrated Sales, Production, Procurement, and Accounting pipeline so stock commitments and financial postings stay synchronized in real time.",
-        id: "Buat apa: Menggantikan pencatatan spreadsheet antar-divisi yang terpisah dengan alur terintegrasi dari pesanan masuk hingga buku besar akuntansi agar stok dan jurnal selalu sinkron seketika."
+        en: "Function: Replaces fragmented departmental spreadsheets with an integrated Sales, Production, Procurement, and Accounting pipeline so stock commitments and financial postings stay synchronized in real time.",
+        id: "Fungsi: Menggantikan pencatatan spreadsheet antar-divisi yang terpisah dengan alur terintegrasi dari pesanan masuk hingga buku besar akuntansi agar stok dan jurnal selalu sinkron seketika."
       },
       points: {
         en: [
@@ -801,8 +801,8 @@
       eyebrow: { en: "DESKTOP UTILITY · 08", id: "UTILITAS DESKTOP · 08" },
       title: { en: "Cross-Device Hardware Suite (Rust + PyQt6)", id: "Suite Konfigurasi Perangkat Keras (Rust + PyQt6)" },
       summary: {
-        en: "Purpose: Unifies peripheral configuration across multiple USB-HID mice and controllers into one lightweight Windows utility, avoiding heavy vendor suites that drain RAM and startup time.",
-        id: "Buat apa: Menyatukan pengaturan berbagai perangkat periferal USB-HID dalam satu aplikasi Windows ringan untuk menggantikan software bawaan vendor yang boros RAM dan lambat saat startup."
+        en: "Function: Unifies peripheral configuration across multiple USB-HID mice and controllers into one lightweight Windows utility, avoiding heavy vendor suites that drain RAM and startup time.",
+        id: "Fungsi: Menyatukan pengaturan berbagai perangkat periferal USB-HID dalam satu aplikasi Windows ringan untuk menggantikan software bawaan vendor yang boros RAM dan lambat saat startup."
       },
       points: {
         en: [
@@ -822,8 +822,8 @@
       eyebrow: { en: "VENTURE PLAN · 09", id: "RENCANA BISNIS · 09" },
       title: { en: "PawCare — Venture Blueprint & P&L Model (97%)", id: "PawCare — Model Bisnis & Proyeksi Keuangan P&L (97%)" },
       summary: {
-        en: "Purpose: Evaluates commercial feasibility, pricing unit economics, and break-even timelines for a pet-care venture through structured business modeling and multi-period Excel P&L forecasting.",
-        id: "Buat apa: Menguji kelayakan komersial, unit ekonomi penetapan harga, dan titik impas (break-even) layanan perawatan hewan melalui model bisnis terstruktur dan proyeksi P&L Excel multi-periode."
+        en: "Function: Evaluates commercial feasibility, pricing unit economics, and break-even timelines for a pet-care venture through structured business modeling and multi-period Excel P&L forecasting.",
+        id: "Fungsi: Menguji kelayakan komersial, unit ekonomi penetapan harga, dan titik impas (break-even) layanan perawatan hewan melalui model bisnis terstruktur dan proyeksi P&L Excel multi-periode."
       },
       points: {
         en: [
@@ -843,8 +843,8 @@
       eyebrow: { en: "VERIFIED CREDENTIALS · 10", id: "SERTIFIKASI TERVERIFIKASI · 10" },
       title: { en: "8 Specializations · 64 Verified Credentials", id: "8 Spesialisasi · 64 Sertifikat Terverifikasi" },
       summary: {
-        en: "Purpose: Provides verifiable third-party proof of technical depth across Data/BI Analytics, Information Security Auditing, Enterprise Data Systems, and Digital Marketing completed alongside university coursework.",
-        id: "Buat apa: Menyediakan bukti terverifikasi lintas disiplin ilmu mulai dari analitika data/BI, audit keamanan sistem informasi, data enterprise, hingga pemasaran digital yang diselesaikan beriringan dengan studi S1."
+        en: "Function: Provides verifiable third-party proof of technical depth across Data/BI Analytics, Information Security Auditing, Enterprise Data Systems, and Digital Marketing completed alongside university coursework.",
+        id: "Fungsi: Menyediakan bukti terverifikasi lintas disiplin ilmu mulai dari analitika data/BI, audit keamanan sistem informasi, data enterprise, hingga pemasaran digital yang diselesaikan beriringan dengan studi S1."
       },
       points: {
         en: [
