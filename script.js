@@ -264,9 +264,9 @@
       },
       tags: ["BPMN / UML", "DFD Level 0-1", "Fishbone", "Black-Box (EP/BVA)", "White-Box", "Design Thinking"],
       images: [
-        { src: "assets/visuals/comp-01-systems.webp", caption: "Systems Analysis & QA Test Matrix" },
-        { src: "assets/visuals/arch-01-uml.webp", caption: "Use Case Architecture — Custom Order IS" },
-        { src: "assets/visuals/arch-03-dfd.webp", caption: "DFD Level 0 — Process Architecture" }
+        { src: "assets/visuals/comp-01-systems.webp?v=2", caption: "Systems Analysis & QA Test Matrix" },
+        { src: "assets/visuals/arch-01-uml.webp?v=2", caption: "Use Case Architecture — Custom Order IS" },
+        { src: "assets/visuals/arch-03-dfd.webp?v=2", caption: "DFD Level 0 — Process Architecture" }
       ]
     },
     web: {
@@ -290,8 +290,8 @@
       },
       tags: ["PHP 8 MVC", "MySQL / SQLite", "AJAX", "REST API", "HTML5 / CSS3", "GitHub Pages"],
       images: [
-        { src: "assets/visuals/comp-02-web.webp", caption: "Web Engineering & Relational SQL Mockup" },
-        { src: "assets/visuals/arch-05-web-mvc.webp", caption: "MVC Web Catalog & Live Search UI" }
+        { src: "assets/visuals/comp-02-web.webp?v=2", caption: "Web Engineering & Relational SQL Mockup" },
+        { src: "assets/visuals/arch-05-web-mvc.webp?v=2", caption: "MVC Web Catalog & Live Search UI" }
       ]
     },
     governance: {
@@ -315,9 +315,9 @@
       },
       tags: ["Python (Pandas/Scikit-learn)", "RFM & K-Means", "ISO/IEC 27001", "ERP / MRP", "REA Accounting", "Excel P&L"],
       images: [
-        { src: "assets/visuals/comp-03-governance.webp", caption: "Governance, ERP & Data Audit Overview" },
-        { src: "assets/visuals/arch-02-rfm-data.webp", caption: "Transaction Audit & RFM Clustering Visualization" },
-        { src: "assets/visuals/arch-07-erp-flow.webp", caption: "Enterprise ERP To-Be Architecture" }
+        { src: "assets/visuals/comp-03-governance.webp?v=2", caption: "Governance, ERP & Data Audit Overview" },
+        { src: "assets/visuals/arch-02-rfm-data.webp?v=2", caption: "Transaction Audit & RFM Clustering Visualization" },
+        { src: "assets/visuals/arch-07-erp-flow.webp?v=2", caption: "Enterprise ERP To-Be Architecture" }
       ]
     },
     ai: {
@@ -341,9 +341,9 @@
       },
       tags: ["Python Automation", "HTTP / MCP", "SQLite FTS5", "Rust Win32 + PyQt6", "Playwright", "AI-Assisted Workflows"],
       images: [
-        { src: "assets/visuals/comp-04-automation.webp", caption: "Process Automation & Integration Topology" },
-        { src: "assets/visuals/arch-04-sync-pipeline.webp", caption: "Multi-Platform Sync Pipeline" },
-        { src: "assets/visuals/arch-06-knowledge-hub.webp", caption: "Unified Knowledge Hub & FTS5 Index" }
+        { src: "assets/visuals/comp-04-automation.webp?v=2", caption: "Process Automation & Integration Topology" },
+        { src: "assets/visuals/arch-04-sync-pipeline.webp?v=2", caption: "Multi-Platform Sync Pipeline" },
+        { src: "assets/visuals/arch-06-knowledge-hub.webp?v=2", caption: "Unified Knowledge Hub & FTS5 Index" }
       ]
     }
   };
@@ -372,7 +372,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-02-rfm-data.webp", caption: "Data Cleaning Waterfall & RFM K-Means Clusters" }
+        { src: "assets/visuals/arch-02-rfm-data.webp?v=2", caption: "Data Cleaning Waterfall & RFM K-Means Clusters" }
       ]
     },
     {
@@ -398,7 +398,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-04-sync-pipeline.webp", caption: "Multi-Platform Sync & DPAPI Pipeline" }
+        { src: "assets/visuals/arch-04-sync-pipeline.webp?v=2", caption: "Multi-Platform Sync & DPAPI Pipeline" }
       ]
     },
     {
@@ -422,7 +422,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-06-knowledge-hub.webp", caption: "Local HTTP/MCP Hub & SQLite FTS5 Topology" }
+        { src: "assets/visuals/arch-06-knowledge-hub.webp?v=2", caption: "Local HTTP/MCP Hub & SQLite FTS5 Topology" }
       ]
     },
     {
@@ -446,7 +446,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-08-hardware-hub.webp", caption: "Cross-Device Hardware Suite UI & Curve" }
+        { src: "assets/visuals/arch-08-hardware-hub.webp?v=2", caption: "Cross-Device Hardware Suite UI & Curve" }
       ]
     },
     {
@@ -470,7 +470,7 @@
         ]
       },
       images: [
-        { src: "assets/visuals/arch-09-venture-pl.webp", caption: "12-Month Revenue vs OpEx & Break-Even Model" }
+        { src: "assets/visuals/arch-09-venture-pl.webp?v=2", caption: "12-Month Revenue vs OpEx & Break-Even Model" }
       ]
     },
     {
@@ -486,9 +486,9 @@
       },
       tags: ["Use Case", "DFD Level 0-1", "Fishbone", "UI Prototype"],
       images: [
-        { src: "assets/visuals/arch-01-uml.webp", caption: "Use Case Architecture Diagram" },
-        { src: "assets/visuals/arch-03-dfd.webp", caption: "DFD Level 0 Process Architecture" },
-        { src: "assets/visuals/arch-05-web-mvc.webp", caption: "MVC Web Catalog & Live Search UI" }
+        { src: "assets/visuals/arch-01-uml.webp?v=2", caption: "Use Case Architecture Diagram" },
+        { src: "assets/visuals/arch-03-dfd.webp?v=2", caption: "DFD Level 0 Process Architecture" },
+        { src: "assets/visuals/arch-05-web-mvc.webp?v=2", caption: "MVC Web Catalog & Live Search UI" }
       ]
     },
     {
@@ -628,7 +628,7 @@
         id: "Studi kasus integrasi silo penjualan, produksi (MRP/BOM), pengadaan, dan akuntansi ke dalam modul ERP terpadu."
       },
       tags: ["ERP", "MRP / BOM", "As-Is / To-Be"],
-      images: [{ src: "assets/visuals/arch-07-erp-flow.webp", caption: "To-Be Enterprise ERP Process Flow" }]
+      images: [{ src: "assets/visuals/arch-07-erp-flow.webp?v=2", caption: "To-Be Enterprise ERP Process Flow" }]
     },
     {
       cat: "systems",
@@ -694,10 +694,14 @@
     parts.forEach((line, li) => {
       if (li > 0) el.appendChild(document.createElement("br"));
       const txt = line.replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-      for (const ch of txt) {
-        if (ch === " ") {
-          el.appendChild(document.createTextNode(" "));
-        } else {
+      const words = txt ? txt.split(" ") : [];
+      words.forEach((word, wi) => {
+        if (wi > 0) el.appendChild(document.createTextNode(" "));
+        const wordWrap = document.createElement("span");
+        wordWrap.className = "word-wrap";
+        wordWrap.style.display = "inline-block";
+        wordWrap.style.whiteSpace = "nowrap";
+        for (const ch of word) {
           const wrap = document.createElement("span");
           wrap.className = "ch-wrap";
           wrap.setAttribute("aria-hidden", "true");
@@ -705,9 +709,10 @@
           inner.className = "ch";
           inner.textContent = ch;
           wrap.appendChild(inner);
-          el.appendChild(wrap);
+          wordWrap.appendChild(wrap);
         }
-      }
+        el.appendChild(wordWrap);
+      });
     });
   }
 
