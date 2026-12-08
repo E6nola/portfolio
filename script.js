@@ -62,7 +62,6 @@
       "stat.repos_det": "github.com/E6nola · PHP, Python, Kotlin, Web",
       "comp.eyebrow": "03 / CORE COMPETENCIES",
       "comp.title": "Four Pillars of Execution",
-      "comp.note": "Select any card to inspect tools, methods, and concrete evidence.",
       "comp.c1_title": "Systems Analysis & Design",
       "comp.c1_desc": "As-is vs to-be workflows, BPMN/UML/DFD modeling, Fishbone root-cause analysis, and Software QA test matrices.",
       "comp.c2_title": "Web & Databases",
@@ -179,7 +178,6 @@
       "stat.repos_det": "github.com/E6nola · PHP, Python, Kotlin, Web",
       "comp.eyebrow": "03 / KOMPETENSI INTI",
       "comp.title": "Empat Pilar Eksekusi",
-      "comp.note": "Pilih kartu untuk melihat metode, perangkat, dan bukti proyeknya.",
       "comp.c1_title": "Analisis & Perancangan Sistem",
       "comp.c1_desc": "Alur as-is vs to-be, pemodelan BPMN/UML/DFD, diagram Fishbone, dan matriks pengujian QA.",
       "comp.c2_title": "Rekayasa Web & Basis Data",
@@ -1170,17 +1168,24 @@
 
     const gal = document.getElementById("modal-gallery");
     gal.innerHTML = "";
-    (images || []).forEach((im) => {
+    const galleryItems = images || [];
+    galleryItems.forEach((im, imgIdx) => {
       const fig = document.createElement("figure");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "modal-gal-trigger";
+      btn.setAttribute("aria-label", "Enlarge " + (im.caption || title || "image"));
       const img = document.createElement("img");
       img.src = im.src;
-      img.alt = im.caption;
+      img.alt = im.caption || title || "";
+      btn.appendChild(img);
+      btn.addEventListener("click", () => openLightbox(galleryItems, imgIdx));
       const cap = document.createElement("figcaption");
-      cap.textContent = im.caption;
-      fig.append(img, cap);
+      cap.textContent = im.caption || "";
+      fig.append(btn, cap);
       gal.appendChild(fig);
     });
-    gal.hidden = !images || images.length === 0;
+    gal.hidden = galleryItems.length === 0;
 
     const lnk = document.getElementById("modal-links");
     lnk.innerHTML = "";
@@ -1198,7 +1203,47 @@
     modal.setAttribute("aria-hidden", "false");
   }
 
+  let lightboxImages = [];
+  let lightboxIdx = 0;
+
+  function renderLightbox() {
+    const imgEl = document.getElementById("lightbox-img");
+    const capEl = document.getElementById("lightbox-caption");
+    const counterEl = document.getElementById("lightbox-counter");
+    const prevEl = document.getElementById("lightbox-prev");
+    const nextEl = document.getElementById("lightbox-next");
+    const item = lightboxImages[lightboxIdx];
+    if (!item || !imgEl) return;
+    imgEl.src = item.src;
+    imgEl.alt = item.caption || "";
+    if (capEl) capEl.textContent = item.caption || "";
+    const multi = lightboxImages.length > 1;
+    if (counterEl) {
+      counterEl.textContent = multi ? String(lightboxIdx + 1) + " / " + String(lightboxImages.length) : "";
+    }
+    if (prevEl) prevEl.hidden = !multi;
+    if (nextEl) nextEl.hidden = !multi;
+  }
+
+  function openLightbox(images, startIdx) {
+    const lb = document.getElementById("image-lightbox");
+    if (!lb || !images || !images.length) return;
+    lightboxImages = images;
+    lightboxIdx = Math.max(0, Math.min(images.length - 1, startIdx || 0));
+    renderLightbox();
+    lb.hidden = false;
+    lb.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById("image-lightbox");
+    if (!lb) return;
+    lb.hidden = true;
+    lb.setAttribute("aria-hidden", "true");
+  }
+
   function closeModal() {
+    closeLightbox();
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
   }
@@ -1576,7 +1621,34 @@
 
     document.getElementById("modal-close")?.addEventListener("click", closeModal);
     document.getElementById("modal-backdrop")?.addEventListener("click", closeModal);
+    document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-backdrop")?.addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-prev")?.addEventListener("click", () => {
+      if (lightboxImages.length <= 1) return;
+      lightboxIdx = (lightboxIdx - 1 + lightboxImages.length) % lightboxImages.length;
+      renderLightbox();
+    });
+    document.getElementById("lightbox-next")?.addEventListener("click", () => {
+      if (lightboxImages.length <= 1) return;
+      lightboxIdx = (lightboxIdx + 1) % lightboxImages.length;
+      renderLightbox();
+    });
     document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("image-lightbox");
+      if (lb && !lb.hidden) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeLightbox();
+          return;
+        }
+        if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && lightboxImages.length > 1) {
+          e.preventDefault();
+          const dir = e.key === "ArrowLeft" ? -1 : 1;
+          lightboxIdx = (lightboxIdx + dir + lightboxImages.length) % lightboxImages.length;
+          renderLightbox();
+          return;
+        }
+      }
       if (e.key === "Escape") {
         if (!modal.hidden) closeModal();
         if (menuDrawer && !menuDrawer.hidden) {

@@ -42,6 +42,8 @@
 
   function isBlocked() {
     if (document.body.classList.contains("is-preloading")) return true;
+    const lb = document.getElementById("image-lightbox");
+    if (lb && !lb.hidden) return true;
     const modal = document.getElementById("detail-modal") || document.getElementById("modal");
     if (modal && !modal.hidden) return true;
     const drawer = document.getElementById("menu-drawer");
