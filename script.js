@@ -25,8 +25,6 @@
       "chap.contacts_plain": "Contacts & CV Downloads",
       "tunnel.eyebrow": "08 / VISUAL & DATA ARCHIVE",
       "tunnel.title": "Depth of Proof",
-      "tunnel.wheel_hint": "SCROLL CENTER ⇄",
-      "tunnel.inspect": "Inspect Visual →",
       "drawer.kicker": "NAVIGATION",
       "drawer.bio": "Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang focused on data analytics, systems analysis, software QA, and Python process automation.",
       "cta.download_cv": "Download CV",
@@ -144,8 +142,6 @@
       "chap.contacts_plain": "Kontak & Unduh CV",
       "tunnel.eyebrow": "08 / ARSIP VISUAL & DATA",
       "tunnel.title": "Kedalaman Bukti",
-      "tunnel.wheel_hint": "SCROLL TENGAH ⇄",
-      "tunnel.inspect": "Lihat Detail Visual →",
       "drawer.kicker": "NAVIGASI",
       "drawer.bio": "Mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) Semarang dengan fokus analitika data, analisis sistem, software QA, dan otomasi proses Python.",
       "cta.download_cv": "Unduh CV",
@@ -655,6 +651,219 @@
     }
   ];
 
+  const TUNNEL_DETAILS = [
+    {
+      eyebrow: { en: "UML ARCHITECTURE · 01", id: "ARSITEKTUR UML · 01" },
+      title: { en: "Use Case Modeling — Custom Order IS", id: "Pemodelan Use Case — SI Pemesanan Kustom" },
+      summary: {
+        en: "Purpose: Standardizes manual bespoke ordering into an accountable system specification for Mahar Indah Kudus (SME) so every role boundary, approval rule, and security constraint is clear before database or UI implementation.",
+        id: "Buat apa: Menstandarkan alur pemesanan kustom yang sebelumnya manual menjadi spesifikasi sistem terstruktur bagi UMKM Mahar Indah Kudus, agar batas hak akses, validasi order, dan tanggung jawab tiap aktor jelas sebelum tahap coding."
+      },
+      points: {
+        en: [
+          "Mapped 5 distinct actors (Customer, Admin, Courier, Production, Owner) and 9 core use cases end-to-end.",
+          "Enforced explicit include/extend paths for Digital Invoicing, Payment Verification, Material Audit, and Role-Based Access Control (RBAC).",
+          "Eliminated order-status ambiguity between front-office intake, production queues, and courier handover."
+        ],
+        id: [
+          "Memetakan 5 aktor (Customer, Admin, Courier, Production, Owner) dan 9 use case inti secara menyeluruh.",
+          "Merancang relasi include/extend untuk penerbitan faktur digital, verifikasi pembayaran, audit stok bahan, serta kontrol akses RBAC.",
+          "Menghilangkan kebingungan status pengerjaan antara penerima pesanan, tim produksi, kurir, dan pemilik."
+        ]
+      },
+      tags: ["UML Use Case", "RBAC", "5 Actors · 9 Cases", "Systems Analysis"]
+    },
+    {
+      eyebrow: { en: "DATA AUDIT & RFM · 02", id: "AUDIT DATA & RFM · 02" },
+      title: { en: "541,909 → 397,884 Rows · K-Means & Apriori", id: "Audit 541.909 → 397.884 Baris · K-Means & Apriori" },
+      summary: {
+        en: "Purpose: Prevents noisy transaction logs from corrupting customer segmentation metrics by auditing and normalizing raw cross-border e-commerce records before running clustering and association-rule models.",
+        id: "Buat apa: Mencegah data kotor merusak analisis segmentasi pelanggan dengan mengaudit serta menormalisasi data transaksi e-commerce mentah lintas negara sebelum pemodelan clustering dan market basket dijalankan."
+      },
+      points: {
+        en: [
+          "Audited 541,909 UCI Online Retail transactions across 38 markets, removing 24.93% null CustomerIDs and cancelled/return ('C') invoices to yield 397,884 clean rows.",
+          "Aggregated clean transactions into 4,275 customer RFM profiles (Recency, Frequency, Monetary) with P99 outlier filtering.",
+          "Applied log1p + Z-Score scaling to train K-Means clusters (Champions, Loyal, Regular, At-Risk) and Apriori/FP-Growth bundling rules in Python."
+        ],
+        id: [
+          "Mengaudit 541.909 baris transaksi ritel UCI dari 38 negara, menyaring 24,93% baris tanpa CustomerID dan faktur retur ('C') menjadi 397.884 baris bersih.",
+          "Mengagregasi data bersih menjadi 4.275 profil pelanggan RFM dengan penyaringan outlier persentil P99.",
+          "Menerapkan transformasi log1p + Z-Score untuk klasterisasi K-Means (Champions, Loyal, Regular, At-Risk) serta aturan bundling Apriori/FP-Growth di Python."
+        ]
+      },
+      tags: ["Python", "Pandas", "RFM", "K-Means", "Apriori / FP-Growth"]
+    },
+    {
+      eyebrow: { en: "PROCESS ARCHITECTURE · 03", id: "ARSITEKTUR PROSES · 03" },
+      title: { en: "DFD Level 0 — End-to-End Data Flow", id: "DFD Level 0 — Alur Data & Proses" },
+      summary: {
+        en: "Purpose: Traces every data payload moving between external parties, validation processes, and persistent storage so schema design and audit trails stay balanced and complete without orphaned inputs or untracked state updates.",
+        id: "Buat apa: Melacak pergerakan setiap data antara entitas eksternal, proses inti, dan penyimpanan data agar desain basis data seimbang serta setiap mutasi stok dan keuangan memiliki jejak audit."
+      },
+      points: {
+        en: [
+          "Connected Customer and Owner external entities across 5 balanced core processes (Order, Payment Verify, Production, Inventory, Ledger).",
+          "Defined strict read/write boundaries across 3 persistent data stores: D1 Orders, D2 Inventory/Material, and D3 Financial Ledger.",
+          "Paired alongside As-Is/To-Be analysis and Fishbone root-cause modeling to expose legacy bottlenecks."
+        ],
+        id: [
+          "Menghubungkan entitas Customer dan Owner melalui 5 proses utama seimbang (Order, Verifikasi Bayar, Produksi, Inventori, Laporan Keuangan).",
+          "Menetapkan batasan baca/tulis pada 3 data store utama: D1 Orders, D2 Inventory, dan D3 Ledger.",
+          "Dipadukan dengan pemodelan As-Is/To-Be dan diagram Fishbone untuk membedah akar hambatan proses."
+        ]
+      },
+      tags: ["DFD Level 0", "Process Modeling", "3 Data Stores", "ERP Blueprint"]
+    },
+    {
+      eyebrow: { en: "PYTHON SYNC PIPELINE · 04", id: "PIPELINE OTOMASI PYTHON · 04" },
+      title: { en: "Multi-Platform Sync & Notification Service", id: "Layanan Sinkronisasi & Notifikasi Multi-Platform" },
+      summary: {
+        en: "Purpose: Eliminates repetitive manual checking across academic portals, schedules, and task dashboards by automatically collecting verified updates into personal productivity tools while keeping credentials encrypted locally.",
+        id: "Buat apa: Menghilangkan pengecekan manual berulang pada portal kampus, jadwal, dan daftar tugas dengan menyinkronkan pembaruan otomatis ke ruang kerja pribadi serta mengamankan kredensial secara lokal."
+      },
+      points: {
+        en: [
+          "Built scheduled Python ingestion workers combining Playwright browser automation and authenticated REST API polling.",
+          "Dispatched normalized deliverables and alerts directly to Obsidian Markdown notes, webhook notifications, and Google Calendar.",
+          "Secured stored session secrets using native Windows DPAPI encryption with deterministic retry/timeout handling."
+        ],
+        id: [
+          "Membangun worker terjadwal Python yang memadukan otomasi Playwright dan integrasi REST API terautentikasi.",
+          "Mengirimkan ringkasan jadwal, tugas, dan notifikasi otomatis ke catatan Obsidian Markdown, webhook, serta Google Calendar.",
+          "Melindungi token/kredensial lokal menggunakan enkripsi bawaan Windows DPAPI beserta penanganan timeout yang aman."
+        ]
+      },
+      tags: ["Python", "Playwright", "REST API", "Google Calendar", "DPAPI"]
+    },
+    {
+      eyebrow: { en: "WEB & SQL INTERFACE · 05", id: "ANTARMUKA WEB & SQL · 05" },
+      title: { en: "MVC Web Catalog & Live Search UI", id: "Katalog Web MVC & Pencarian Real-Time AJAX" },
+      summary: {
+        en: "Purpose: Delivers a clean, maintainable storefront and inventory management app backed by parameterized SQL queries, instant client-side filtering, and one-click operational reporting.",
+        id: "Buat apa: Menyediakan aplikasi katalog produk dan manajemen inventori yang rapi serta aman dengan kueri SQL terparameter, filter instan tanpa muat ulang, dan ekspor laporan siap pakai."
+      },
+      points: {
+        en: [
+          "Structured request handling with PHP 8 MVC separation (Controllers, Models, Views) and PDO prepared statements.",
+          "Implemented asynchronous AJAX faceted search filtering and CSRF token protection across administrative forms.",
+          "Added structured XLSX and PDF export pipelines alongside responsive MySQL/SQLite persistence."
+        ],
+        id: [
+          "Memisahkan alur aplikasi menggunakan arsitektur PHP 8 MVC dengan kueri aman PDO prepared statements.",
+          "Mengimplementasikan filter kategori & pencarian cepat berbasis AJAX beserta proteksi CSRF pada form administrasi.",
+          "Menyediakan ekspor laporan langsung ke format XLSX dan PDF di atas skema MySQL/SQLite terstruktur."
+        ]
+      },
+      tags: ["PHP 8 MVC", "MySQL / SQLite", "AJAX", "CSRF", "XLSX / PDF"]
+    },
+    {
+      eyebrow: { en: "KNOWLEDGE HUB · 06", id: "HUB PENGETAHUAN LOKAL · 06" },
+      title: { en: "Unified Knowledge Indexing Hub & API Router", id: "Hub Indeks Pengetahuan SQLite FTS5 & Router API" },
+      summary: {
+        en: "Purpose: Enables sub-50ms deterministic retrieval over structured Markdown vaults and unified endpoint routing across multiple local developer tools without external cloud lock-in.",
+        id: "Buat apa: Memungkinkan pencarian dokumen Markdown terstruktur di bawah 50ms serta routing antarmuka ke berbagai alat developer secara lokal tanpa ketergantungan cloud eksternal."
+      },
+      points: {
+        en: [
+          "Built a local HTTP and MCP gateway indexing Markdown notes into SQLite FTS5 virtual tables.",
+          "Combined Porter BM25 relevance scoring with Trigram RRF ranking for accurate sub-50ms local lookup.",
+          "Exposed unified REST + MCP endpoints consumed cleanly by Obsidian workflows and local CLI tools."
+        ],
+        id: [
+          "Membangun gateway lokal HTTP & MCP yang mengindeks repositori Markdown ke dalam tabel virtual SQLite FTS5.",
+          "Menggabungkan peringkat Porter BM25 dan Trigram RRF untuk pencarian cepat <50ms secara deterministik.",
+          "Menyediakan endpoint REST & MCP terpadu untuk menghubungkan arsip Obsidian dan alat CLI lokal."
+        ]
+      },
+      tags: ["Python", "SQLite FTS5", "BM25 + RRF", "HTTP / MCP"]
+    },
+    {
+      eyebrow: { en: "ERP ARCHITECTURE · 07", id: "ARSITEKTUR ERP · 07" },
+      title: { en: "Enterprise ERP To-Be Transformation", id: "Transformasi Arsitektur ERP Terintegrasi (To-Be)" },
+      summary: {
+        en: "Purpose: Replaces fragmented departmental spreadsheets with an integrated Sales, Production, Procurement, and Accounting pipeline so stock commitments and financial postings stay synchronized in real time.",
+        id: "Buat apa: Menggantikan pencatatan spreadsheet antar-divisi yang terpisah dengan alur terintegrasi dari pesanan masuk hingga buku besar akuntansi agar stok dan jurnal selalu sinkron seketika."
+      },
+      points: {
+        en: [
+          "Mapped the To-Be flow linking SD (sales intake & stock/capacity check) directly to PP (production orders & MRP/BOM calculation).",
+          "Automated MM procurement requisitions when raw materials fall below threshold with live inventory updates.",
+          "Connected real-time production progress straight into FI/CO general ledger postings without manual re-entry."
+        ],
+        id: [
+          "Merancang alur To-Be yang menghubungkan modul SD (pesanan & cek kapasitas) ke modul PP (production order & MRP/BOM).",
+          "Mengotomatiskan pengajuan pembelian pada modul MM saat stok bahan kurang disertai pembaruan gudang real-time.",
+          "Menghubungkan status produksi langsung ke pencatatan jurnal akuntansi FI/CO tanpa input ulang manual."
+        ]
+      },
+      tags: ["Enterprise ERP", "SD · PP · MM · FI/CO", "MRP / BOM", "As-Is / To-Be"]
+    },
+    {
+      eyebrow: { en: "DESKTOP UTILITY · 08", id: "UTILITAS DESKTOP · 08" },
+      title: { en: "Cross-Device Hardware Suite (Rust + PyQt6)", id: "Suite Konfigurasi Perangkat Keras (Rust + PyQt6)" },
+      summary: {
+        en: "Purpose: Unifies peripheral configuration across multiple USB-HID mice and controllers into one lightweight Windows utility, avoiding heavy vendor suites that drain RAM and startup time.",
+        id: "Buat apa: Menyatukan pengaturan berbagai perangkat periferal USB-HID dalam satu aplikasi Windows ringan untuk menggantikan software bawaan vendor yang boros RAM dan lambat saat startup."
+      },
+      points: {
+        en: [
+          "Engineered a decoupled Rust Win32 background tray daemon (~4.2 MB footprint) handling low-latency HID communication.",
+          "Paired the daemon with a PyQt6 configuration interface managing button remapping, DPI profiles, and lighting.",
+          "Verified deterministic hardware synchronization seamlessly across 4 connected desktop peripherals."
+        ],
+        id: [
+          "Membangun daemon latar belakang berbasis Rust Win32 (~4,2 MB memori) untuk komunikasi HID berlatensi rendah.",
+          "Memasangkan daemon dengan antarmuka konfigurasi PyQt6 untuk pemetaan tombol, profil sensor DPI, dan pencahayaan.",
+          "Diuji berjalan konsisten dan sinkron pada 4 perangkat periferal USB-HID sekaligus."
+        ]
+      },
+      tags: ["Rust Win32", "PyQt6", "USB-HID", "Desktop App"]
+    },
+    {
+      eyebrow: { en: "VENTURE PLAN · 09", id: "RENCANA BISNIS · 09" },
+      title: { en: "PawCare — Venture Blueprint & P&L Model (97%)", id: "PawCare — Model Bisnis & Proyeksi Keuangan P&L (97%)" },
+      summary: {
+        en: "Purpose: Evaluates commercial feasibility, pricing unit economics, and break-even timelines for a pet-care venture through structured business modeling and multi-period Excel P&L forecasting.",
+        id: "Buat apa: Menguji kelayakan komersial, unit ekonomi penetapan harga, dan titik impas (break-even) layanan perawatan hewan melalui model bisnis terstruktur dan proyeksi P&L Excel multi-periode."
+      },
+      points: {
+        en: [
+          "Completed the structured Wadhwani Entrepreneurship curriculum at 97% progress with full customer & value-proposition validation.",
+          "Built a 12-month Revenue vs OpEx Excel P&L model tracing fixed costs, variable margins, and break-even inflection.",
+          "Authored a concise 10-minute investor pitch deck linking service capacity metrics to financial runway."
+        ],
+        id: [
+          "Menyelesaikan program Wadhwani Entrepreneurship (progres 97%) lengkap dengan validasi pasar dan proposisi nilai layanan.",
+          "Menyusun model keuangan Excel P&L 12 bulan untuk memetakan rasio pendapatan vs beban operasional dan titik impas.",
+          "Menyusun dek presentasi investor berdurasi 10 menit yang menghubungkan kapasitas operasional dengan target finansial."
+        ]
+      },
+      tags: ["Wadhwani 97%", "Excel P&L", "Break-Even Model", "Pitch Deck"]
+    },
+    {
+      eyebrow: { en: "VERIFIED CREDENTIALS · 10", id: "SERTIFIKASI TERVERIFIKASI · 10" },
+      title: { en: "8 Specializations · 64 Verified Credentials", id: "8 Spesialisasi · 64 Sertifikat Terverifikasi" },
+      summary: {
+        en: "Purpose: Provides verifiable third-party proof of technical depth across Data/BI Analytics, Information Security Auditing, Enterprise Data Systems, and Digital Marketing completed alongside university coursework.",
+        id: "Buat apa: Menyediakan bukti terverifikasi lintas disiplin ilmu mulai dari analitika data/BI, audit keamanan sistem informasi, data enterprise, hingga pemasaran digital yang diselesaikan beriringan dengan studi S1."
+      },
+      points: {
+        en: [
+          "Completed 8 Specializations + 56 course certificates (64 verified credentials total as of October 2026).",
+          "Coverage: Data & BI (35 credentials — IBM BI Analyst, Google Data Analytics, Applied Data Science, UIUC Data Mining) & Security/Audit (16 — CISA, CISSP, ISO Governance).",
+          "Completed additional tracks in Digital Marketing (8) and Enterprise Data Systems (5) via IBM, Google, UIUC, Infosec, Packt, and SkillUp."
+        ],
+        id: [
+          "Menyelesaikan total 64 kredensial terverifikasi (8 Spesialisasi + 56 sertifikat kursus per Oktober 2026).",
+          "Distribusi kompetensi: Data & BI (35 sertifikat — IBM, Google, UIUC) serta Audit & Keamanan SI (16 sertifikat — CISA, CISSP, Governance).",
+          "Dilengkapi jalur Pemasaran Digital (8 sertifikat) dan Enterprise Data (5 sertifikat) dari IBM, Google, UIUC, Infosec, Packt, dan SkillUp."
+        ]
+      },
+      tags: ["64 Credentials", "8 Specializations", "IBM · Google · UIUC", "CISA · CISSP"]
+    }
+  ];
+
   let currentLang = "en";
   try {
     const saved = localStorage.getItem("lang");
@@ -783,6 +992,7 @@
     renderProjects();
     renderSpecializations();
     renderCertList();
+    document.dispatchEvent(new CustomEvent("tunnel:langchange"));
     if (window.Stage && window.Stage.isActive()) {
       window.Stage.refresh();
     } else if (window.ScrollTrigger) {
@@ -930,7 +1140,12 @@
 
   // Modal helpers
   const modal = document.getElementById("detail-modal");
-  function openModal({ eyebrow, title, summary, points, tags, images, links }) {
+  function openModal({ eyebrow, title, summary, points, tags, images, links, mediaFirst }) {
+    const modalBox = modal.querySelector(".detail-modal-box");
+    if (modalBox) {
+      modalBox.classList.toggle("is-media-first", Boolean(mediaFirst));
+      modalBox.scrollTop = 0;
+    }
     document.getElementById("modal-eyebrow").textContent = eyebrow;
     document.getElementById("modal-title").textContent = title;
     document.getElementById("modal-summary").textContent = summary;
@@ -1378,13 +1593,9 @@
     const cards = Array.from(document.querySelectorAll("#tunnel .tunnel-card"));
     if (!tunnelInner || !cards.length) return;
 
-    const prevBtn = document.getElementById("tunnel-prev");
-    const nextBtn = document.getElementById("tunnel-next");
-    const counterEl = document.getElementById("tunnel-counter");
     const capEyebrow = document.getElementById("tunnel-caption-eyebrow");
     const capTitle = document.getElementById("tunnel-caption-title");
     const dotsWrap = document.getElementById("tunnel-dots");
-    const inspectBtn = document.getElementById("tunnel-inspect-btn");
 
     const n = cards.length;
     let targetPos = 0;
@@ -1418,18 +1629,29 @@
     }
 
     function openCardModal(card) {
+      const idx = Number(card.dataset.index);
+      const detail = TUNNEL_DETAILS[idx];
       const imgEl = card.querySelector("img");
-      const title = card.dataset.title || card.querySelector("strong")?.textContent || "";
-      const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
-      const eyebrow = card.dataset.eyebrow || "VISUAL ARCHIVE";
+      const title = detail
+        ? (detail.title[currentLang] || detail.title.en)
+        : (card.dataset.title || card.querySelector("strong")?.textContent || "");
+      const desc = detail
+        ? (detail.summary[currentLang] || detail.summary.en)
+        : (card.dataset.desc || card.querySelector("p")?.textContent || "");
+      const eyebrow = detail
+        ? (detail.eyebrow[currentLang] || detail.eyebrow.en)
+        : (card.dataset.eyebrow || "VISUAL ARCHIVE");
+      const points = detail ? (detail.points[currentLang] || detail.points.en || []) : [];
+      const tags = detail ? (detail.tags || []) : [];
       openModal({
         eyebrow,
         title,
         summary: desc,
-        points: [],
-        tags: [],
+        points,
+        tags,
         images: imgEl ? [{ src: imgEl.getAttribute("src"), caption: title }] : [],
-        links: []
+        links: [],
+        mediaFirst: true
       });
     }
 
@@ -1437,11 +1659,17 @@
       const idx = wrapIndex(targetPos);
       activeIdx = idx;
       const cur = cards[idx];
-      if (counterEl) {
-        counterEl.textContent = String(idx + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+      const detail = TUNNEL_DETAILS[idx];
+      if (capEyebrow) {
+        capEyebrow.textContent = detail
+          ? (detail.eyebrow[currentLang] || detail.eyebrow.en)
+          : (cur ? (cur.dataset.eyebrow || "") : "");
       }
-      if (capEyebrow && cur) capEyebrow.textContent = cur.dataset.eyebrow || "";
-      if (capTitle && cur) capTitle.textContent = cur.dataset.title || "";
+      if (capTitle) {
+        capTitle.textContent = detail
+          ? (detail.title[currentLang] || detail.title.en)
+          : (cur ? (cur.dataset.title || "") : "");
+      }
       if (dotsWrap) {
         dotsWrap.querySelectorAll(".tunnel-dot").forEach((d, i) => {
           d.classList.toggle("is-active", i === idx);
@@ -1592,16 +1820,19 @@
       dragStartX = e.clientX;
       dragStartPos = targetPos;
       dragMoved = false;
-      tunnelInner.classList.add("is-dragging");
-      try {
-        tunnelInner.setPointerCapture(e.pointerId);
-      } catch (err) {}
     });
 
     tunnelInner.addEventListener("pointermove", (e) => {
       if (!isDragging || e.pointerId !== dragPointerId) return;
       const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) >= 8) dragMoved = true;
+      if (!dragMoved && Math.abs(dx) >= 8) {
+        dragMoved = true;
+        tunnelInner.classList.add("is-dragging");
+        try {
+          tunnelInner.setPointerCapture(e.pointerId);
+        } catch (err) {}
+      }
+      if (!dragMoved) return;
       targetPos = dragStartPos - dx / 220;
       syncHud();
       if (!window.gsap) {
@@ -1614,14 +1845,16 @@
       if (!isDragging || e.pointerId !== dragPointerId) return;
       isDragging = false;
       tunnelInner.classList.remove("is-dragging");
-      try {
-        tunnelInner.releasePointerCapture(e.pointerId);
-      } catch (err) {}
-      targetPos = Math.round(targetPos);
-      syncHud();
-      if (!window.gsap) {
-        currentPos = targetPos;
-        renderTunnelFrame(currentPos);
+      if (dragMoved) {
+        try {
+          tunnelInner.releasePointerCapture(e.pointerId);
+        } catch (err) {}
+        targetPos = Math.round(targetPos);
+        syncHud();
+        if (!window.gsap) {
+          currentPos = targetPos;
+          renderTunnelFrame(currentPos);
+        }
       }
       setTimeout(() => {
         dragMoved = false;
@@ -1643,12 +1876,11 @@
       });
     });
 
-    prevBtn?.addEventListener("click", () => stepBy(-1));
-    nextBtn?.addEventListener("click", () => stepBy(1));
-
-    inspectBtn?.addEventListener("click", () => {
-      if (cards[activeIdx]) openCardModal(cards[activeIdx]);
+    document.addEventListener("tunnel:step", (e) => {
+      if (e.detail && e.detail.dir) stepBy(e.detail.dir);
     });
+
+    document.addEventListener("tunnel:langchange", syncHud);
 
     document.addEventListener("stage:modechange", () => {
       setTimeout(() => {

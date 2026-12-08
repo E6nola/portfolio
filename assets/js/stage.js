@@ -25,7 +25,6 @@
     isGoing: false,
     isSnapping: false,
     snapTween: null,
-    kinTl: null,
     snapLockUntil: 0,
     lastWheelAt: 0,
     wheelAccum: 0,
@@ -151,163 +150,17 @@
   }
 
   function onStageMouseMove(e) {
-    if (!state.active || isBlocked() || !window.gsap) return;
+    if (!state.active || isBlocked() || state.stopIdx > 0 || !window.gsap) return;
     const nx = (e.clientX / Math.max(1, state.vw) - 0.5) * 2;
     const ny = (e.clientY / Math.max(1, state.vh) - 0.5) * 2;
-    if (state.stopIdx === 0) {
-      const wrap = document.querySelector("#hero .hero-portrait-wrap");
-      const backdrop = document.querySelector("#hero .hero-backdrop-type");
-      if (wrap) {
-        window.gsap.to(wrap, { x: nx * 10, y: ny * 7, duration: 0.6, ease: "power2.out", overwrite: "auto" });
-      }
-      if (backdrop) {
-        window.gsap.to(backdrop, { x: -nx * 18, duration: 0.6, ease: "power2.out", overwrite: "auto" });
-      }
-      return;
+    const wrap = document.querySelector("#hero .hero-portrait-wrap");
+    const backdrop = document.querySelector("#hero .hero-backdrop-type");
+    if (wrap) {
+      window.gsap.to(wrap, { x: nx * 10, y: ny * 7, duration: 0.6, ease: "power2.out", overwrite: "auto" });
     }
-    const stop = state.stops[state.stopIdx];
-    if (stop && stop.type === "track" && stop.scene) {
-      const bars = stop.scene.querySelectorAll(".skew-bar");
-      if (bars.length) {
-        window.gsap.to(bars, {
-          x: -nx * 14,
-          skewX: -11 + nx * 2.5,
-          duration: 0.8,
-          ease: "power2.out",
-          overwrite: "auto"
-        });
-      }
+    if (backdrop) {
+      window.gsap.to(backdrop, { x: -nx * 18, duration: 0.6, ease: "power2.out", overwrite: "auto" });
     }
-  }
-
-  function triggerEdgeKinetics(fromIdx, toIdx, toStop) {
-    const gsap = window.gsap;
-    const host = document.getElementById("stage-kinetics");
-    if (!gsap || !host || !state.active) return;
-
-    if (state.kinTl) {
-      state.kinTl.kill();
-      state.kinTl = null;
-    }
-
-    const dir = toIdx >= fromIdx ? 1 : -1;
-    const isHorizontal = Boolean(
-      toStop && (toStop.type === "track" || toStop.type === "pass" || toStop.type === "tunnel")
-    );
-
-    const rightBlades = host.querySelectorAll(".kin-cluster--right .kin-blade");
-    const leftBlades = host.querySelectorAll(".kin-cluster--left .kin-blade");
-    const topBlades = host.querySelectorAll(".kin-cluster--top .kin-top-blade");
-
-    const ktl = gsap.timeline({
-      onComplete: () => {
-        if (state.kinTl === ktl) state.kinTl = null;
-      }
-    });
-
-    if (rightBlades.length) {
-      const rPeakX = isHorizontal ? -18 : 18;
-      ktl
-        .fromTo(
-          rightBlades,
-          { xPercent: 125, skewX: -11.5, scaleX: 0.7, opacity: 0 },
-          {
-            xPercent: rPeakX,
-            skewX: isHorizontal ? -15 : -11.5,
-            scaleX: 1.35,
-            opacity: 0.92,
-            duration: 0.36,
-            stagger: { each: 0.026, from: dir > 0 ? "start" : "end" },
-            ease: "power3.out",
-            overwrite: "auto"
-          },
-          0
-        )
-        .to(
-          rightBlades,
-          {
-            xPercent: 130,
-            skewX: -11.5,
-            scaleX: 0.8,
-            opacity: 0,
-            duration: 0.5,
-            stagger: { each: 0.026, from: dir > 0 ? "end" : "start" },
-            ease: "power3.inOut",
-            overwrite: "auto"
-          },
-          0.34
-        );
-    }
-
-    if (leftBlades.length) {
-      const lPeakX = isHorizontal ? 16 : -14;
-      ktl
-        .fromTo(
-          leftBlades,
-          { xPercent: -125, skewX: 10.5, scaleX: 0.7, opacity: 0 },
-          {
-            xPercent: lPeakX,
-            skewX: isHorizontal ? 14 : 10.5,
-            scaleX: 1.25,
-            opacity: 0.86,
-            duration: 0.36,
-            stagger: { each: 0.028, from: dir > 0 ? "end" : "start" },
-            ease: "power3.out",
-            overwrite: "auto"
-          },
-          0.02
-        )
-        .to(
-          leftBlades,
-          {
-            xPercent: -130,
-            skewX: 10.5,
-            scaleX: 0.8,
-            opacity: 0,
-            duration: 0.48,
-            stagger: { each: 0.028, from: dir > 0 ? "start" : "end" },
-            ease: "power3.inOut",
-            overwrite: "auto"
-          },
-          0.36
-        );
-    }
-
-    if (topBlades.length) {
-      const tPeakY = isHorizontal ? -38 : 6;
-      ktl
-        .fromTo(
-          topBlades,
-          { yPercent: -125, skewX: -12, scaleY: 0.6, opacity: 0 },
-          {
-            yPercent: tPeakY,
-            skewX: -12,
-            scaleY: 1.18,
-            opacity: 0.88,
-            duration: 0.34,
-            stagger: { each: 0.024, from: dir > 0 ? "edges" : "center" },
-            ease: "power3.out",
-            overwrite: "auto"
-          },
-          0.01
-        )
-        .to(
-          topBlades,
-          {
-            yPercent: -130,
-            skewX: -12,
-            scaleY: 0.65,
-            opacity: 0,
-            duration: 0.48,
-            stagger: { each: 0.024, from: dir > 0 ? "center" : "edges" },
-            ease: "power2.inOut",
-            overwrite: "auto"
-          },
-          0.35
-        );
-    }
-
-    state.kinTl = ktl;
   }
 
   function animateSceneEntrance(stop, dir) {
@@ -389,8 +242,6 @@
       }
     });
 
-    const allBars = stage.querySelectorAll(".skew-bar");
-    gsap.set(allBars, { clearProps: "transform,opacity,clipPath" });
     gsap.set(stage.querySelectorAll(".stat-card, .hero-portrait-frame, .hero-copy, .contact-item, .cv-link"), {
       clearProps: "x,y,scale,xPercent,opacity"
     });
@@ -402,8 +253,6 @@
     let prevType = "base";
     let prevH = V;
     let prevRestY = 0;
-    let prevCenterX = 0;
-    let prevTrackW = W;
 
     scenes.forEach((scene, idx) => {
       const id = scene.id || "scene-" + idx;
@@ -458,28 +307,10 @@
         } else if (prevType === "track") {
           tl.fromTo(
             prevScene,
-            { x: prevCenterX, y: 0, scale: 1 },
-            { x: -prevTrackW, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
+            { x: 0, y: 0, scale: 1 },
+            { x: -W, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
             t
           );
-          const barsOut = prevScene.querySelectorAll(".skew-curtain--out .skew-bar");
-          if (barsOut.length) {
-            tl.fromTo(
-              barsOut,
-              { scaleY: 0.82, yPercent: 0, opacity: 0.65 },
-              {
-                scaleY: 1.22,
-                yPercent: -14,
-                opacity: 0.98,
-                duration: 0.72,
-                stagger: 0.035,
-                ease: "none",
-                transformOrigin: "bottom center",
-                immediateRender: false
-              },
-              t
-            );
-          }
         } else if (prevType === "rise-turn" || prevType === "pass") {
           tl.fromTo(
             prevScene,
@@ -506,35 +337,12 @@
 
       // Animate incoming current scene cleanly to its settled viewport position
       if (type === "track") {
-        const qs = scene.querySelector(".quote-sweep");
-        const trackW = Math.max(scene.scrollWidth || W * 2.2, W * 1.6);
-        const centerX = qs ? -(qs.offsetLeft + qs.offsetWidth / 2 - W / 2) : -Math.round(W * 0.45);
         tl.fromTo(
           scene,
           { x: W, y: 0, scale: 1 },
-          { x: centerX, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
+          { x: 0, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
           t
         );
-        const barsIn = scene.querySelectorAll(".skew-curtain--in .skew-bar");
-        if (barsIn.length) {
-          tl.fromTo(
-            barsIn,
-            { scaleY: 1.18, yPercent: 22, opacity: 0.95 },
-            {
-              scaleY: 0.82,
-              yPercent: 0,
-              opacity: 0.65,
-              duration: 0.78,
-              stagger: 0.035,
-              ease: "none",
-              transformOrigin: "top center",
-              immediateRender: false
-            },
-            t + 0.08
-          );
-        }
-        prevCenterX = centerX;
-        prevTrackW = trackW;
       } else if (type === "pass" || type === "tunnel") {
         tl.fromTo(
           scene,
@@ -648,7 +456,6 @@
     syncStageDots();
 
     if (idx !== prevIdx) {
-      triggerEdgeKinetics(prevIdx, idx, stop);
       animateSceneEntrance(stop, idx > prevIdx ? 1 : -1);
     }
 
@@ -658,7 +465,7 @@
     }
 
     const jumpDist = Math.abs(idx - prevIdx);
-    const dur = clamp(0.86 + jumpDist * 0.06, 0.88, 1.15);
+    const dur = clamp(0.76 + jumpDist * 0.05, 0.78, 1.0);
 
     state.isSnapping = true;
     const proxy = { px: state.current };
@@ -766,8 +573,7 @@
     const curStop = state.stops[state.stopIdx];
     if (curStop && curStop.id === "tunnel" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
       e.preventDefault();
-      const btn = document.getElementById(e.key === "ArrowLeft" ? "tunnel-prev" : "tunnel-next");
-      if (btn) btn.click();
+      document.dispatchEvent(new CustomEvent("tunnel:step", { detail: { dir: e.key === "ArrowLeft" ? -1 : 1 } }));
       return;
     }
 
@@ -924,9 +730,6 @@
     const stage = document.getElementById("stage");
     if (!stage || !window.gsap) return;
     state.isGoing = true;
-    if (idx !== prevIdx) {
-      triggerEdgeKinetics(prevIdx, idx, state.stops[idx]);
-    }
     window.gsap.to(stage, {
       opacity: 0,
       duration: 0.24,
@@ -989,22 +792,14 @@
       state.snapTween = null;
       state.isSnapping = false;
     }
-    if (state.kinTl) {
-      state.kinTl.kill();
-      state.kinTl = null;
-    }
     if (state.master) {
       state.master.kill();
       state.master = null;
     }
-    const kinHost = document.getElementById("stage-kinetics");
-    if (kinHost && window.gsap) {
-      window.gsap.set(kinHost.querySelectorAll(".kin-blade, .kin-top-blade"), { clearProps: "all" });
-    }
     const stage = document.getElementById("stage");
     if (stage && window.gsap) {
       window.gsap.set(stage, { clearProps: "opacity" });
-      window.gsap.set(stage.querySelectorAll(".scene, .skew-bar, .stat-card, .hero-portrait-wrap, .hero-portrait-frame, .hero-backdrop-type, .hero-copy, .contact-item, .cv-link"), {
+      window.gsap.set(stage.querySelectorAll(".scene, .stat-card, .hero-portrait-wrap, .hero-portrait-frame, .hero-backdrop-type, .hero-copy, .contact-item, .cv-link"), {
         clearProps: "all"
       });
     }
