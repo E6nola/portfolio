@@ -2158,7 +2158,11 @@
 
     tunnelInner.addEventListener("pointerup", endTunnelDrag);
     tunnelInner.addEventListener("pointercancel", endTunnelDrag);
-    tunnelInner.addEventListener("lostpointercapture", endTunnelDrag);
+    // Touch starts with implicit capture on the card. Its loss bubbles when
+    // the deck takes over, but the same drag is still in progress.
+    tunnelInner.addEventListener("lostpointercapture", (event) => {
+      if (event.target === tunnelInner) endTunnelDrag(event);
+    });
 
     tunnelInner.addEventListener("dragstart", e => e.preventDefault());
     cards.forEach((card, i) => {
