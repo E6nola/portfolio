@@ -3,10 +3,10 @@
 
   const STAGE_QUERY = "(min-width: 1024px)";
   const ROUTE = [
-    { x: 0, y: 1, label: "↓ DOWN" },
-    { x: 1, y: 0, label: "→ RIGHT" },
-    { x: 0, y: -1, label: "↑ UP" },
-    { x: -1, y: 0, label: "← LEFT" }
+    { x: 0, y: 1, label: "↓" },
+    { x: 1, y: 0, label: "→" },
+    { x: 0, y: -1, label: "↑" },
+    { x: -1, y: 0, label: "←" }
   ];
   const mql = window.matchMedia(STAGE_QUERY);
 
@@ -70,14 +70,11 @@
     return Boolean(el.closest("#tunnel-inner"));
   }
 
-  function setFloatingCta(progress, footerEl) {
+  function setFloatingCta() {
     const cta = document.getElementById("floating-cta");
-    if (!cta) return;
-    cta.classList.toggle("is-collapsed", progress > 0.02);
-    if (footerEl) {
-      const r = footerEl.getBoundingClientRect();
-      cta.classList.toggle("is-hidden", r.top < state.vh * 0.85);
-    }
+    const stop = state.stops[state.stopIdx];
+    if (!cta || !stop) return;
+    cta.classList.toggle("is-hidden", ["hero", "contacts", "site-footer"].includes(stop.id));
   }
 
   function updateHeaderTheme() {
@@ -122,6 +119,7 @@
       });
       rail.appendChild(btn);
     });
+    syncStageDots();
   }
 
   function syncStageDots() {
@@ -129,7 +127,15 @@
     if (!rail) return;
     const dots = rail.querySelectorAll(".stage-dot");
     dots.forEach((dot, idx) => {
-      dot.classList.toggle("is-active", idx === state.stopIdx);
+      const current = idx === state.stopIdx;
+      dot.classList.toggle("is-active", current);
+      if (current) dot.setAttribute("aria-current", "location");
+      else dot.removeAttribute("aria-current");
+    });
+    const activeId = state.stops[state.stopIdx]?.id;
+    document.querySelectorAll(".primary-nav a").forEach((link) => {
+      if (link.dataset.chapter === activeId) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   }
 
@@ -140,8 +146,9 @@
     const p = clamp(clampedPx / state.maxPx, 0, 1);
     state.master.progress(p);
     state.lastProgress = p;
+    document.body.classList.toggle("at-cover", state.stopIdx === 0);
     updateHeaderTheme();
-    setFloatingCta(p, document.getElementById("site-footer"));
+    setFloatingCta();
     updateStageHud(p);
   }
 
@@ -150,12 +157,12 @@
     const nx = (e.clientX / Math.max(1, state.vw) - 0.5) * 2;
     const ny = (e.clientY / Math.max(1, state.vh) - 0.5) * 2;
     const wrap = document.querySelector("#hero .hero-portrait-wrap");
-    const backdrop = document.querySelector("#hero .hero-backdrop-type");
+    const backdrop = document.querySelector("#hero .engraving");
     if (wrap) {
       window.gsap.to(wrap, { x: nx * 10, y: ny * 7, duration: 0.6, ease: "power2.out", overwrite: "auto" });
     }
     if (backdrop) {
-      window.gsap.to(backdrop, { x: -nx * 18, duration: 0.6, ease: "power2.out", overwrite: "auto" });
+      window.gsap.to(backdrop, { x: -nx * 12, y: -ny * 9, duration: 0.6, ease: "power2.out", overwrite: "auto" });
     }
   }
 
@@ -519,11 +526,6 @@
   }
 
   function closeMenus() {
-    const chaptersMenu = document.getElementById("chapters-menu");
-    const chaptersBtn = document.getElementById("chapters-toggle");
-    if (chaptersMenu) chaptersMenu.hidden = true;
-    if (chaptersBtn) chaptersBtn.setAttribute("aria-expanded", "false");
-
     const drawer = document.getElementById("menu-drawer");
     const menuBtn = document.getElementById("menu-toggle");
     if (drawer) {
@@ -633,13 +635,14 @@
     const stage = document.getElementById("stage");
     if (stage && window.gsap) {
       window.gsap.set(stage, { clearProps: "opacity" });
-      window.gsap.set(stage.querySelectorAll(".scene, .stat-card, .hero-portrait-wrap, .hero-portrait-frame, .hero-backdrop-type, .hero-copy, .contact-item, .cv-link"), {
+      window.gsap.set(stage.querySelectorAll(".scene, .stat-card, .hero-portrait-wrap, .engraving, .hero-copy, .contact-item, .cv-link"), {
         clearProps: "all"
       });
     }
     const rail = document.getElementById("stage-dots");
     if (rail) rail.innerHTML = "";
-    document.body.classList.remove("is-stage");
+    document.querySelectorAll(".primary-nav a").forEach((link) => link.removeAttribute("aria-current"));
+    document.body.classList.remove("is-stage", "at-cover");
     document.documentElement.dataset.headerTheme = "";
     state.target = 0;
     state.current = 0;

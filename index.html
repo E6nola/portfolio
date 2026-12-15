@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sultan Herawan | Information Systems Portfolio</title>
   <meta name="description" content="Portfolio of Muhammad Sultan Hafidz Herawan — Information Systems undergraduate at UDINUS Semarang focused on data analytics, systems analysis, software QA, and process automation.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+  <meta name="theme-color" content="#111414">
+  <link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
@@ -21,31 +23,17 @@
       <span class="sh-monogram" aria-hidden="true">SH</span>
     </a>
 
+    <nav class="primary-nav" aria-label="Portfolio">
+      <a href="#about" data-chapter="about" data-i18n="nav.about">About</a>
+      <a href="#projects" data-chapter="projects" data-i18n="nav.projects">Projects</a>
+      <a href="#credentials" data-chapter="credentials" data-i18n="nav.credentials">Credentials</a>
+      <a href="#contacts" data-chapter="contacts" data-i18n="nav.contact">Contact</a>
+    </nav>
     <div class="header-controls">
       <div class="lang-switch" role="group" aria-label="Language switcher">
         <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
         <span class="lang-sep" aria-hidden="true">/</span>
         <button type="button" class="lang-btn" data-lang="id">ID</button>
-      </div>
-
-      <div class="chapters-wrap">
-        <button type="button" class="chapters-trigger" id="chapters-toggle" aria-expanded="false" aria-controls="chapters-menu">
-          <span data-i18n="nav.chapters">CHAPTERS</span>
-          <svg class="chevron" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true">
-            <path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <nav class="chapters-dropdown" id="chapters-menu" aria-label="Section chapters" hidden>
-          <a href="#hero" data-chapter="hero" data-i18n="chap.hero">01 / Hero</a>
-          <a href="#about" data-chapter="about" data-i18n="chap.about">02 / About</a>
-          <a href="#numbers" data-chapter="numbers" data-i18n="chap.numbers">03 / Numbers</a>
-          <a href="#competencies" data-chapter="competencies" data-i18n="chap.competencies">04 / Competencies</a>
-          <a href="#timeline" data-chapter="timeline" data-i18n="chap.timeline">05 / Timeline</a>
-          <a href="#credentials" data-chapter="credentials" data-i18n="chap.credentials">06 / Credentials</a>
-          <a href="#projects" data-chapter="projects" data-i18n="chap.projects">07 / Projects</a>
-          <a href="#tunnel" data-chapter="tunnel" data-i18n="chap.tunnel">08 / 3D Gallery</a>
-          <a href="#contacts" data-chapter="contacts" data-i18n="chap.contacts">09 / Contacts &amp; CV</a>
-        </nav>
       </div>
 
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-drawer" aria-label="Open navigation menu">
@@ -76,7 +64,7 @@
         <div class="drawer-meta">
           <p class="drawer-bio" data-i18n="drawer.bio">Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang focused on data analytics, systems analysis, software QA, and Python process automation.</p>
           <div class="drawer-actions">
-            <a class="pill-btn pill-btn--blue" href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" target="_blank" rel="noopener">
+            <a class="pill-btn pill-btn--blue drawer-cv" download href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" target="_blank" rel="noopener">
               <span class="btn-slide"><span class="lbl-a" data-i18n="cta.download_cv">Download CV</span><span class="lbl-b" aria-hidden="true" data-i18n="cta.download_cv">Download CV</span></span>
             </a>
             <a class="pill-btn pill-btn--outline-light" href="https://github.com/E6nola" target="_blank" rel="noopener">
@@ -91,16 +79,10 @@
     </div>
   </div>
 
-  <a class="floating-cta" href="#contacts" data-chapter="contacts" id="floating-cta">
-    <svg class="cta-cross" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-      <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8"/>
-    </svg>
-    <span class="cta-label"><span data-i18n="cta.download_cv">Download CV</span></span>
-  </a>
+  <a class="floating-cta is-hidden" id="floating-cta" href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" download aria-label="Download CV">CV</a>
 
   <div class="stage-hud" id="stage-hud" aria-hidden="true">
-    <span id="stage-hud-dir">&darr; VERTICAL</span>
-    <span class="hud-sep">&middot;</span>
+    <span id="stage-hud-dir">&darr;</span>
     <span id="stage-hud-pct">0%</span>
   </div>
 
@@ -110,42 +92,41 @@
 
     <section id="hero" class="scene panel panel--hero" data-type="base" data-theme="dark" data-section="hero">
       <div class="hero-frame">
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="hero-backdrop-type" aria-hidden="true">Sultan Herawan</div>
-
         <div class="hero-layout">
           <div class="hero-copy">
-            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="hero.eyebrow">PORTFOLIO · UDINUS SEMARANG</span></div>
-            <h1 class="hero-title" data-split="chars" aria-label="Sultan Herawan">Sultan<br>Herawan</h1>
-            <p class="hero-role" data-i18n="hero.role">Information Systems student</p>
+            <h1 class="hero-title" aria-label="Sultan Herawan"><span>Sultan</span> <em>Herawan</em></h1>
+            <p class="hero-role" data-i18n="hero.role">Information Systems student at UDINUS. I analyze data, test software, and automate workflows.</p>
             <div class="hero-actions">
-              <a class="pill-btn pill-btn--blue" href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" target="_blank" rel="noopener">
-                <span class="btn-slide"><span class="lbl-a" data-i18n="cta.download_cv">Download CV</span><span class="lbl-b" aria-hidden="true" data-i18n="cta.download_cv">Download CV</span></span>
+              <a class="pill-btn hero-primary" href="#projects" data-chapter="projects">
+                <span data-i18n="hero.explore_projects">View projects</span>
+                <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+                  <path d="M3 17 17 3M4 3h13v13" stroke="currentColor" stroke-width="1.4" fill="none"/>
+                </svg>
               </a>
-              <a class="pill-btn pill-btn--ghost" href="#projects" data-chapter="projects">
-                <span class="btn-slide"><span class="lbl-a" data-i18n="hero.explore_projects">Explore Projects &rarr;</span><span class="lbl-b" aria-hidden="true" data-i18n="hero.explore_projects">Explore Projects &rarr;</span></span>
+              <a class="hero-cv" href="assets/cv/CV_Sultan_Herawan_EN_classic.pdf" target="_blank" rel="noopener" download>
+                <span data-i18n="cta.download_cv">Download CV</span>
+                <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+                  <path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3" stroke="currentColor" fill="none" stroke-width="1.35"/>
+                </svg>
               </a>
             </div>
           </div>
-
-          <div class="hero-portrait-wrap">
-            <div class="hero-portrait-frame">
-              <div class="hero-portrait-panel"></div>
-              <img
-                src="assets/img/sultan_bust_web.webp"
-                alt="Muhammad Sultan Hafidz Herawan in UDINUS jacket"
-                class="hero-portrait"
-                width="1200"
-                height="1112"
-                fetchpriority="high"
-              >
+          <div class="hero-art">
+            <canvas class="engraving" aria-hidden="true"></canvas>
+            <div class="hero-portrait-wrap">
+              <img class="hero-portrait" width="1200" height="1112" fetchpriority="high"
+                   src="assets/img/sultan_bust_web.webp" alt="Muhammad Sultan Hafidz Herawan">
             </div>
           </div>
         </div>
-
-        <div class="scroll-cue" aria-hidden="true">
-          <span data-i18n="hero.scroll">SCROLL TO EXPLORE</span>
-          <span class="scroll-cue-line"></span>
+        <div class="hero-baseline">
+          <a class="scroll-cue" href="#about" data-chapter="about">
+            <svg viewBox="0 0 16 24" width="16" height="24" aria-hidden="true">
+              <path d="M8 1v21m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25" fill="none"/>
+            </svg>
+            <span data-i18n="hero.scroll">Scroll to explore</span>
+          </a>
+          <div class="hero-location">Semarang, ID <time id="local-time"></time></div>
         </div>
       </div>
     </section>
@@ -153,14 +134,10 @@
     <section id="about" class="scene panel panel--about" data-type="rise" data-theme="light" data-section="about">
       <div class="panel-inner about-grid">
         <div class="about-left" data-reveal>
-          <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="about.eyebrow">01 / ABOUT</span></div>
-          <h2 class="section-display" data-i18n="about.title">Systems Thinker.<br>Practical Builder.</h2>
-          <p class="lead-text" data-i18n="about.lead">
-            Muhammad Sultan Hafidz Herawan is an Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS), Faculty of Smart Technology (FTC), Semarang.
-          </p>
-          <p class="body-text" data-i18n="about.body">
-            His work sits at the intersection of Information Systems: translating business workflows into structured system designs, auditing complex datasets, executing methodical QA testing, and building Python automation pipelines—with AI tools applied flexibly where they accelerate delivery.
-          </p>
+          <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="about.eyebrow">02 / ABOUT</span></div>
+          <h2 class="section-display" data-i18n="about.title">Hello, I’m Sultan.</h2>
+          <p class="lead-text" data-i18n="about.lead">I study Information Systems at Universitas Dian Nuswantoro in Semarang. I like tracing how people work and finding where software can save them time.</p>
+          <p class="body-text" data-i18n="about.body">For a small business in Kudus, I mapped the steps in a custom order and designed a prototype for the team. My other projects include auditing retail transactions, testing software, and automating recurring tasks with Python.</p>
         </div>
 
         <div class="about-right" data-reveal>
@@ -190,7 +167,7 @@
       <div class="panel-inner">
         <div class="section-head" data-reveal>
           <div>
-            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="numbers.eyebrow">02 / MEASURED NUMBERS</span></div>
+            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="numbers.eyebrow">03 / BY THE NUMBERS</span></div>
             <h2 class="section-display" data-i18n="numbers.title">Academic &amp;<br>Work Stats</h2>
           </div>
           <p class="section-note" data-i18n="numbers.note">Every figure below comes directly from academic transcripts, completed datasets, verified certificates, and live GitHub repositories.</p>
@@ -228,8 +205,8 @@
 
     <section id="quote-1" class="scene panel panel--quote" data-type="track" data-theme="dark" data-section="quote-1" aria-label="Editorial statement">
       <div class="quote-sweep">
-        <p class="quote-giant" data-split="chars" data-i18n="quote.one">Systems First. Tools Second.</p>
-        <span class="quote-sub" data-i18n="quote.one_sub">Understand the business flow and verify the data before writing a single line of automation.</span>
+        <p class="quote-giant" data-split="chars" data-i18n="quote.one">How does it work?</p>
+        <span class="quote-sub" data-i18n="quote.one_sub">Before I automate a task, I map who does it, what they need, and where they have to wait.</span>
       </div>
     </section>
 
@@ -237,8 +214,8 @@
       <div class="panel-inner">
         <div class="section-head section-head--compact" data-reveal>
           <div>
-            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="comp.eyebrow">03 / CORE COMPETENCIES</span></div>
-            <h2 class="section-display" data-i18n="comp.title">Four Pillars of Execution</h2>
+            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="comp.eyebrow">04 / CORE COMPETENCIES</span></div>
+            <h2 class="section-display" data-i18n="comp.title">What I work on</h2>
           </div>
         </div>
 
@@ -302,8 +279,8 @@
       <div class="panel-inner">
         <div class="section-head" data-reveal>
           <div>
-            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="time.eyebrow">04 / ACADEMIC &amp; PROJECT TRACK</span></div>
-            <h2 class="section-display" data-i18n="time.title">Milestone Track</h2>
+            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="time.eyebrow">05 / ACADEMIC &amp; PROJECT TRACK</span></div>
+            <h2 class="section-display" data-i18n="time.title">Study and projects</h2>
           </div>
           <p class="section-note" data-i18n="time.note">Key academic, engineering, and certification milestones completed to date.</p>
         </div>
@@ -378,8 +355,8 @@
 
     <section id="quote-2" class="scene panel panel--quote" data-type="track" data-theme="dark" data-section="quote-2" aria-label="Editorial statement">
       <div class="quote-sweep">
-        <p class="quote-giant" data-split="chars" data-i18n="quote.two">Clean Data. Clear Logic.</p>
-        <span class="quote-sub" data-i18n="quote.two_sub">Sound engineering and clean data come first; modern AI tools simply amplify speed when needed.</span>
+        <p class="quote-giant" data-split="chars" data-i18n="quote.two">541,909 rows</p>
+        <span class="quote-sub" data-i18n="quote.two_sub">I checked retail transactions across 38 markets and used the cleaned data to group 4,275 customers by buying habits.</span>
       </div>
     </section>
 
@@ -387,7 +364,7 @@
       <div class="panel-inner">
         <div class="section-head section-head--row" data-reveal>
           <div>
-            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="proj.eyebrow">05 / SELECTED WORK</span></div>
+            <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="proj.eyebrow">07 / SELECTED WORK</span></div>
             <h2 class="section-display" data-i18n="proj.title">Projects &amp; Repositories</h2>
           </div>
           <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects">
@@ -484,7 +461,7 @@
     <section id="contacts" class="scene panel panel--contacts" data-type="rise" data-theme="light" data-section="contacts">
       <div class="panel-inner contacts-grid">
         <div class="contacts-left" data-reveal>
-          <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="cont.eyebrow">07 / CONTACTS &amp; RESUME</span></div>
+          <div class="eyebrow-mark"><i class="sq"></i> <span data-i18n="cont.eyebrow">09 / CONTACTS &amp; RESUME</span></div>
           <h2 class="section-display" data-i18n="cont.title">Contact &amp;<br>Resume</h2>
           <p class="lead-text" data-i18n="cont.lead">
             Open to professional opportunities and collaborations in Data/BI Analysis, Systems Analysis, Software QA, and Digital Operations.
@@ -607,7 +584,6 @@
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image preview">&times;</button>
     <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous image" hidden>&larr;</button>
     <figure class="image-lightbox-figure">
-      <img id="lightbox-img" alt="">
       <figcaption class="image-lightbox-cap">
         <span id="lightbox-caption"></span>
         <span class="lightbox-counter" id="lightbox-counter"></span>
@@ -620,7 +596,8 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/data/certificates.js?v=8"></script>
-  <script src="assets/js/stage.js?v=13"></script>
-  <script src="script.js?v=20"></script>
+  <script src="assets/js/stage.js?v=14"></script>
+  <script src="assets/js/portrait.js?v=1"></script>
+  <script src="script.js?v=21"></script>
 </body>
 </html>

@@ -4,16 +4,10 @@
   const I18N = {
     en: {
       "skip": "Skip to content",
-      "nav.chapters": "CHAPTERS",
-      "chap.hero": "01 / Hero",
-      "chap.about": "02 / About",
-      "chap.numbers": "03 / Numbers",
-      "chap.competencies": "04 / Competencies",
-      "chap.timeline": "05 / Timeline",
-      "chap.projects": "07 / Projects",
-      "chap.credentials": "06 / Credentials",
-      "chap.tunnel": "08 / 3D Gallery",
-      "chap.contacts": "09 / Contacts & CV",
+      "nav.about": "About",
+      "nav.projects": "Projects",
+      "nav.credentials": "Credentials",
+      "nav.contact": "Contact",
       "chap.hero_plain": "Home",
       "chap.about_plain": "About Sultan",
       "chap.numbers_plain": "Academic & Data Numbers",
@@ -30,14 +24,13 @@
       "cta.download_cv": "Download CV",
       "motion.on": "Motion: ON",
       "motion.off": "Motion: Static",
-      "hero.eyebrow": "PORTFOLIO · UDINUS SEMARANG",
-      "hero.role": "Information Systems student",
-      "hero.explore_projects": "Explore Projects →",
-      "hero.scroll": "SCROLL TO EXPLORE",
-      "about.eyebrow": "01 / ABOUT",
-      "about.title": "Systems Thinker.<br>Practical Builder.",
-      "about.lead": "Muhammad Sultan Hafidz Herawan is an Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS), Faculty of Smart Technology (FTC), Semarang.",
-      "about.body": "His work sits at the intersection of Information Systems: translating business workflows into structured system designs, auditing complex datasets, executing methodical QA testing, and building Python automation pipelines—with AI tools applied flexibly where they accelerate delivery.",
+      "hero.role": "Information Systems student at UDINUS. I analyze data, test software, and automate workflows.",
+      "hero.explore_projects": "View projects",
+      "hero.scroll": "Scroll to explore",
+      "about.eyebrow": "02 / ABOUT",
+      "about.title": "Hello, I’m Sultan.",
+      "about.lead": "I study Information Systems at Universitas Dian Nuswantoro in Semarang. I like tracing how people work and finding where software can save them time.",
+      "about.body": "For a small business in Kudus, I mapped the steps in a custom order and designed a prototype for the team. My other projects include auditing retail transactions, testing software, and automating recurring tasks with Python.",
       "about.label_name": "FULL NAME",
       "about.label_campus": "UNIVERSITY & PROGRAM",
       "about.val_campus": "S1 Information Systems · Faculty of Smart Technology (FTC) · UDINUS",
@@ -45,9 +38,9 @@
       "about.val_base": "Semarang, Central Java, Indonesia",
       "about.label_focus": "CORE FOCUS AREAS",
       "about.val_focus": "Data / BI Analysis, Systems Analysis, Software QA, Workflow Automation",
-      "quote.one": "Systems First. Tools Second.",
-      "quote.one_sub": "Understand the business flow and verify the data before writing a single line of automation.",
-      "numbers.eyebrow": "02 / MEASURED NUMBERS",
+      "quote.one": "How does it work?",
+      "quote.one_sub": "Before I automate a task, I map who does it, what they need, and where they have to wait.",
+      "numbers.eyebrow": "03 / BY THE NUMBERS",
       "numbers.title": "Academic &<br>Work Stats",
       "numbers.note": "Every figure below comes directly from academic transcripts, completed datasets, verified certificates, and live GitHub repositories.",
       "stat.gpa_label": "CUMULATIVE GPA",
@@ -60,8 +53,8 @@
       "stat.rows_det": "397,884 clean rows · 4,275 RFM customer profiles",
       "stat.repos_label": "PUBLIC GITHUB REPOS",
       "stat.repos_det": "github.com/E6nola · 22 Live Demos · PHP, Python, Web",
-      "comp.eyebrow": "03 / CORE COMPETENCIES",
-      "comp.title": "Four Pillars of Execution",
+      "comp.eyebrow": "04 / CORE COMPETENCIES",
+      "comp.title": "What I work on",
       "comp.c1_title": "Systems Analysis & Design",
       "comp.c1_desc": "As-is vs to-be workflows, BPMN/UML/DFD modeling, Fishbone root-cause analysis, and Software QA test matrices.",
       "comp.c2_title": "Web & Databases",
@@ -70,10 +63,10 @@
       "comp.c3_desc": "ISO/IEC 27001/27002 audit, PDCA/ITSM controls, Python data cleaning, K-Means & Apriori/FP-Growth analytics.",
       "comp.c4_title": "Process Automation & Tooling",
       "comp.c4_desc": "Scheduled Python services, REST API integrations, desktop utilities, and AI-assisted workflows when rapid execution matters.",
-      "quote.two": "Clean Data. Clear Logic.",
-      "quote.two_sub": "Sound engineering and clean data come first; modern AI tools simply amplify speed when needed.",
-      "time.eyebrow": "04 / ACADEMIC & PROJECT TRACK",
-      "time.title": "Milestone Track",
+      "quote.two": "541,909 rows",
+      "quote.two_sub": "I checked retail transactions across 38 markets and used the cleaned data to group 4,275 customers by buying habits.",
+      "time.eyebrow": "05 / ACADEMIC & PROJECT TRACK",
+      "time.title": "Study and projects",
       "time.note": "Key academic, engineering, and certification milestones completed to date.",
       "time.t1_title": "UDINUS — S1 Information Systems",
       "time.t1_desc": "Pursuing S1 Information Systems with 85 completed credits (GPA 3.52) across Systems Analysis, Accounting IS, Database Engineering, Web Programming, and IS Governance.",
@@ -83,7 +76,7 @@
       "time.t3_desc": "Audited 541,909 UCI Online Retail records (RFM, K-Means, Apriori/FP-Growth), authored Black-Box/White-Box QA matrices, built Python automation pipelines, and completed the Wadhwani Entrepreneurship program (97%).",
       "time.t4_title": "8 Coursera Specializations (64 Credentials)",
       "time.t4_desc": "Completed 8 professional specializations and 56 verified courses across IBM BI Analyst, Google Data Analytics, Applied Data Science, Data Mining (UIUC), CISA, CISSP, Governance, and Digital Marketing.",
-      "proj.eyebrow": "05 / SELECTED WORK",
+      "proj.eyebrow": "07 / SELECTED WORK",
       "proj.title": "Projects & Repositories",
       "proj.f_all": "All",
       "proj.f_data": "Data & Automation",
@@ -101,7 +94,7 @@
       "cert.sec": "Security & Audit (16)",
       "cert.mkt": "Digital Marketing (8)",
       "cert.ent": "Enterprise Data (5)",
-      "cont.eyebrow": "07 / CONTACTS & RESUME",
+      "cont.eyebrow": "09 / CONTACTS & RESUME",
       "cont.title": "Contact &<br>Resume",
       "cont.lead": "Open to professional opportunities and collaborations in Data/BI Analysis, Systems Analysis, Software QA, and Digital Operations.",
       "cont.personal_email": "EMAIL",
@@ -120,16 +113,10 @@
     },
     id: {
       "skip": "Langsung ke isi",
-      "nav.chapters": "BAB",
-      "chap.hero": "01 / Beranda",
-      "chap.about": "02 / Profil",
-      "chap.numbers": "03 / Statistik",
-      "chap.competencies": "04 / Kompetensi",
-      "chap.timeline": "05 / Linimasa",
-      "chap.projects": "07 / Proyek",
-      "chap.credentials": "06 / Sertifikasi",
-      "chap.tunnel": "08 / Arsip 3D",
-      "chap.contacts": "09 / Kontak & CV",
+      "nav.about": "Tentang",
+      "nav.projects": "Proyek",
+      "nav.credentials": "Sertifikat",
+      "nav.contact": "Kontak",
       "chap.hero_plain": "Beranda",
       "chap.about_plain": "Tentang Sultan",
       "chap.numbers_plain": "Statistik Akademik & Data",
@@ -146,14 +133,13 @@
       "cta.download_cv": "Unduh CV",
       "motion.on": "Animasi: AKTIF",
       "motion.off": "Animasi: Statis",
-      "hero.eyebrow": "PORTOFOLIO · UDINUS SEMARANG",
-      "hero.role": "Mahasiswa S1 Sistem Informasi",
-      "hero.explore_projects": "Lihat Proyek →",
-      "hero.scroll": "GULIR UNTUK MENJELAJAH",
-      "about.eyebrow": "01 / TENTANG SAYA",
-      "about.title": "Pemikir Sistem.<br>Eksekutor Praktis.",
-      "about.lead": "Muhammad Sultan Hafidz Herawan adalah mahasiswa Program Studi S1 Sistem Informasi, Fakultas Teknologi Cerdas (FTC), Universitas Dian Nuswantoro (UDINUS) Semarang.",
-      "about.body": "Fokus keahliannya berada di inti disiplin Sistem Informasi: menerjemahkan proses bisnis menjadi rancangan sistem terstruktur, mengaudit dataset kompleks, menjalankan pengujian QA secara metodis, serta membangun pipeline otomasi Python—dengan pemanfaatan AI secara fleksibel untuk mempercepat eksekusi.",
+      "hero.role": "Mahasiswa Sistem Informasi UDINUS. Saya menganalisis data, menguji perangkat lunak, dan mengotomasi alur kerja.",
+      "hero.explore_projects": "Lihat proyek",
+      "hero.scroll": "Gulir ke bawah",
+      "about.eyebrow": "02 / TENTANG SAYA",
+      "about.title": "Halo, saya Sultan.",
+      "about.lead": "Saya mahasiswa Sistem Informasi di Universitas Dian Nuswantoro, Semarang. Saya senang mengamati cara orang bekerja dan mencari bagian yang bisa dipermudah dengan perangkat lunak.",
+      "about.body": "Dalam proyek untuk UMKM di Kudus, saya memetakan alur pesanan khusus dan merancang prototipe untuk timnya. Di proyek lain, saya mengaudit transaksi ritel, menguji perangkat lunak, dan mengotomatiskan pekerjaan rutin dengan Python.",
       "about.label_name": "NAMA LENGKAP",
       "about.label_campus": "UNIVERSITAS & PRODI",
       "about.val_campus": "S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS",
@@ -161,9 +147,9 @@
       "about.val_base": "Semarang, Jawa Tengah, Indonesia",
       "about.label_focus": "BIDANG FOKUS",
       "about.val_focus": "Analitika Data / BI, Analisis Sistem, Software QA, Otomasi Workflow",
-      "quote.one": "Sistem Dulu. Alat Kemudian.",
-      "quote.one_sub": "Pahami alur bisnis dan validasi datanya sebelum menulis satu baris otomasi pun.",
-      "numbers.eyebrow": "02 / ANGKA TERUKUR",
+      "quote.one": "Bagaimana alurnya?",
+      "quote.one_sub": "Sebelum membuat otomasi, saya memetakan siapa yang mengerjakan tugasnya, apa yang mereka perlukan, dan di mana mereka harus menunggu.",
+      "numbers.eyebrow": "03 / STATISTIK",
       "numbers.title": "Statistik Akademik<br>& Proyek",
       "numbers.note": "Seluruh angka di bawah ini diambil langsung dari transkrip akademik, dataset yang telah diolah, sertifikat terverifikasi, dan repositori GitHub aktif.",
       "stat.gpa_label": "IPK KUMULATIF",
@@ -176,8 +162,8 @@
       "stat.rows_det": "397.884 baris bersih · 4.275 profil pelanggan RFM",
       "stat.repos_label": "REPO GITHUB PUBLIK",
       "stat.repos_det": "github.com/E6nola · 22 Demo Live · PHP, Python, Web",
-      "comp.eyebrow": "03 / KOMPETENSI INTI",
-      "comp.title": "Empat Pilar Eksekusi",
+      "comp.eyebrow": "04 / KOMPETENSI INTI",
+      "comp.title": "Bidang yang saya tekuni",
       "comp.c1_title": "Analisis & Perancangan Sistem",
       "comp.c1_desc": "Alur as-is vs to-be, pemodelan BPMN/UML/DFD, diagram Fishbone, dan matriks pengujian QA.",
       "comp.c2_title": "Rekayasa Web & Basis Data",
@@ -186,10 +172,10 @@
       "comp.c3_desc": "Audit ISO/IEC 27001/27002, kontrol PDCA/ITSM, pembersihan data Python, K-Means & Apriori/FP-Growth.",
       "comp.c4_title": "Otomasi Proses & Integrasi Sistem",
       "comp.c4_desc": "Layanan penjadwal Python, integrasi REST API, utilitas desktop, serta pemanfaatan AI secara fleksibel untuk mempercepat eksekusi kerja.",
-      "quote.two": "Data Bersih. Logika Jelas.",
-      "quote.two_sub": "Rekayasa sistem dan kebersihan data adalah fondasi utama; alat AI modern melengkapi kecepatan kerja secara terukur.",
-      "time.eyebrow": "04 / REKAM JEJAK AKADEMIK & PROYEK",
-      "time.title": "Linimasa Pencapaian",
+      "quote.two": "541.909 baris",
+      "quote.two_sub": "Saya memeriksa transaksi ritel dari 38 pasar dan menggunakan data yang sudah dibersihkan untuk mengelompokkan 4.275 pelanggan berdasarkan pola belanja.",
+      "time.eyebrow": "05 / REKAM JEJAK AKADEMIK & PROYEK",
+      "time.title": "Studi dan proyek",
       "time.note": "Tonggak utama akademik, proyek rekayasa sistem, dan sertifikasi profesional yang telah diselesaikan.",
       "time.t1_title": "UDINUS — S1 Sistem Informasi",
       "time.t1_desc": "Menempuh studi S1 Sistem Informasi dengan 85 SKS lulus (IPK 3,52) mencakup Analisis Sistem, SI Akuntansi, Basis Data, Pemrograman Web, dan Tata Kelola SI.",
@@ -199,7 +185,7 @@
       "time.t3_desc": "Mengaudit 541.909 baris UCI Online Retail (RFM, K-Means, Apriori/FP-Growth), menyusun matriks uji QA Black-Box/White-Box, membangun pipeline Python, dan menuntaskan program Wadhwani Entrepreneurship (97%).",
       "time.t4_title": "8 Spesialisasi Coursera (64 Kredensial)",
       "time.t4_desc": "Menyelesaikan 8 spesialisasi profesional dan 56 kursus terverifikasi di IBM BI Analyst, Google Data Analytics, Applied Data Science, Data Mining (UIUC), CISA, CISSP, Governance, dan Digital Marketing.",
-      "proj.eyebrow": "05 / KARYA PILIHAN",
+      "proj.eyebrow": "07 / KARYA PILIHAN",
       "proj.title": "Proyek & Repositori",
       "proj.f_all": "Semua",
       "proj.f_data": "Data & Otomasi",
@@ -217,7 +203,7 @@
       "cert.sec": "Keamanan & Audit (16)",
       "cert.mkt": "Pemasaran Digital (8)",
       "cert.ent": "Enterprise Data (5)",
-      "cont.eyebrow": "07 / KONTAK & RESUME",
+      "cont.eyebrow": "09 / KONTAK & RESUME",
       "cont.title": "Kontak &<br>Unduh CV",
       "cont.lead": "Terbuka untuk peluang profesional dan kolaborasi di bidang Analitika Data/BI, Analisis Sistem, Software QA, serta Operasional Digital.",
       "cont.personal_email": "EMAIL",
@@ -1141,6 +1127,11 @@
       );
     }
 
+    const cvPath = "assets/cv/CV_Sultan_Herawan_" + currentLang.toUpperCase() + "_classic.pdf";
+    document.querySelectorAll(".hero-cv, .drawer-cv, #floating-cta").forEach((link) => {
+      link.href = cvPath;
+      link.setAttribute("aria-label", t("cta.download_cv"));
+    });
     syncMotionToggleButtons();
     renderProjects();
     renderSpecializations();
@@ -1450,17 +1441,19 @@
   let lightboxIdx = 0;
 
   function renderLightbox() {
-    const imgEl = document.getElementById("lightbox-img");
+    const figure = document.querySelector(".image-lightbox-figure");
+    const imgEl = figure.querySelector("img") || new Image();
     const capEl = document.getElementById("lightbox-caption");
     const counterEl = document.getElementById("lightbox-counter");
     const prevEl = document.getElementById("lightbox-prev");
     const nextEl = document.getElementById("lightbox-next");
     const item = lightboxImages[lightboxIdx];
-    if (!item || !imgEl) return;
+    if (!item) return;
     const resolved = resolveImageSpec(item, currentLang);
     imgEl.src = resolved.src;
     if (resolved.visual) imgEl.setAttribute("data-visual", resolved.visual);
     imgEl.alt = resolved.caption || "";
+    if (!imgEl.isConnected) figure.prepend(imgEl);
     if (capEl) capEl.textContent = resolved.caption || "";
     const multi = lightboxImages.length > 1;
     if (counterEl) {
@@ -1520,10 +1513,9 @@
     const cta = document.getElementById("floating-cta");
     if (!cta) return;
     const sy = window.scrollY || window.pageYOffset || 0;
-    cta.classList.toggle("is-collapsed", sy > 200);
     const footer = document.getElementById("site-footer");
     if (footer) {
-      cta.classList.toggle("is-hidden", footer.getBoundingClientRect().top < window.innerHeight * 0.85);
+      cta.classList.toggle("is-hidden", sy < window.innerHeight * 0.8 || footer.getBoundingClientRect().top < window.innerHeight * 0.85);
     }
   }
 
@@ -1623,12 +1615,13 @@
 
   function revealHeroChars() {
     if (typeof window.gsap === "undefined") return;
-    const chars = document.querySelectorAll(".hero-title .ch");
+    const chars = document.querySelectorAll(".hero-title > *");
     if (!chars.length) return;
     window.gsap.to(chars, {
       yPercent: 0,
-      duration: 0.4,
-      stagger: 0.018,
+      duration: 0.85,
+      opacity: 1,
+      stagger: 0.1,
       ease: "power3.out",
       clearProps: "transform"
     });
@@ -1659,7 +1652,7 @@
       }
     }
 
-    window.gsap.set(".hero-title .ch", { yPercent: 100 });
+    window.gsap.set(".hero-title > *", { yPercent: 20, opacity: 0 });
     const tiles = Array.from(document.querySelectorAll("#preloader .pl-tile, #preloader .pl-monogram"));
     const tl = window.gsap.timeline({
       onComplete: () => {
@@ -1682,7 +1675,7 @@
     tl.to(tiles, {
       clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
       duration: 0.35,
-      stagger: { amount: 0.4, from: "random" },
+      stagger: { amount: 0.26, from: "start" },
       ease: "power2.inOut"
     }, 0.5);
   }
@@ -1712,11 +1705,6 @@
   }
 
   function navigateToSection(id) {
-    const chaptersMenu = document.getElementById("chapters-menu");
-    const chaptersBtn = document.getElementById("chapters-toggle");
-    if (chaptersMenu) chaptersMenu.hidden = true;
-    if (chaptersBtn) chaptersBtn.setAttribute("aria-expanded", "false");
-
     const drawer = document.getElementById("menu-drawer");
     const menuBtn = document.getElementById("menu-toggle");
     if (drawer) {
@@ -1764,16 +1752,6 @@
         }
       });
     });
-
-    const chaptersToggle = document.getElementById("chapters-toggle");
-    const chaptersMenu = document.getElementById("chapters-menu");
-    if (chaptersToggle && chaptersMenu) {
-      chaptersToggle.addEventListener("click", () => {
-        const next = chaptersMenu.hidden;
-        chaptersMenu.hidden = !next;
-        chaptersToggle.setAttribute("aria-expanded", String(next));
-      });
-    }
 
     const menuToggle = document.getElementById("menu-toggle");
     const menuDrawer = document.getElementById("menu-drawer");
@@ -1903,7 +1881,7 @@
           menuDrawer.hidden = true;
           menuDrawer.setAttribute("aria-hidden", "true");
         }
-        if (chaptersMenu && !chaptersMenu.hidden) chaptersMenu.hidden = true;
+        if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
       }
     });
   }
