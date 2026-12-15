@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
   <meta name="theme-color" content="#111414">
   <link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
   <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
@@ -65,7 +65,7 @@
     </div>
   </header>
 
-  <div class="menu-drawer" id="menu-drawer" hidden aria-hidden="true">
+  <div class="menu-drawer" id="menu-drawer" data-lenis-prevent hidden aria-hidden="true">
     <div class="menu-drawer-inner">
       <div class="menu-drawer-top">
         <span class="eyebrow-mark"><i class="sq"></i> <span data-i18n="drawer.kicker">NAVIGATION</span></span>
@@ -409,7 +409,7 @@
             </div>
             <input type="search" id="cert-search" class="cert-search" placeholder="Search certificate title or issuer..." aria-label="Search certificates">
           </div>
-          <div class="cert-list" id="cert-list"></div>
+          <div class="cert-list" id="cert-list" data-lenis-prevent></div>
         </div>
       </div>
     </section>
@@ -624,7 +624,7 @@
 
   </main>
 
-  <div class="detail-modal" id="detail-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="detail-modal" id="detail-modal" data-lenis-prevent hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="detail-modal-backdrop" id="modal-backdrop"></div>
     <div class="detail-modal-box">
       <div class="detail-modal-head">
@@ -640,7 +640,7 @@
     </div>
   </div>
 
-  <div class="image-lightbox" id="image-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="image-lightbox" id="image-lightbox" data-lenis-prevent hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
     <div class="image-lightbox-backdrop" id="lightbox-backdrop"></div>
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image preview">&times;</button>
     <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous image" hidden>&larr;</button>
@@ -654,11 +654,10 @@
   </div>
 
   <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/data/certificates.js?v=8"></script>
-  <script src="assets/js/stage.js?v=15"></script>
+  <script src="assets/js/stage.js?v=17"></script>
   <script src="assets/js/portrait.js?v=4"></script>
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>

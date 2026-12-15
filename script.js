@@ -1138,11 +1138,7 @@
     renderCertList();
     syncVisualLanguage();
     document.dispatchEvent(new CustomEvent("tunnel:langchange"));
-    if (window.Stage && window.Stage.isActive()) {
-      window.Stage.refresh();
-    } else if (window.ScrollTrigger) {
-      window.ScrollTrigger.refresh();
-    }
+    window.Stage.refresh();
   }
 
   function syncVisualLanguage() {
@@ -1504,38 +1500,6 @@
     });
   }
 
-  let lenisInstance = null;
-  let mobileTickerFn = null;
-  let mobileTriggers = [];
-
-  function updateMobileFloatingCta() {
-    if (window.Stage && window.Stage.isActive()) return;
-    const cta = document.getElementById("floating-cta");
-    if (!cta) return;
-    const sy = window.scrollY || window.pageYOffset || 0;
-    const footer = document.getElementById("site-footer");
-    if (footer) {
-      cta.classList.toggle("is-hidden", sy < window.innerHeight * 0.8 || footer.getBoundingClientRect().top < window.innerHeight * 0.85);
-    }
-  }
-
-  function destroyMobileScroll() {
-    window.removeEventListener("scroll", updateMobileFloatingCta);
-    if (mobileTickerFn && window.gsap) {
-      window.gsap.ticker.remove(mobileTickerFn);
-      mobileTickerFn = null;
-    }
-    if (lenisInstance) {
-      lenisInstance.destroy();
-      lenisInstance = null;
-    }
-    mobileTriggers.forEach((st) => st.kill && st.kill());
-    mobileTriggers = [];
-    if (window.gsap) {
-      window.gsap.set("[data-reveal]", { clearProps: "all" });
-    }
-  }
-
   function syncMotionToggleButtons() {
     const reduced = isMotionReduced();
     const text = reduced ? t("motion.off") : t("motion.on");
@@ -1544,73 +1508,6 @@
       btn.classList.toggle("is-static", reduced);
       setButtonLabel(btn, text);
     });
-  }
-
-  function initMobileScroll() {
-    if (isMotionReduced() || (window.Stage && window.Stage.isActive())) return;
-    destroyMobileScroll();
-
-    if (typeof window.Lenis !== "undefined" && typeof window.gsap !== "undefined") {
-      lenisInstance = new window.Lenis({
-        duration: 1.2,
-        easing: (x) => Math.min(1, 1.001 - Math.pow(2, -10 * x)),
-        smoothWheel: true
-      });
-      if (window.ScrollTrigger) {
-        lenisInstance.on("scroll", window.ScrollTrigger.update);
-      }
-      lenisInstance.on("scroll", updateMobileFloatingCta);
-      mobileTickerFn = (time) => lenisInstance.raf(time * 1000);
-      window.gsap.ticker.add(mobileTickerFn);
-      window.gsap.ticker.lagSmoothing(0);
-    } else {
-      window.addEventListener("scroll", updateMobileFloatingCta, { passive: true });
-    }
-
-    if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
-      const revealNow = () => {
-        const thresh = window.innerHeight * 0.96;
-        const hit = revealEls.filter((el) => el.dataset.revealed !== "1" && el.getBoundingClientRect().top <= thresh);
-        if (hit.length) {
-          hit.forEach((el) => { el.dataset.revealed = "1"; });
-          window.gsap.to(hit, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, ease: "power2.out", clearProps: "transform" });
-        }
-      };
-
-      revealEls.forEach((el) => {
-        el.dataset.revealed = "0";
-        window.gsap.set(el, { opacity: 0.25, y: 24 });
-      });
-
-      const batchReveal = (batch) => {
-        const pending = batch.filter((el) => el.dataset.revealed !== "1");
-        if (!pending.length) return;
-        pending.forEach((el) => { el.dataset.revealed = "1"; });
-        window.gsap.to(pending, { opacity: 1, y: 0, duration: 0.38, stagger: 0.05, ease: "power2.out", clearProps: "transform" });
-      };
-
-      const created = window.ScrollTrigger.batch("[data-reveal]", {
-        start: "top 98%",
-        end: "bottom 2%",
-        onEnter: batchReveal,
-        onEnterBack: batchReveal
-      });
-      if (Array.isArray(created)) mobileTriggers = created;
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver((entries) => {
-          const hit = entries.filter((e) => e.isIntersecting).map((e) => e.target);
-          if (hit.length) batchReveal(hit);
-        }, { rootMargin: "180px 0px" });
-        revealEls.forEach((el) => io.observe(el));
-      }
-      window.addEventListener("scroll", revealNow, { passive: true });
-      if (lenisInstance) lenisInstance.on("scroll", revealNow);
-      window.ScrollTrigger.refresh();
-      revealNow();
-    }
-    updateMobileFloatingCta();
   }
 
   function revealHeroChars() {
@@ -1680,30 +1577,6 @@
     }, 0.5);
   }
 
-  function initScrollArchitecture() {
-    document.addEventListener("stage:modechange", (e) => {
-      if (e.detail && e.detail.active) {
-        destroyMobileScroll();
-      } else if (!isMotionReduced()) {
-        initMobileScroll();
-      } else {
-        destroyMobileScroll();
-      }
-    });
-
-    if (isMotionReduced()) {
-      if (window.Stage) window.Stage.destroy();
-      destroyMobileScroll();
-      return;
-    }
-
-    if (window.Stage && window.matchMedia("(min-width: 1024px)").matches) {
-      window.Stage.init();
-    } else {
-      initMobileScroll();
-    }
-  }
-
   function navigateToSection(id) {
     const drawer = document.getElementById("menu-drawer");
     const menuBtn = document.getElementById("menu-toggle");
@@ -1713,18 +1586,7 @@
     }
     if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
 
-    if (window.Stage && window.Stage.isActive()) {
-      window.Stage.goTo(id);
-      return;
-    }
-
-    const target = document.getElementById(id);
-    if (!target) return;
-    if (lenisInstance) {
-      lenisInstance.scrollTo(target);
-    } else {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    window.Stage.goTo(id);
   }
 
   function bindUI() {
@@ -1734,22 +1596,8 @@
 
     document.querySelectorAll(".motion-toggle-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const nextReduced = !isMotionReduced();
-        if (window.Stage && typeof window.Stage.setReducedMotion === "function") {
-          window.Stage.setReducedMotion(nextReduced);
-        } else {
-          if (nextReduced) document.documentElement.dataset.motion = "reduced";
-          else delete document.documentElement.dataset.motion;
-          try {
-            localStorage.setItem("motion", nextReduced ? "reduced" : "full");
-          } catch (e) {}
-        }
+        window.Stage.setReducedMotion(!isMotionReduced());
         syncMotionToggleButtons();
-        if (nextReduced) {
-          destroyMobileScroll();
-        } else if (!window.Stage || !window.Stage.isActive()) {
-          initMobileScroll();
-        }
       });
     });
 
@@ -1800,8 +1648,7 @@
         currentProjectFilter = btn.dataset.filter;
         document.querySelectorAll("#project-filters .filter-chip").forEach((b) => b.classList.toggle("is-active", b === btn));
         renderProjects();
-        if (window.Stage && window.Stage.isActive()) window.Stage.refresh();
-        else if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        window.Stage.refresh();
       });
     });
 
@@ -1811,8 +1658,7 @@
         showAllProjects = !showAllProjects;
         renderProjects();
         setButtonLabel(toggleAllProjBtn, showAllProjects ? t("proj.show_less") : t("proj.show_all"));
-        if (window.Stage && window.Stage.isActive()) window.Stage.refresh();
-        else if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        window.Stage.refresh();
       });
     }
 
@@ -1824,8 +1670,7 @@
         certDrawer.hidden = !opening;
         toggleAllCertsBtn.setAttribute("aria-expanded", String(opening));
         setButtonLabel(toggleAllCertsBtn, opening ? t("cred.collapse") : t("cred.expand"));
-        if (window.Stage && window.Stage.isActive()) window.Stage.refresh();
-        else if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        window.Stage.refresh();
       });
     }
 
@@ -2011,7 +1856,7 @@
     }
 
     function renderTunnelFrame(pos) {
-      const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+      const isStageMode = document.body.classList.contains("is-stage");
       const centerIdx = wrapIndex(pos);
       cards.forEach((card, i) => {
         card.classList.toggle("is-center", i === centerIdx);
@@ -2093,7 +1938,7 @@
     if (window.gsap && !tickerAttached) {
       tickerAttached = true;
       window.gsap.ticker.add((_time, deltaMs) => {
-        const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+        const isStageMode = document.body.classList.contains("is-stage");
         if (!isStageMode) {
           if (currentPos !== targetPos) {
             currentPos = targetPos;
@@ -2118,12 +1963,13 @@
     tunnelInner.addEventListener(
       "wheel",
       (e) => {
-        const isStageMode = Boolean(window.Stage && window.Stage.isActive());
-        if (!isStageMode || isUiOverlayOpen()) return;
+        const isStageMode = document.body.classList.contains("is-stage");
+        // Keep vertical wheel gestures flowing past the gallery.
+        if (!isStageMode || isUiOverlayOpen() || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
         e.preventDefault();
         e.stopPropagation();
 
-        let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        let delta = e.deltaX;
         if (e.deltaMode === 1) delta *= 24;
         else if (e.deltaMode === 2) delta *= 300;
         if (!delta) return;
@@ -2144,7 +1990,7 @@
     );
 
     tunnelInner.addEventListener("pointerdown", (e) => {
-      const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+      const isStageMode = document.body.classList.contains("is-stage");
       if (!isStageMode || isUiOverlayOpen()) return;
       if (e.button && e.button !== 0) return;
       if (e.target.closest("button, a")) return;
@@ -2200,7 +2046,7 @@
     cards.forEach((card, i) => {
       card.addEventListener("click", () => {
         if (dragMoved) return;
-        const isStageMode = Boolean(window.Stage && window.Stage.isActive());
+        const isStageMode = document.body.classList.contains("is-stage");
         if (isStageMode && i !== activeIdx) {
           goToNearest(i);
         } else {
@@ -2209,8 +2055,13 @@
       });
     });
 
-    document.addEventListener("tunnel:step", (e) => {
-      if (e.detail && e.detail.dir) stepBy(e.detail.dir);
+    document.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key) || isUiOverlayOpen()) return;
+      if (!document.body.classList.contains("is-stage") || event.target.closest("input,textarea,select")) return;
+      const rect = tunnelInner.getBoundingClientRect();
+      if (rect.top > innerHeight / 2 || rect.bottom < innerHeight / 2) return;
+      event.preventDefault();
+      stepBy(event.key === "ArrowLeft" ? -1 : 1);
     });
 
     document.addEventListener("tunnel:langchange", () => {
@@ -2238,7 +2089,7 @@
     bindUI();
     splitAllChars();
     applyLanguage(currentLang);
-    initScrollArchitecture();
+    window.Stage.init();
     initTunnelGallery();
     runPreloader();
   });

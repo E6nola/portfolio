@@ -1775,42 +1775,16 @@ img[data-visual] { filter: url("#editorial-ink"); }
   border-color: var(--gold);
 }
 
-html:has(body.is-stage),
-body.is-stage {
+/* One continuous document for wheel, keyboard, scrollbar and touch. */
+html:has(:is(.detail-modal, .image-lightbox, .menu-drawer):not([hidden])) {
   overflow: hidden;
-  height: 100%;
 }
-
-body.is-stage #stage {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background: var(--ink);
-  will-change: opacity;
-}
-
-body.is-stage .scene {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  min-height: 100vh;
-  padding: max(92px, 11svh) var(--gutter) 60px;
-  border-right: 1px solid var(--line-dark);
+[data-lenis-prevent] { overscroll-behavior: contain; }
+body.is-stage .scene:not(.panel--hero) {
   border-bottom: 0;
-  will-change: transform;
 }
-
-body.is-stage .scene.panel--hero {
-  padding: 0;
-  height: 100vh;
-  border-right: 0;
-}
-
 body.is-stage .scene[data-type="track"] {
-  width: 100vw;
-  height: 100vh;
-  min-height: 100vh;
+  min-height: 68svh;
   padding: 82px 80px 64px 80px;
   display: flex;
   flex-direction: column;
@@ -1840,7 +1814,7 @@ body.is-stage .scene[data-type="track"] .quote-sub {
 }
 
 body.is-stage .scene[data-type="tunnel"] {
-  height: 100vh;
+  height: max(820px, 100svh);
   padding: max(92px, 11svh) var(--gutter) 62px;
   border-right: 0;
   display: flex;
@@ -2040,8 +2014,7 @@ body.is-stage .panel--credentials {
 }
 
 body.is-stage .panel--footer {
-  min-height: 100vh;
-  height: 100vh;
+  min-height: 100svh;
   padding: 96px 64px 64px 52px;
   display: flex;
   flex-direction: column;
