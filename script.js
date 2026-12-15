@@ -3,6 +3,7 @@
 
   const I18N = {
     en: {
+      "nav.editions": "Both editions",
       "skip": "Skip to content",
       "nav.chapters": "CHAPTERS",
       "chap.hero": "01 / Hero",
@@ -119,6 +120,7 @@
       "search.placeholder": "Search certificate title or issuer..."
     },
     id: {
+      "nav.editions": "Kedua versi",
       "skip": "Langsung ke isi",
       "nav.chapters": "BAB",
       "chap.hero": "01 / Beranda",

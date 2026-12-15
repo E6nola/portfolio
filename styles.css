@@ -2248,3 +2248,27 @@ html[data-motion="reduced"] [data-reveal] {
   opacity: 1 !important;
   transform: none !important;
 }
+
+.edition-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding-block: 6px;
+}
+.edition-link i { width: 9px; height: 9px; border-radius: 50%; background: #dfc39a; }
+.edition-link span { transition: transform .2s; }
+.edition-link:hover span { transform: translate(2px, -2px); }
+
+@media(max-width:500px) {
+  .header-controls { gap:10px; padding-inline:9px; }
+  .edition-link { font-size:12px; gap:4px; }
+}
+@media(max-width:379px) {
+  .site-header { padding-right:10px; }
+  .header-controls { gap:7px; }
+  .edition-link i { display:none; }
+  .lang-btn { padding-inline:1px; }
+}
