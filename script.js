@@ -26,14 +26,13 @@
       "chap.contacts_plain": "Contacts & CV Downloads",
       "tunnel.eyebrow": "08 / ARCHITECTURE & DATA",
       "tunnel.title": "Visual Showcase",
+      "tunnel.drag": "Drag sideways",
       "drawer.kicker": "NAVIGATION",
       "drawer.bio": "Information Systems undergraduate at Universitas Dian Nuswantoro (UDINUS) Semarang focused on data analytics, systems analysis, software QA, and Python process automation.",
       "cta.download_cv": "Download CV",
-      "motion.on": "Motion: ON",
-      "motion.off": "Motion: Static",
       "hero.eyebrow": "PORTFOLIO · UDINUS SEMARANG",
       "hero.role": "Information Systems student",
-      "hero.explore_projects": "Explore Projects →",
+      "hero.explore_projects": "Explore Projects",
       "hero.scroll": "SCROLL TO EXPLORE",
       "about.eyebrow": "01 / ABOUT",
       "about.title": "Systems Thinker.<br>Practical Builder.",
@@ -114,9 +113,9 @@
       "footer.links": "LINKS",
       "footer.copy": "© 2026 Muhammad Sultan Hafidz Herawan — Static Portfolio on GitHub Pages",
       "btn.details": "Details",
-      "btn.repo": "GitHub →",
-      "btn.demo": "Live Demo ↗",
-      "btn.verify": "Verify ↗",
+      "btn.repo": "GitHub",
+      "btn.demo": "Live Demo",
+      "btn.verify": "Verify",
       "search.placeholder": "Search certificate title or issuer..."
     },
     id: {
@@ -143,14 +142,13 @@
       "chap.contacts_plain": "Kontak & Unduh CV",
       "tunnel.eyebrow": "08 / ARSITEKTUR & DATA",
       "tunnel.title": "Galeri Visual",
+      "tunnel.drag": "Geser ke samping",
       "drawer.kicker": "NAVIGASI",
       "drawer.bio": "Mahasiswa S1 Sistem Informasi Universitas Dian Nuswantoro (UDINUS) Semarang dengan fokus analitika data, analisis sistem, software QA, dan otomasi proses Python.",
       "cta.download_cv": "Unduh CV",
-      "motion.on": "Animasi: AKTIF",
-      "motion.off": "Animasi: Statis",
       "hero.eyebrow": "PORTOFOLIO · UDINUS SEMARANG",
       "hero.role": "Mahasiswa S1 Sistem Informasi",
-      "hero.explore_projects": "Lihat Proyek →",
+      "hero.explore_projects": "Lihat Proyek",
       "hero.scroll": "GULIR UNTUK MENJELAJAH",
       "about.eyebrow": "01 / TENTANG SAYA",
       "about.title": "Pemikir Sistem.<br>Eksekutor Praktis.",
@@ -231,9 +229,9 @@
       "footer.links": "TAUTAN",
       "footer.copy": "© 2026 Muhammad Sultan Hafidz Herawan — Portofolio Statis di GitHub Pages",
       "btn.details": "Detail",
-      "btn.repo": "GitHub →",
-      "btn.demo": "Live Demo ↗",
-      "btn.verify": "Verifikasi ↗",
+      "btn.repo": "GitHub",
+      "btn.demo": "Live Demo",
+      "btn.verify": "Verifikasi",
       "search.placeholder": "Cari judul sertifikat atau penerbit..."
     }
   };
@@ -1010,15 +1008,6 @@
     if (saved === "en" || saved === "id") currentLang = saved;
   } catch (e) {}
 
-  let userReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  try {
-    const savedMotion = localStorage.getItem("motion");
-    if (savedMotion) userReducedMotion = savedMotion === "reduced";
-  } catch (e) {}
-  if (userReducedMotion) {
-    document.documentElement.dataset.motion = "reduced";
-  }
-  const isMotionReduced = () => document.documentElement.dataset.motion === "reduced";
 
   let currentProjectFilter = "all";
   let showAllProjects = false;
@@ -1143,7 +1132,6 @@
       );
     }
 
-    syncMotionToggleButtons();
     renderProjects();
     renderSpecializations();
     renderCertList();
@@ -1289,6 +1277,7 @@
       a.href = sp.url;
       a.target = "_blank";
       a.rel = "noopener";
+      a.classList.add("verify-link");
       a.textContent = t("btn.verify");
       meta.append(iss, a);
       el.append(h3, meta);
@@ -1321,6 +1310,7 @@
       a.href = c.url;
       a.target = "_blank";
       a.rel = "noopener";
+      a.classList.add("verify-link");
       a.textContent = t("btn.verify");
 
       row.append(info, a);
@@ -1395,7 +1385,6 @@
     let peekWrap, prevBtn, nextBtn;
     const syncPeek = () => {
       if (!peekWrap) return;
-      peekWrap.setAttribute("data-peek-pos", String(cur));
       slides.forEach((s, i) => s.classList.toggle("is-active", i === cur));
       prevBtn.hidden = cur === 0;
       nextBtn.hidden = cur === galleryItems.length - 1;
@@ -1416,13 +1405,13 @@
       prevBtn.type = "button";
       prevBtn.className = "modal-peek-btn is-prev";
       prevBtn.setAttribute("aria-label", "Previous visual");
-      prevBtn.textContent = "\u2190";
+      prevBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>';
       prevBtn.addEventListener("click", () => { cur = Math.max(0, cur - 1); syncPeek(); });
       nextBtn = document.createElement("button");
       nextBtn.type = "button";
       nextBtn.className = "modal-peek-btn is-next";
       nextBtn.setAttribute("aria-label", "Next visual");
-      nextBtn.textContent = "\u2192";
+      nextBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>';
       nextBtn.addEventListener("click", () => { cur = Math.min(galleryItems.length - 1, cur + 1); syncPeek(); });
       peekWrap.append(track, prevBtn, nextBtn);
       gal.appendChild(peekWrap);
@@ -1525,7 +1514,7 @@
     cta.classList.toggle("is-collapsed", sy > 200);
     const footer = document.getElementById("site-footer");
     if (footer) {
-      cta.classList.toggle("is-hidden", footer.getBoundingClientRect().top < window.innerHeight * 0.85);
+      cta.classList.toggle("is-hidden", document.getElementById("hero").getBoundingClientRect().bottom > 0 || footer.getBoundingClientRect().top < window.innerHeight * 0.85);
     }
   }
 
@@ -1546,18 +1535,8 @@
     }
   }
 
-  function syncMotionToggleButtons() {
-    const reduced = isMotionReduced();
-    const text = reduced ? t("motion.off") : t("motion.on");
-    document.querySelectorAll(".motion-toggle-btn").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(reduced));
-      btn.classList.toggle("is-static", reduced);
-      setButtonLabel(btn, text);
-    });
-  }
-
   function initMobileScroll() {
-    if (isMotionReduced() || (window.Stage && window.Stage.isActive())) return;
+    if (window.Stage && window.Stage.isActive()) return;
     destroyMobileScroll();
 
     if (typeof window.Lenis !== "undefined" && typeof window.gsap !== "undefined") {
@@ -1638,13 +1617,12 @@
 
   function runPreloader(onDone) {
     const preloader = document.getElementById("preloader");
-    const reduced = isMotionReduced();
     let seen = false;
     try {
       seen = sessionStorage.getItem("sh_intro") === "1";
     } catch (e) {}
 
-    if (!preloader || reduced || seen || typeof window.gsap === "undefined") {
+    if (!preloader || seen || typeof window.gsap === "undefined") {
       if (preloader) preloader.remove();
       document.body.classList.remove("is-preloading");
       if (onDone) onDone(false);
@@ -1693,18 +1671,10 @@
     document.addEventListener("stage:modechange", (e) => {
       if (e.detail && e.detail.active) {
         destroyMobileScroll();
-      } else if (!isMotionReduced()) {
-        initMobileScroll();
       } else {
-        destroyMobileScroll();
+        initMobileScroll();
       }
     });
-
-    if (isMotionReduced()) {
-      if (window.Stage) window.Stage.destroy();
-      destroyMobileScroll();
-      return;
-    }
 
     if (window.Stage && window.matchMedia("(min-width: 1024px)").matches) {
       window.Stage.init();
@@ -1744,27 +1714,6 @@
   function bindUI() {
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-    });
-
-    document.querySelectorAll(".motion-toggle-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextReduced = !isMotionReduced();
-        if (window.Stage && typeof window.Stage.setReducedMotion === "function") {
-          window.Stage.setReducedMotion(nextReduced);
-        } else {
-          if (nextReduced) document.documentElement.dataset.motion = "reduced";
-          else delete document.documentElement.dataset.motion;
-          try {
-            localStorage.setItem("motion", nextReduced ? "reduced" : "full");
-          } catch (e) {}
-        }
-        syncMotionToggleButtons();
-        if (nextReduced) {
-          destroyMobileScroll();
-        } else if (!window.Stage || !window.Stage.isActive()) {
-          initMobileScroll();
-        }
-      });
     });
 
     const chaptersToggle = document.getElementById("chapters-toggle");
@@ -1929,6 +1878,7 @@
     let isDragging = false;
     let dragPointerId = null;
     let dragStartX = 0;
+    let dragStartY = 0;
     let dragStartPos = 0;
     let dragMoved = false;
     let tickerAttached = false;
@@ -2030,24 +1980,16 @@
       if (dotsWrap) {
         dotsWrap.querySelectorAll(".tunnel-dot").forEach((d, i) => {
           d.classList.toggle("is-active", i === idx);
+          d.setAttribute("aria-pressed", String(i === idx));
         });
       }
     }
 
     function renderTunnelFrame(pos) {
-      const isStageMode = Boolean(window.Stage && window.Stage.isActive());
       const centerIdx = wrapIndex(pos);
       cards.forEach((card, i) => {
         card.classList.toggle("is-center", i === centerIdx);
-        if (!isStageMode) {
-          card.style.transform = "";
-          card.style.opacity = "";
-          card.style.zIndex = "";
-          card.style.pointerEvents = "";
-          delete card.dataset.dist;
-          return;
-        }
-
+        card.tabIndex = i === centerIdx ? 0 : -1;
         const d = ((i - pos) % n + n + n / 2) % n - n / 2;
         const absD = Math.abs(d);
         const sign = d < 0 ? -1 : 1;
@@ -2117,14 +2059,6 @@
     if (window.gsap && !tickerAttached) {
       tickerAttached = true;
       window.gsap.ticker.add((_time, deltaMs) => {
-        const isStageMode = Boolean(window.Stage && window.Stage.isActive());
-        if (!isStageMode) {
-          if (currentPos !== targetPos) {
-            currentPos = targetPos;
-            renderTunnelFrame(currentPos);
-          }
-          return;
-        }
         const diff = targetPos - currentPos;
         if (Math.abs(diff) < 0.0008) {
           if (currentPos !== targetPos) {
@@ -2142,12 +2076,12 @@
     tunnelInner.addEventListener(
       "wheel",
       (e) => {
-        const isStageMode = Boolean(window.Stage && window.Stage.isActive());
-        if (!isStageMode || isUiOverlayOpen()) return;
+        // Keep vertical wheel gestures flowing past the gallery.
+        if (isUiOverlayOpen() || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
         e.preventDefault();
         e.stopPropagation();
 
-        let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        let delta = e.deltaX;
         if (e.deltaMode === 1) delta *= 24;
         else if (e.deltaMode === 2) delta *= 300;
         if (!delta) return;
@@ -2168,13 +2102,13 @@
     );
 
     tunnelInner.addEventListener("pointerdown", (e) => {
-      const isStageMode = Boolean(window.Stage && window.Stage.isActive());
-      if (!isStageMode || isUiOverlayOpen()) return;
+      if (isUiOverlayOpen()) return;
       if (e.button && e.button !== 0) return;
       if (e.target.closest("button, a")) return;
       isDragging = true;
       dragPointerId = e.pointerId;
       dragStartX = e.clientX;
+      dragStartY = e.clientY;
       dragStartPos = targetPos;
       dragMoved = false;
     });
@@ -2182,6 +2116,10 @@
     tunnelInner.addEventListener("pointermove", (e) => {
       if (!isDragging || e.pointerId !== dragPointerId) return;
       const dx = e.clientX - dragStartX;
+      if (!dragMoved && Math.abs(e.clientY - dragStartY) > Math.max(7, Math.abs(dx))) {
+        isDragging = false;
+        return;
+      }
       if (!dragMoved && Math.abs(dx) >= 8) {
         dragMoved = true;
         tunnelInner.classList.add("is-dragging");
@@ -2190,7 +2128,7 @@
         } catch (err) {}
       }
       if (!dragMoved) return;
-      targetPos = dragStartPos - dx / 220;
+      targetPos = dragStartPos - dx / Math.min(220, tunnelInner.clientWidth * .48);
       syncHud();
       if (!window.gsap) {
         currentPos = targetPos;
@@ -2220,12 +2158,20 @@
 
     tunnelInner.addEventListener("pointerup", endTunnelDrag);
     tunnelInner.addEventListener("pointercancel", endTunnelDrag);
+    tunnelInner.addEventListener("lostpointercapture", endTunnelDrag);
 
+    tunnelInner.addEventListener("dragstart", e => e.preventDefault());
     cards.forEach((card, i) => {
+      card.setAttribute("role", "button");
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          card.click();
+        }
+      });
       card.addEventListener("click", () => {
         if (dragMoved) return;
-        const isStageMode = Boolean(window.Stage && window.Stage.isActive());
-        if (isStageMode && i !== activeIdx) {
+        if (i !== activeIdx) {
           goToNearest(i);
         } else {
           openCardModal(card);

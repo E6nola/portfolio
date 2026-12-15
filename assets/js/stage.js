@@ -3,14 +3,13 @@
 
   const STAGE_QUERY = "(min-width: 1024px)";
   const ROUTE = [
-    { x: 0, y: 1, label: "↓ DOWN" },
-    { x: 1, y: 0, label: "→ RIGHT" },
-    { x: 0, y: 1, label: "↓ DOWN" },
-    { x: -1, y: 0, label: "← LEFT" }
+    { x: 0, y: 1, label: "DOWN" },
+    { x: 1, y: 0, label: "RIGHT" },
+    { x: 0, y: 1, label: "DOWN" },
+    { x: -1, y: 0, label: "LEFT" }
   ];
   const mql = window.matchMedia(STAGE_QUERY);
 
-  const isUserReducedMotion = () => document.documentElement.dataset.motion === "reduced";
 
   const state = {
     active: false,
@@ -103,7 +102,10 @@
     }
     if (dirEl && state.active) {
       const label = ROUTE[state.stopIdx % ROUTE.length].label;
-      if (dirEl.textContent !== label) dirEl.textContent = label;
+      if (dirEl.dataset.direction !== label) {
+        dirEl.dataset.direction = label;
+        dirEl.querySelector("span").textContent = label;
+      }
     }
   }
 
@@ -352,7 +354,7 @@
 
   function onWheel(e) {
     if (!state.active || state.isGoing || state.isSnapping || isBlocked() || e.ctrlKey) return;
-    if (isScrollableChild(e.target) || isInsideTunnelZone(e.target)) return;
+    if (isScrollableChild(e.target) || (isInsideTunnelZone(e.target) && Math.abs(e.deltaX) > Math.abs(e.deltaY))) return;
 
     let delta = e.deltaY || e.deltaX || 0;
     if (e.deltaMode === 1) delta *= 24;
@@ -586,7 +588,7 @@
   }
 
   function init() {
-    if (!mql.matches || isUserReducedMotion() || state.active) return;
+    if (!mql.matches || state.active) return;
     if (typeof window.gsap === "undefined") return;
 
     state.active = true;
@@ -654,32 +656,13 @@
   }
 
   function handleQueryChange(e) {
-    const shouldActivate = e.matches && !isUserReducedMotion();
+    const shouldActivate = e.matches;
     if (shouldActivate) {
       if (document.readyState !== "loading") init();
     } else {
       destroy();
     }
     document.dispatchEvent(new CustomEvent("stage:modechange", { detail: { active: shouldActivate } }));
-  }
-
-  function setReducedMotion(flag) {
-    const reduced = Boolean(flag);
-    if (reduced) {
-      document.documentElement.dataset.motion = "reduced";
-    } else {
-      delete document.documentElement.dataset.motion;
-    }
-    try {
-      localStorage.setItem("motion", reduced ? "reduced" : "full");
-    } catch (e) {}
-
-    if (reduced) {
-      destroy();
-    } else if (mql.matches && document.readyState !== "loading") {
-      init();
-    }
-    document.dispatchEvent(new CustomEvent("stage:modechange", { detail: { active: state.active } }));
   }
 
   if (mql.addEventListener) {
@@ -694,7 +677,6 @@
     goTo,
     refresh,
     snapToStop,
-    setReducedMotion,
     isActive: () => state.active,
     _stopIdx: () => state.stopIdx,
     _stops: () => state.stops.map((s) => ({ id: s.id, topPx: s.topPx, bottomPx: s.bottomPx })),
