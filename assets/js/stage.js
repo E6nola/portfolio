@@ -5,7 +5,7 @@
   const ROUTE = [
     { x: 0, y: 1, label: "↓ DOWN" },
     { x: 1, y: 0, label: "→ RIGHT" },
-    { x: 0, y: -1, label: "↑ UP" },
+    { x: 0, y: 1, label: "↓ DOWN" },
     { x: -1, y: 0, label: "← LEFT" }
   ];
   const mql = window.matchMedia(STAGE_QUERY);
@@ -243,9 +243,8 @@
 
       const next = scenes[(idx + 1) % scenes.length];
       const direction = ROUTE[idx % ROUTE.length];
-      const nextHeight = Math.max(next.offsetHeight, V);
-      const incomingY = direction.y > 0 ? V : direction.y < 0 ? -nextHeight : 0;
-      const outgoingY = direction.y > 0 ? -height : direction.y < 0 ? V : stop.restY;
+      const incomingY = direction.y ? V : 0;
+      const outgoingY = direction.y ? -height : stop.restY;
       tl.set(next, { visibility: "visible" }, time);
       tl.fromTo(next, { x: direction.x * W, y: incomingY }, { x: 0, y: 0, duration: 1 }, time);
       tl.fromTo(scene, { x: 0, y: stop.restY }, { x: -direction.x * W, y: outgoingY, duration: 1 }, time);
