@@ -2,6 +2,12 @@
   "use strict";
 
   const STAGE_QUERY = "(min-width: 1024px)";
+  const ROUTE = [
+    { x: 0, y: 1, label: "↓ DOWN" },
+    { x: 1, y: 0, label: "→ RIGHT" },
+    { x: 0, y: -1, label: "↑ UP" },
+    { x: -1, y: 0, label: "← LEFT" }
+  ];
   const mql = window.matchMedia(STAGE_QUERY);
 
   const isUserReducedMotion = () => document.documentElement.dataset.motion === "reduced";
@@ -96,13 +102,7 @@
       pctEl.textContent = Math.round(clamp(progress, 0, 1) * 100) + "%";
     }
     if (dirEl && state.active) {
-      const stop = state.stops[state.stopIdx];
-      let label = "\u2193 VERTICAL";
-      if (stop) {
-        if (stop.id === "tunnel") label = "\u25CE 3D ARCHIVE";
-        else if (stop.type === "track" || stop.type === "pass") label = "\u2192 HORIZONTAL";
-        else if (stop.type === "rise-turn") label = "\u2199 MAGNETIC";
-      }
+      const label = ROUTE[state.stopIdx % ROUTE.length].label;
       if (dirEl.textContent !== label) dirEl.textContent = label;
     }
   }
@@ -207,215 +207,55 @@
       state.isSnapping = false;
     }
 
-    const V = Math.max(window.innerHeight, 560);
-    const W = Math.max(window.innerWidth, 1024);
+    const V = window.innerHeight;
+    const W = window.innerWidth;
     state.vh = V;
     state.vw = W;
 
-    const u = (px) => px / V;
-
-    if (state.master) {
-      state.master.kill();
-      state.master = null;
-    }
-
+    state.master?.kill();
     const scenes = Array.from(stage.querySelectorAll(".scene"));
-    gsap.set(scenes, { clearProps: "x,y,opacity,autoAlpha,scale,xPercent,yPercent" });
+    gsap.set(scenes, { clearProps: "transform,visibility,opacity" });
+    gsap.set(scenes.slice(1), { visibility: "hidden" });
 
-    scenes.forEach((scene, idx) => {
-      const type = scene.dataset.type || "rise";
-      scene.style.zIndex = String(idx + 1);
-      if (type === "base") {
-        gsap.set(scene, { x: 0, y: 0, scale: 1, autoAlpha: 1 });
-      } else if (type === "track") {
-        gsap.set(scene, { x: W, y: 0, scale: 1 });
-      } else if (type === "pass" || type === "tunnel") {
-        gsap.set(scene, { x: W, y: 0, scale: 0.96 });
-      } else if (type === "footer-rise") {
-        gsap.set(scene, { x: 0, y: V, scale: 1 });
-      } else {
-        gsap.set(scene, { x: 0, y: V, scale: 0.96 });
-      }
-    });
-
-    gsap.set(stage.querySelectorAll(".stat-card, .hero-portrait-frame, .hero-copy, .contact-item, .cv-link"), {
-      clearProps: "x,y,scale,xPercent,opacity"
-    });
-
-    const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
+    const tl = gsap.timeline({ paused: true, defaults: { ease: "none", immediateRender: false } });
     const stops = [];
-    let t = 0;
-    let prevScene = null;
-    let prevType = "base";
-    let prevH = V;
-    let prevRestY = 0;
+    let time = 0;
 
     scenes.forEach((scene, idx) => {
-      const id = scene.id || "scene-" + idx;
-      const type = scene.dataset.type || "rise";
-      const theme = scene.dataset.theme || "light";
-      const h = Math.max(scene.offsetHeight || V, 260);
+      const height = Math.max(scene.offsetHeight, V);
+      const overflow = scene.dataset.type === "tunnel" ? 0 : height - V;
+      const stop = {
+        id: scene.id,
+        type: scene.dataset.type,
+        theme: scene.dataset.theme,
+        scene,
+        height,
+        restY: -overflow,
+        topPx: time * V,
+        bottomPx: (time + overflow / V) * V
+      };
+      stops.push(stop);
 
-      if (idx === 0) {
-        tl.addLabel(id, 0);
-        const photoFrame = scene.querySelector(".hero-portrait-frame");
-        const heroCopy = scene.querySelector(".hero-copy");
-        if (photoFrame) {
-          tl.fromTo(photoFrame, { scale: 1 }, { scale: 0.92, duration: 1, ease: "none" }, 0);
-        }
-        if (heroCopy) {
-          tl.fromTo(heroCopy, { y: 0 }, { y: -48, duration: 1, ease: "none" }, 0);
-        }
-        tl.set(scene, { autoAlpha: 0 }, 1.02);
-
-        stops.push({
-          idx: 0,
-          id,
-          type,
-          theme,
-          topTime: 0,
-          bottomTime: 0,
-          topPx: 0,
-          bottomPx: 0,
-          scene
-        });
-        prevScene = scene;
-        prevType = type;
-        prevH = h;
-        prevRestY = 0;
-        return;
+      if (overflow > 0) {
+        tl.fromTo(scene, { y: 0 }, { y: stop.restY, duration: overflow / V }, time);
+        time += overflow / V;
       }
 
-      const transDur = 1.0;
-
-      if (prevScene) {
-        if (prevType === "base") {
-
-        } else if (type === "footer-rise") {
-          tl.fromTo(
-            prevScene,
-            { y: prevRestY, x: 0, scale: 1 },
-            { y: -prevH, x: 0, scale: 0.94, duration: transDur, ease: "none", immediateRender: false },
-            t
-          );
-        } else if (prevType === "track") {
-          tl.fromTo(
-            prevScene,
-            { x: 0, y: 0, scale: 1 },
-            { x: -W, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
-            t
-          );
-        } else if (prevType === "rise-turn" || prevType === "pass") {
-          tl.fromTo(
-            prevScene,
-            { x: 0, y: prevRestY, scale: 1 },
-            { x: -W, y: prevRestY, scale: 0.94, duration: transDur, ease: "none", immediateRender: false },
-            t
-          );
-        } else if (prevType === "tunnel") {
-          tl.fromTo(
-            prevScene,
-            { x: 0, y: 0, scale: 1 },
-            { x: 0, y: -V, scale: 0.94, duration: transDur, ease: "none", immediateRender: false },
-            t
-          );
-        } else {
-          tl.fromTo(
-            prevScene,
-            { x: 0, y: prevRestY, scale: 1 },
-            { x: 0, y: -prevH, scale: 0.94, duration: transDur, ease: "none", immediateRender: false },
-            t
-          );
-        }
-      }
-
-      if (type === "track") {
-        tl.fromTo(
-          scene,
-          { x: W, y: 0, scale: 1 },
-          { x: 0, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
-          t
-        );
-      } else if (type === "pass" || type === "tunnel") {
-        tl.fromTo(
-          scene,
-          { x: W, y: 0, scale: 0.96 },
-          { x: 0, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
-          t
-        );
-      } else if (type === "footer-rise") {
-        tl.fromTo(
-          scene,
-          { x: 0, y: V, scale: 1 },
-          { x: 0, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
-          t
-        );
-      } else {
-        tl.fromTo(
-          scene,
-          { x: 0, y: V, scale: 0.96 },
-          { x: 0, y: 0, scale: 1, duration: transDur, ease: "none", immediateRender: false },
-          t
-        );
-        if (id === "contacts") {
-          const cards = scene.querySelectorAll(".contact-item, .cv-link");
-          if (cards.length) {
-            tl.fromTo(
-              cards,
-              { xPercent: (i) => 12 * (i + 1) },
-              { xPercent: 0, duration: transDur * 0.9, ease: "none", immediateRender: false },
-              t
-            );
-          }
-        }
-      }
-
-      t += transDur;
-      const topTime = t;
-      tl.addLabel(id, topTime);
-
-      let bottomTime = topTime;
-      let restY = 0;
-      if (type !== "track" && type !== "tunnel" && type !== "footer-rise" && h > V + 48) {
-        const ovDur = u(h - V);
-        restY = V - h;
-        tl.fromTo(
-          scene,
-          { y: 0 },
-          { y: restY, duration: ovDur, ease: "none", immediateRender: false },
-          topTime
-        );
-        t += ovDur;
-        bottomTime = t;
-      }
-
-      stops.push({
-        idx: stops.length,
-        id,
-        type,
-        theme,
-        topTime,
-        bottomTime,
-        topPx: topTime * V,
-        bottomPx: bottomTime * V,
-        scene
-      });
-
-      prevScene = scene;
-      prevType = type;
-      prevH = h;
-      prevRestY = restY;
+      const next = scenes[(idx + 1) % scenes.length];
+      const direction = ROUTE[idx % ROUTE.length];
+      const nextHeight = Math.max(next.offsetHeight, V);
+      const incomingY = direction.y > 0 ? V : direction.y < 0 ? -nextHeight : 0;
+      const outgoingY = direction.y > 0 ? -height : direction.y < 0 ? V : stop.restY;
+      tl.set(next, { visibility: "visible" }, time);
+      tl.fromTo(next, { x: direction.x * W, y: incomingY }, { x: 0, y: 0, duration: 1 }, time);
+      tl.fromTo(scene, { x: 0, y: stop.restY }, { x: -direction.x * W, y: outgoingY, duration: 1 }, time);
+      time += 1;
+      tl.set(scene, { visibility: "hidden" }, time);
     });
 
     state.master = tl;
     state.stops = stops;
-    const totalUnits = Math.max(1, tl.duration());
-    state.maxPx = totalUnits * V;
-
-    state.stops.forEach((s) => {
-      s.topPx = clamp(s.topTime * V, 0, state.maxPx);
-      s.bottomPx = clamp(s.bottomTime * V, 0, state.maxPx);
-    });
+    state.maxPx = tl.duration() * V;
 
     let targetStopIdx = clamp(state.stopIdx, 0, Math.max(0, state.stops.length - 1));
     if (preserveLabel) {
@@ -427,27 +267,31 @@
     const destPx = state.stops[targetStopIdx] ? state.stops[targetStopIdx].topPx : 0;
     state.target = destPx;
     applyProgress(destPx);
+    // The first edge starts at time zero, so its incoming panel must start offscreen.
+    if (destPx === 0) gsap.set(scenes[1], { y: V });
     renderStageDots();
   }
 
-  function snapToStop(nextIdx, edge) {
+  function snapToStop(nextIdx, edge, wrap = 0) {
     if (!state.active || !state.master || !state.stops.length) return;
     const prevIdx = state.stopIdx;
     const idx = clamp(nextIdx, 0, state.stops.length - 1);
     const stop = state.stops[idx];
-    const destPx = edge === "bottom" ? stop.bottomPx : stop.topPx;
+    const settledPx = edge === "bottom" ? stop.bottomPx : stop.topPx;
+    const destPx = wrap > 0 ? state.maxPx : settledPx;
 
     if (state.snapTween) {
       state.snapTween.kill();
       state.snapTween = null;
     }
 
+    if (wrap < 0) applyProgress(state.maxPx);
     state.stopIdx = idx;
-    state.target = destPx;
+    state.target = settledPx;
     syncStageDots();
 
     if (idx !== prevIdx) {
-      animateSceneEntrance(stop, idx > prevIdx ? 1 : -1);
+      animateSceneEntrance(stop, wrap || (idx > prevIdx ? 1 : -1));
     }
 
     if (!window.gsap) {
@@ -455,7 +299,7 @@
       return;
     }
 
-    const jumpDist = Math.abs(idx - prevIdx);
+    const jumpDist = wrap ? 1 : Math.abs(idx - prevIdx);
     const dur = clamp(0.76 + jumpDist * 0.05, 0.78, 1.0);
 
     state.isSnapping = true;
@@ -470,7 +314,7 @@
       onComplete: () => {
         state.isSnapping = false;
         state.snapTween = null;
-        applyProgress(destPx);
+        applyProgress(settledPx);
       }
     });
   }
@@ -481,7 +325,7 @@
   }
 
   function stepMagnetic(dir, deltaPx) {
-    if (!state.stops.length) return;
+    if (!state.stops.length || state.isSnapping) return;
     const stop = state.stops[state.stopIdx] || state.stops[0];
     const hasOverflow = stop.bottomPx - stop.topPx > 4;
 
@@ -499,16 +343,16 @@
     const now = performance.now();
     if (now < state.snapLockUntil) return;
 
-    const nextIdx = clamp(state.stopIdx + dir, 0, state.stops.length - 1);
-    if (nextIdx !== state.stopIdx) {
-      state.snapLockUntil = now + 280;
-      state.wheelAccum = 0;
-      snapToStop(nextIdx, dir < 0 ? "bottom" : "top");
-    }
+    const nextIdx = state.stopIdx + dir;
+    const count = state.stops.length;
+    const wrap = nextIdx >= count ? 1 : nextIdx < 0 ? -1 : 0;
+    state.snapLockUntil = now + 280;
+    state.wheelAccum = 0;
+    snapToStop((nextIdx + count) % count, dir < 0 ? "bottom" : "top", wrap);
   }
 
   function onWheel(e) {
-    if (!state.active || state.isGoing || isBlocked()) return;
+    if (!state.active || state.isGoing || state.isSnapping || isBlocked() || e.ctrlKey) return;
     if (isScrollableChild(e.target) || isInsideTunnelZone(e.target)) return;
 
     let delta = e.deltaY || e.deltaX || 0;

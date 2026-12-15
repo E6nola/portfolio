@@ -1008,9 +1008,10 @@
     if (saved === "en" || saved === "id") currentLang = saved;
   } catch (e) {}
 
-  let userReducedMotion = false;
+  let userReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   try {
-    userReducedMotion = localStorage.getItem("motion") === "reduced";
+    const savedMotion = localStorage.getItem("motion");
+    if (savedMotion) userReducedMotion = savedMotion === "reduced";
   } catch (e) {}
   if (userReducedMotion) {
     document.documentElement.dataset.motion = "reduced";
