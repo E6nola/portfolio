@@ -596,7 +596,32 @@ body.is-stage.at-cover .site-header { background: transparent; color: var(--pape
   align-self:center;
   justify-self:center;
 }
-.engraving { height:auto; }
+.engraving-weave, .engraving-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@keyframes foil-turn { to { transform: rotate(1turn); } }
+@keyframes foil-glint {
+  from { opacity: .6; transform: scale(.82); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+/* Only the ornament moves. The portrait and pointer parallax have separate transforms. */
+html:not([data-motion="reduced"]) .engraving-weave {
+  animation: foil-turn 180s linear infinite reverse;
+}
+html:not([data-motion="reduced"]) .engraving-orbit {
+  animation: foil-turn 120s linear infinite;
+}
+html:not([data-motion="reduced"]) .engraving-orbit use {
+  animation: foil-glint 3.8s ease-in-out infinite alternate;
+}
+.engraving-orbit g:nth-child(2) use { animation-delay: -2.2s; }
+.engraving-orbit g:nth-child(3) use { animation-delay: -4.6s; }
+html .engraving:not(.is-visible) :is(canvas, svg, use) {
+  animation-play-state: paused;
+}
 .hero-portrait-wrap {
   width:94%;
   display:grid;
@@ -776,10 +801,11 @@ body.is-stage.at-cover .site-header { background: transparent; color: var(--pape
   border-color: var(--gold);
   transform: translateY(-3px);
 }
+img[data-visual] { filter: url("#editorial-ink"); }
 .tunnel-card img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: var(--radius-sm);
   margin-bottom: 10px;
   border: 1px solid rgba(216, 188, 139, 0.2);
@@ -923,7 +949,7 @@ body.is-stage.at-cover .site-header { background: transparent; color: var(--pape
 }
 .comp-media {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-sm);
   background: var(--slate-dark);
@@ -932,7 +958,7 @@ body.is-stage.at-cover .site-header { background: transparent; color: var(--pape
 .comp-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .comp-body {
   padding: 6px 18px 22px;
@@ -1636,7 +1662,7 @@ body.is-stage.at-cover .site-header { background: transparent; color: var(--pape
 .image-lightbox-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(7, 27, 40, 0.92);
+  background: rgba(11, 14, 14, 0.94);
   backdrop-filter: blur(8px);
   cursor: zoom-out;
 }
@@ -1664,6 +1690,7 @@ body.is-stage.at-cover .site-header { background: transparent; color: var(--pape
   box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72);
 }
 .image-lightbox-cap {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1835,7 +1862,7 @@ body.is-stage .tunnel-card {
   padding: 12px;
   transition: border-color 0.25s ease, box-shadow 0.35s ease;
   will-change: transform, opacity;
-  box-shadow: 0 22px 48px -14px rgba(5, 22, 32, 0.65);
+  box-shadow: 0 22px 48px -14px rgba(11, 14, 14, 0.65);
 }
 
 body.is-stage .tunnel-card.is-center {

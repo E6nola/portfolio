@@ -8,10 +8,24 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
   <meta name="theme-color" content="#111414">
   <link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
   <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
+
+  <!-- Print palette for the bilingual diagrams. Preserve the original WebPs and text. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="editorial-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".034 .077 .133 .248 .395 .56 .695 .82 .89 .95 1"/>
+          <feFuncG type="table" tableValues=".043 .09 .147 .234 .337 .45 .57 .70 .81 .91 .995"/>
+          <feFuncB type="table" tableValues=".043 .086 .139 .206 .246 .29 .365 .485 .66 .83 .97"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
 
   <div id="preloader" class="preloader" aria-hidden="true">
     <div class="pl-grid" id="pl-grid"></div>
@@ -112,7 +126,27 @@
             </div>
           </div>
           <div class="hero-art">
-            <canvas class="engraving" aria-hidden="true"></canvas>
+            <div class="engraving" aria-hidden="true">
+              <canvas class="engraving-weave"></canvas>
+              <svg class="engraving-orbit" viewBox="0 0 1000 1000">
+                <defs>
+                  <path id="foil-star" d="M0 -20 Q0 0 14 0 Q0 0 0 20 Q0 0 -14 0 Q0 0 0 -20Z"/>
+                  <radialGradient id="foil-glow">
+                    <stop stop-color="#ffdfa2" stop-opacity=".38"/>
+                    <stop offset="1" stop-color="#ffdfa2" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="500" cy="500" r="420" fill="none" stroke="#e8ca8b" stroke-opacity=".38"/>
+                <g fill="#f6d99c">
+                  <g transform="translate(214 192)">
+                    <circle r="31" fill="url(#foil-glow)"/>
+                    <use href="#foil-star"/>
+                  </g>
+                  <g transform="translate(858 280) scale(.66)"><use href="#foil-star"/></g>
+                  <g transform="translate(95 613) scale(.42)"><use href="#foil-star"/></g>
+                </g>
+              </svg>
+            </div>
             <div class="hero-portrait-wrap">
               <img class="hero-portrait" width="1200" height="1112" fetchpriority="high"
                    src="assets/img/sultan_bust_web.webp" alt="Muhammad Sultan Hafidz Herawan">
@@ -597,7 +631,7 @@
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/data/certificates.js?v=8"></script>
   <script src="assets/js/stage.js?v=14"></script>
-  <script src="assets/js/portrait.js?v=1"></script>
+  <script src="assets/js/portrait.js?v=2"></script>
   <script src="script.js?v=21"></script>
 </body>
 </html>

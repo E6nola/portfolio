@@ -1,5 +1,6 @@
 (() => {
-  const canvas = document.querySelector(".engraving");
+  const frame = document.querySelector(".engraving");
+  const canvas = frame.querySelector("canvas");
   const time = document.getElementById("local-time");
   const clock = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit"
@@ -37,26 +38,12 @@
         -.99 + phase * 2.82, 0, Math.PI * 2);
       ctx.stroke();
     }
-
-    ctx.strokeStyle = "#e8ca8b60";
-    ctx.beginPath();
-    ctx.arc(0, 0, 420, 0, Math.PI * 2);
-    ctx.stroke();
-    for (const [angle, radius] of [[-2.32, 14], [-.55, 9], [2.87, 6]]) {
-      ctx.save();
-      ctx.translate(420 * Math.cos(angle), 420 * Math.sin(angle));
-      ctx.beginPath();
-      ctx.moveTo(0, -radius * 1.4);
-      for (let i = 0; i < 4; i++) {
-        ctx.quadraticCurveTo(0, 0, radius * (i % 2 ? 1.4 : 1), 0);
-        ctx.rotate(Math.PI / 2);
-      }
-      ctx.fillStyle = "#f6d99c";
-      ctx.fill();
-      ctx.restore();
-    }
   }
 
+  // Rasterize the fine lines only on resize. CSS moves the finished layers.
+  new IntersectionObserver(([entry]) => {
+    frame.classList.toggle("is-visible", entry.intersectionRatio >= .01);
+  }, { threshold: .01 }).observe(frame);
   new ResizeObserver(draw).observe(canvas);
   updateTime();
   window.setInterval(updateTime, 30000);
