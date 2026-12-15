@@ -588,7 +588,7 @@ body.is-stage.at-cover .site-header { background: transparent; color: var(--pape
   justify-self:center;
   height:0;
 }
-.engraving, .hero-portrait-wrap {
+.engraving, .engraving-light, .hero-portrait-wrap {
   position:absolute;
   grid-area:1 / 1;
   width:100%;
@@ -596,7 +596,7 @@ body.is-stage.at-cover .site-header { background: transparent; color: var(--pape
   align-self:center;
   justify-self:center;
 }
-.engraving-weave, .engraving-orbit {
+.engraving-weave, .engraving-orbit, .engraving-light svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -607,12 +607,28 @@ body.is-stage.at-cover .site-header { background: transparent; color: var(--pape
   from { opacity: .6; transform: scale(.82); }
   to { opacity: 1; transform: scale(1.12); }
 }
-/* Only the ornament moves. The portrait and pointer parallax have separate transforms. */
+/* The reflected light stays on the rim, above the portrait. */
+.engraving-light { opacity: 0; }
+html:not([data-motion="reduced"]) :is(.engraving, .engraving-light) {
+  transform: var(--ring-tilt, none);
+  transition: transform .48s cubic-bezier(.2,.8,.2,1), opacity .32s ease;
+}
+html:not([data-motion="reduced"]) .engraving-light {
+  opacity: var(--rim-light, 0);
+}
+.engraving-light svg {
+  transform: rotate(var(--rim-angle, 0deg));
+  transition: transform .32s cubic-bezier(.2,.72,.25,1);
+}
+html:not([data-motion="reduced"]) .hero-portrait-wrap {
+  transform: var(--portrait-shift, none);
+  transition: transform .65s cubic-bezier(.2,.8,.2,1);
+}
 html:not([data-motion="reduced"]) .engraving-weave {
-  animation: foil-turn 180s linear infinite reverse;
+  animation: foil-turn 48s linear infinite reverse;
 }
 html:not([data-motion="reduced"]) .engraving-orbit {
-  animation: foil-turn 120s linear infinite;
+  animation: foil-turn 36s linear infinite;
 }
 html:not([data-motion="reduced"]) .engraving-orbit use {
   animation: foil-glint 3.8s ease-in-out infinite alternate;

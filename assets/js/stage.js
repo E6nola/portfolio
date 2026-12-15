@@ -152,20 +152,6 @@
     updateStageHud(p);
   }
 
-  function onStageMouseMove(e) {
-    if (!state.active || isBlocked() || state.stopIdx > 0 || !window.gsap) return;
-    const nx = (e.clientX / Math.max(1, state.vw) - 0.5) * 2;
-    const ny = (e.clientY / Math.max(1, state.vh) - 0.5) * 2;
-    const wrap = document.querySelector("#hero .hero-portrait-wrap");
-    const backdrop = document.querySelector("#hero .engraving");
-    if (wrap) {
-      window.gsap.to(wrap, { x: nx * 10, y: ny * 7, duration: 0.6, ease: "power2.out", overwrite: "auto" });
-    }
-    if (backdrop) {
-      window.gsap.to(backdrop, { x: -nx * 12, y: -ny * 9, duration: 0.6, ease: "power2.out", overwrite: "auto" });
-    }
-  }
-
   function animateSceneEntrance(stop, dir) {
     const gsap = window.gsap;
     if (!gsap || !stop || !stop.scene) return;
@@ -510,7 +496,6 @@
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     window.addEventListener("resize", onResize);
-    window.addEventListener("mousemove", onStageMouseMove, { passive: true });
     document.addEventListener("focusin", onFocusIn);
   }
 
@@ -521,7 +506,6 @@
     window.removeEventListener("pointermove", onPointerMove);
     window.removeEventListener("pointerup", onPointerUp);
     window.removeEventListener("resize", onResize);
-    window.removeEventListener("mousemove", onStageMouseMove);
     document.removeEventListener("focusin", onFocusIn);
   }
 
@@ -635,7 +619,7 @@
     const stage = document.getElementById("stage");
     if (stage && window.gsap) {
       window.gsap.set(stage, { clearProps: "opacity" });
-      window.gsap.set(stage.querySelectorAll(".scene, .stat-card, .hero-portrait-wrap, .engraving, .hero-copy, .contact-item, .cv-link"), {
+      window.gsap.set(stage.querySelectorAll(".scene, .stat-card, .hero-copy, .contact-item, .cv-link"), {
         clearProps: "all"
       });
     }

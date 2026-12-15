@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
   <meta name="theme-color" content="#111414">
   <link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
   <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
@@ -150,6 +150,25 @@
             <div class="hero-portrait-wrap">
               <img class="hero-portrait" width="1200" height="1112" fetchpriority="high"
                    src="assets/img/sultan_bust_web.webp" alt="Muhammad Sultan Hafidz Herawan">
+            </div>
+            <div class="engraving-light" aria-hidden="true">
+              <svg viewBox="0 0 1000 1000">
+                <defs>
+                  <radialGradient id="foil-flare">
+                    <stop stop-color="#ffedbd" stop-opacity=".58"/>
+                    <stop offset=".32" stop-color="#f8ce86" stop-opacity=".19"/>
+                    <stop offset="1" stop-color="#e4b169" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="foil-edge" x2="0" y2="1">
+                    <stop stop-color="#ffdb94" stop-opacity="0"/>
+                    <stop offset=".5" stop-color="#fff1c9"/>
+                    <stop offset="1" stop-color="#ffdb94" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M842 256 A420 420 0 0 1 842 744" stroke="url(#foil-edge)" stroke-width="2.4" fill="none"/>
+                <circle cx="920" cy="500" r="78" fill="url(#foil-flare)"/>
+                <use href="#foil-star" x="920" y="500" fill="#fff6d9"/>
+              </svg>
             </div>
           </div>
         </div>
@@ -630,8 +649,8 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/data/certificates.js?v=8"></script>
-  <script src="assets/js/stage.js?v=14"></script>
-  <script src="assets/js/portrait.js?v=2"></script>
+  <script src="assets/js/stage.js?v=15"></script>
+  <script src="assets/js/portrait.js?v=3"></script>
   <script src="script.js?v=21"></script>
 </body>
 </html>

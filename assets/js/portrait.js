@@ -40,9 +40,65 @@
     }
   }
 
+  const hero = document.getElementById("hero");
+  const art = frame.parentElement;
+  let angle = 0;
+  let tracking = false;
+
+  function release() {
+    if (!tracking) return;
+    tracking = false;
+    art.style.removeProperty("--ring-tilt");
+    art.style.removeProperty("--portrait-shift");
+    art.style.removeProperty("--rim-light");
+  }
+
+  function follow(event) {
+    if (event.pointerType === "touch" || !frame.classList.contains("is-visible") ||
+        document.documentElement.dataset.motion === "reduced") {
+      release();
+      return;
+    }
+
+    // Use the fixed layout box so the tilt cannot feed back into the pointer position.
+    const box = art.getBoundingClientRect();
+    const radius = box.width * .42;
+    const x = (event.clientX - box.left - box.width / 2) / radius;
+    const y = (event.clientY - box.top - box.height / 2) / radius;
+    const distance = Math.hypot(x, y);
+    if (distance >= 1.35) {
+      release();
+      return;
+    }
+
+    tracking = true;
+    const weight = Math.min(1, (1.35 - distance) / .35);
+    const dx = x * weight;
+    const dy = y * weight;
+    art.style.setProperty("--ring-tilt",
+      `perspective(1800px) translate(${dx * 2}%, ${dy * 2}%) rotateX(${-dy * 13}deg) rotateY(${dx * 13}deg) scale(${1 + .035 * weight})`);
+    art.style.setProperty("--portrait-shift", `translate(${-dx * .75}%, ${-dy * .75}%)`);
+
+    // Unwrap the bearing at ±180° to avoid a full revolution at the left edge.
+    if (distance > .12) {
+      const bearing = Math.atan2(y, x) * 180 / Math.PI;
+      angle = bearing + 360 * Math.round((angle - bearing) / 360);
+      art.style.setProperty("--rim-angle", angle + "deg");
+    }
+    art.style.setProperty("--rim-light", weight * Math.min(1, Math.max(0, (distance - .12) * 3)));
+  }
+
+  hero.addEventListener("pointermove", follow, { passive: true });
+  hero.addEventListener("pointerleave", release);
+  hero.addEventListener("pointercancel", release);
+  window.addEventListener("blur", release);
+  document.addEventListener("stage:modechange", release);
+
   // Rasterize the fine lines only on resize. CSS moves the finished layers.
   new IntersectionObserver(([entry]) => {
-    frame.classList.toggle("is-visible", entry.intersectionRatio >= .01);
+    const visible = entry.intersectionRatio >= .01;
+    frame.classList.toggle("is-visible", visible);
+    if (!visible) release();
   }, { threshold: .01 }).observe(frame);
   new ResizeObserver(draw).observe(canvas);
   updateTime();
