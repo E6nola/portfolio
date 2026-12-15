@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
   <meta name="theme-color" content="#111414">
   <link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
   <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
@@ -23,6 +23,14 @@
           <feFuncG type="table" tableValues=".043 .09 .147 .234 .337 .45 .57 .70 .81 .91 .995"/>
           <feFuncB type="table" tableValues=".043 .086 .139 .206 .246 .29 .365 .485 .66 .83 .97"/>
         </feComponentTransfer>
+      </filter>
+      <!-- Keep the rim light on the cutout edge, away from hair and skin tones. -->
+      <filter id="hair-gold" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+        <feGaussianBlur in="SourceAlpha" stdDeviation=".0025"/>
+        <feOffset dx="-.002" dy=".0025" result="shadow"/>
+        <feComposite in="SourceAlpha" in2="shadow" operator="out" result="rim"/>
+        <feFlood flood-color="#ebc98f"/>
+        <feComposite in2="rim" operator="in"/>
       </filter>
     </defs>
   </svg>
@@ -650,7 +658,7 @@
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/data/certificates.js?v=8"></script>
   <script src="assets/js/stage.js?v=15"></script>
-  <script src="assets/js/portrait.js?v=3"></script>
+  <script src="assets/js/portrait.js?v=4"></script>
   <script src="script.js?v=21"></script>
 </body>
 </html>

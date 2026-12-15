@@ -62,7 +62,7 @@
 
     // Use the fixed layout box so the tilt cannot feed back into the pointer position.
     const box = art.getBoundingClientRect();
-    const radius = box.width * .42;
+    const radius = frame.offsetWidth * .42;
     const x = (event.clientX - box.left - box.width / 2) / radius;
     const y = (event.clientY - box.top - box.height / 2) / radius;
     const distance = Math.hypot(x, y);
