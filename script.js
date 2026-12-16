@@ -1024,7 +1024,7 @@
   function visualSrc(name, lang) {
     const code = (lang || currentLang) === "id" ? "id" : "en";
     const folder = name.startsWith("thumb-") ? "" : code + "/";
-    return "assets/visuals/" + folder + name + ".svg";
+    return "assets/visuals/" + folder + name + ".svg?v=35";
   }
 
   function resolveImageSpec(im, lang) {
@@ -1987,6 +1987,9 @@
       }
     }
 
+    const singleView = window.matchMedia("(max-width: 1023px)");
+    singleView.addEventListener("change", () => renderTunnelFrame(currentPos));
+
     function renderTunnelFrame(pos) {
       const centerIdx = wrapIndex(pos);
       cards.forEach((card, i) => {
@@ -1996,14 +1999,17 @@
         const absD = Math.abs(d);
         card.dataset.dist = absD.toFixed(2);
 
-        // Keep each illustration and its caption on the same plane.
+        // Limit travel to the visible space, including while dragging.
         const distance = Math.min(absD, 1);
         const scale = 1 - distance * 0.23;
-        const opacity = (1 - distance * 0.34) * Math.max(0, 2 - absD);
-        card.style.transform = "translateX(" + d * 94 + "%) scale(" + scale + ")";
+        const travel = Math.sign(d) * distance * (singleView.matches ? 25 : 94);
+        const opacity = singleView.matches
+          ? Math.max(0, 1 - absD * 1.5)
+          : (1 - distance * 0.34) * Math.max(0, 1 - (absD - distance) * 3);
+        card.style.transform = "translateX(" + travel + "%) scale(" + scale + ")";
         card.style.opacity = opacity.toFixed(3);
         card.style.zIndex = String(Math.round(30 - absD * 10));
-        card.style.pointerEvents = absD < 1.5 ? "auto" : "none";
+        card.style.pointerEvents = opacity > 0.1 ? "auto" : "none";
       });
     }
 

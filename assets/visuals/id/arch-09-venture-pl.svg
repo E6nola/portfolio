@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 800 500" stroke-linecap="round" stroke-linejoin="round">
-<rect x="0" y="0" width="800" height="500" rx="0" fill="#f5eedd"/>
 <text x="63" y="80" font-family="Arial,sans-serif" font-size="42" font-weight="600" text-anchor="start" fill="#0d354a">Titik impas</text>
 <g transform="translate(701 64) rotate(0) scale(0.4)" opacity="1">
 <path d="M-56 34C-49 13 -26 -29 0 -29S47 11 56 34Q70 82 21 69Q0 62 -21 69Q-70 82 -56 34" fill="#0d354a"/>
