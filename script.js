@@ -1140,8 +1140,6 @@
     document.dispatchEvent(new CustomEvent("tunnel:langchange"));
     if (window.Stage && window.Stage.isActive()) {
       window.Stage.refresh();
-    } else if (window.ScrollTrigger) {
-      window.ScrollTrigger.refresh();
     }
   }
 
@@ -1505,7 +1503,6 @@
 
   let lenisInstance = null;
   let mobileTickerFn = null;
-  let mobileTriggers = [];
 
   function updateMobileFloatingCta() {
     if (window.Stage && window.Stage.isActive()) return;
@@ -1529,11 +1526,6 @@
       lenisInstance.destroy();
       lenisInstance = null;
     }
-    mobileTriggers.forEach((st) => st.kill && st.kill());
-    mobileTriggers = [];
-    if (window.gsap) {
-      window.gsap.set("[data-reveal]", { clearProps: "all" });
-    }
   }
 
   function initMobileScroll() {
@@ -1546,9 +1538,6 @@
         easing: (x) => Math.min(1, 1.001 - Math.pow(2, -10 * x)),
         smoothWheel: true
       });
-      if (window.ScrollTrigger) {
-        lenisInstance.on("scroll", window.ScrollTrigger.update);
-      }
       lenisInstance.on("scroll", updateMobileFloatingCta);
       mobileTickerFn = (time) => lenisInstance.raf(time * 1000);
       window.gsap.ticker.add(mobileTickerFn);
@@ -1557,49 +1546,7 @@
       window.addEventListener("scroll", updateMobileFloatingCta, { passive: true });
     }
 
-    if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
-      const revealNow = () => {
-        const thresh = window.innerHeight * 0.96;
-        const hit = revealEls.filter((el) => el.dataset.revealed !== "1" && el.getBoundingClientRect().top <= thresh);
-        if (hit.length) {
-          hit.forEach((el) => { el.dataset.revealed = "1"; });
-          window.gsap.to(hit, { opacity: 1, y: 0, duration: 0.55, stagger: 0.06, ease: "power2.out", clearProps: "transform" });
-        }
-      };
-
-      revealEls.forEach((el) => {
-        el.dataset.revealed = "0";
-        window.gsap.set(el, { opacity: 0.25, y: 24 });
-      });
-
-      const batchReveal = (batch) => {
-        const pending = batch.filter((el) => el.dataset.revealed !== "1");
-        if (!pending.length) return;
-        pending.forEach((el) => { el.dataset.revealed = "1"; });
-        window.gsap.to(pending, { opacity: 1, y: 0, duration: 0.38, stagger: 0.05, ease: "power2.out", clearProps: "transform" });
-      };
-
-      const created = window.ScrollTrigger.batch("[data-reveal]", {
-        start: "top 98%",
-        end: "bottom 2%",
-        onEnter: batchReveal,
-        onEnterBack: batchReveal
-      });
-      if (Array.isArray(created)) mobileTriggers = created;
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver((entries) => {
-          const hit = entries.filter((e) => e.isIntersecting).map((e) => e.target);
-          if (hit.length) batchReveal(hit);
-        }, { rootMargin: "180px 0px" });
-        revealEls.forEach((el) => io.observe(el));
-      }
-      window.addEventListener("scroll", revealNow, { passive: true });
-      if (lenisInstance) lenisInstance.on("scroll", revealNow);
-      window.ScrollTrigger.refresh();
-      revealNow();
-    }
+    window.Stage.startFlow();
     updateMobileFloatingCta();
   }
 
@@ -1706,7 +1653,7 @@
     const target = document.getElementById(id);
     if (!target) return;
     if (lenisInstance) {
-      lenisInstance.scrollTo(target);
+      lenisInstance.scrollTo(target, { onComplete: window.Stage.navigate(target) });
     } else {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1775,7 +1722,6 @@
         document.querySelectorAll("#project-filters .filter-chip").forEach((b) => b.classList.toggle("is-active", b === btn));
         renderProjects();
         if (window.Stage && window.Stage.isActive()) window.Stage.refresh();
-        else if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     });
 
@@ -1786,7 +1732,6 @@
         renderProjects();
         setButtonLabel(toggleAllProjBtn, showAllProjects ? t("proj.show_less") : t("proj.show_all"));
         if (window.Stage && window.Stage.isActive()) window.Stage.refresh();
-        else if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     }
 
@@ -1799,7 +1744,6 @@
         toggleAllCertsBtn.setAttribute("aria-expanded", String(opening));
         setButtonLabel(toggleAllCertsBtn, opening ? t("cred.collapse") : t("cred.expand"));
         if (window.Stage && window.Stage.isActive()) window.Stage.refresh();
-        else if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     }
 

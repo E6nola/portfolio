@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  const motion = window.createChapterMotion({ duration: 440, gap: 64, lift: 1 });
   const STAGE_QUERY = "(min-width: 1024px)";
   const ROUTE = [
     { x: 0, y: 1, label: "DOWN" },
@@ -161,43 +162,6 @@
     }
   }
 
-  function animateSceneEntrance(stop, dir) {
-    const gsap = window.gsap;
-    if (!gsap || !stop || !stop.scene) return;
-    const sc = stop.scene;
-
-    if (stop.type === "track") {
-      const chars = sc.querySelectorAll(".quote-giant .ch");
-      const sub = sc.querySelector(".quote-sub");
-      if (chars.length) {
-        gsap.fromTo(
-          chars,
-          { yPercent: dir * 24, opacity: 0.2 },
-          { yPercent: 0, opacity: 1, duration: 0.72, stagger: 0.012, ease: "power3.out", overwrite: "auto" }
-        );
-      }
-      if (sub) {
-        gsap.fromTo(
-          sub,
-          { y: dir * 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.65, delay: 0.1, ease: "power3.out", overwrite: "auto" }
-        );
-      }
-      return;
-    }
-
-    const items = sc.querySelectorAll(
-      ".stat-card, .comp-card, .timeline-item, .spec-card, .proj-card, .contact-item, .cv-link"
-    );
-    if (items.length) {
-      gsap.fromTo(
-        items,
-        { y: dir * 24, opacity: 0.45 },
-        { y: 0, opacity: 1, duration: 0.72, stagger: 0.045, ease: "power3.out", overwrite: "auto" }
-      );
-    }
-  }
-
   function buildTimeline(preserveLabel) {
     const gsap = window.gsap;
     const stage = document.getElementById("stage");
@@ -291,8 +255,11 @@
     state.target = settledPx;
     syncStageDots();
 
+    motion.settle();
     if (idx !== prevIdx) {
-      animateSceneEntrance(stop, wrap || (idx > prevIdx ? 1 : -1));
+      const forward = wrap ? wrap > 0 : idx > prevIdx;
+      const steps = wrap ? 1 : Math.abs(idx - prevIdx);
+      motion.enter(stop.scene, forward, steps === 1 ? 110 : 340);
     }
 
     if (!window.gsap) {
@@ -553,7 +520,9 @@
       state.isSnapping = false;
     }
 
+    motion.settle();
     if (instant) {
+      motion.enter(state.stops[idx].scene, false);
       state.stopIdx = idx;
       state.target = destPx;
       applyProgress(destPx);
@@ -574,7 +543,7 @@
         state.target = destPx;
         applyProgress(destPx);
         syncStageDots();
-        animateSceneEntrance(state.stops[idx], idx >= prevIdx ? 1 : -1);
+        motion.enter(state.stops[idx].scene, idx > prevIdx, 45);
         window.gsap.to(stage, {
           opacity: 1,
           duration: 0.28,
@@ -591,6 +560,7 @@
     if (!mql.matches || state.active) return;
     if (typeof window.gsap === "undefined") return;
 
+    motion.stopFlow();
     state.active = true;
     document.body.classList.add("is-stage");
     document.documentElement.dataset.headerTheme = "dark";
@@ -618,6 +588,7 @@
 
   function destroy() {
     if (!state.active) return;
+    motion.settle();
     state.active = false;
     stopTicker();
     detachListeners();
@@ -672,6 +643,8 @@
   }
 
   window.Stage = {
+    startFlow: motion.startFlow,
+    navigate: motion.navigate,
     init,
     destroy,
     goTo,
