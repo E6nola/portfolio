@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 800 500" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="800" height="500" rx="0" fill="#f5eedd"/>
+<circle cx="206" cy="242" r="153" fill="#b8d9ea"/>
+<circle cx="206" cy="242" r="110" fill="#f5eedd"/>
+<text x="206" y="245" font-family="Arial,sans-serif" font-size="70" font-weight="600" text-anchor="middle" fill="#0d354a">&lt;50</text>
+<text x="206" y="286" font-family="Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16587b">milidetik</text>
+<path d="M423 95V396" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<circle cx="423" cy="119" r="10" fill="#16587b"/>
+<text x="459" y="129" font-family="Arial,sans-serif" font-size="34" font-weight="600" text-anchor="start" fill="#0d354a">Markdown</text>
+<text x="459" y="165" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#16587b">Sumber catatan</text>
+<circle cx="423" cy="240" r="10" fill="#16587b"/>
+<text x="459" y="250" font-family="Arial,sans-serif" font-size="34" font-weight="600" text-anchor="start" fill="#0d354a">SQLite FTS5</text>
+<text x="459" y="286" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#16587b">Indeks teks</text>
+<circle cx="423" cy="361" r="10" fill="#16587b"/>
+<text x="459" y="371" font-family="Arial,sans-serif" font-size="34" font-weight="600" text-anchor="start" fill="#0d354a">HTTP + MCP</text>
+<text x="459" y="407" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="start" fill="#16587b">Akses lokal</text>
+</svg>

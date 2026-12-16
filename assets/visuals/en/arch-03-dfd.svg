@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 800 500" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="800" height="500" rx="0" fill="#f5eedd"/>
+<text x="400" y="74" font-family="Arial,sans-serif" font-size="42" font-weight="600" text-anchor="middle" fill="#0d354a">Order data flow</text>
+<path d="M106 206H694" fill="none" stroke="#16587b" stroke-width="4"/>
+<path d="M106 210V356" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<path d="M29 356h154m-154 66h154" fill="none" stroke="#16587b" stroke-width="3"/>
+<text x="106" y="398" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#16587b">D1  Orders</text>
+<circle cx="106" cy="206" r="37" fill="#0d354a"/>
+<text x="106" y="215" font-family="Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" fill="#f5eedd">1</text>
+<text x="106" y="148" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#16587b">Order</text>
+<g transform="translate(204 206) rotate(0) scale(1)" opacity="1">
+<path d="M-12 -10L0 0L-12 10" fill="none" stroke="#16587b" stroke-width="4"/>
+</g>
+<circle cx="253" cy="206" r="37" fill="#0d354a"/>
+<text x="253" y="215" font-family="Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" fill="#f5eedd">2</text>
+<text x="253" y="148" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#16587b">Verify</text>
+<g transform="translate(351 206) rotate(0) scale(1)" opacity="1">
+<path d="M-12 -10L0 0L-12 10" fill="none" stroke="#16587b" stroke-width="4"/>
+</g>
+<path d="M400 210V356" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<path d="M323 356h154m-154 66h154" fill="none" stroke="#16587b" stroke-width="3"/>
+<text x="400" y="398" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#16587b">D2  Inventory</text>
+<circle cx="400" cy="206" r="37" fill="#0d354a"/>
+<text x="400" y="215" font-family="Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" fill="#f5eedd">3</text>
+<text x="400" y="148" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#16587b">Produce</text>
+<g transform="translate(498 206) rotate(0) scale(1)" opacity="1">
+<path d="M-12 -10L0 0L-12 10" fill="none" stroke="#16587b" stroke-width="4"/>
+</g>
+<circle cx="547" cy="206" r="37" fill="#0d354a"/>
+<text x="547" y="215" font-family="Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" fill="#f5eedd">4</text>
+<text x="547" y="148" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#16587b">Stock</text>
+<g transform="translate(645 206) rotate(0) scale(1)" opacity="1">
+<path d="M-12 -10L0 0L-12 10" fill="none" stroke="#16587b" stroke-width="4"/>
+</g>
+<path d="M694 210V356" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<path d="M617 356h154m-154 66h154" fill="none" stroke="#16587b" stroke-width="3"/>
+<text x="694" y="398" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#16587b">D3  Ledger</text>
+<circle cx="694" cy="206" r="37" fill="#0d354a"/>
+<text x="694" y="215" font-family="Arial,sans-serif" font-size="28" font-weight="600" text-anchor="middle" fill="#f5eedd">5</text>
+<text x="694" y="148" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#16587b">Report</text>
+<path d="M253 246V306H106M547 246V306H400" fill="none" stroke="#84b3ce" stroke-width="4"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 800 600" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="800" height="600" rx="0" fill="#f5eedd"/>
+<text x="400" y="99" font-family="Arial,sans-serif" font-size="44" font-weight="600" text-anchor="middle" fill="#0d354a">Dari proses ke pengujian</text>
+<path d="M139 186V478" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<circle cx="139" cy="207" r="36" fill="#0d354a"/>
+<g transform="translate(139 207) rotate(0) scale(0.72)" opacity="1">
+<path d="M-21 1l15 15 30-33" fill="none" stroke="#f5eedd" stroke-width="10"/>
+</g>
+<text x="214" y="207" font-family="Arial,sans-serif" font-size="35" font-weight="600" text-anchor="start" fill="#0d354a">Pemodelan</text>
+<text x="214" y="247" font-family="Arial,sans-serif" font-size="25" font-weight="600" text-anchor="start" fill="#16587b">Use case · DFD</text>
+<circle cx="139" cy="341" r="36" fill="#0d354a"/>
+<g transform="translate(139 341) rotate(0) scale(0.72)" opacity="1">
+<path d="M-21 1l15 15 30-33" fill="none" stroke="#f5eedd" stroke-width="10"/>
+</g>
+<text x="214" y="341" font-family="Arial,sans-serif" font-size="35" font-weight="600" text-anchor="start" fill="#0d354a">Uji black-box</text>
+<text x="214" y="381" font-family="Arial,sans-serif" font-size="25" font-weight="600" text-anchor="start" fill="#16587b">Kelas input dan batas nilai</text>
+<circle cx="139" cy="475" r="36" fill="#0d354a"/>
+<g transform="translate(139 475) rotate(0) scale(0.72)" opacity="1">
+<path d="M-21 1l15 15 30-33" fill="none" stroke="#f5eedd" stroke-width="10"/>
+</g>
+<text x="214" y="475" font-family="Arial,sans-serif" font-size="35" font-weight="600" text-anchor="start" fill="#0d354a">Uji white-box</text>
+<text x="214" y="515" font-family="Arial,sans-serif" font-size="25" font-weight="600" text-anchor="start" fill="#16587b">Graf alur dan kompleksitas</text>
+</svg>

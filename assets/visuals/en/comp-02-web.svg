@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 800 600" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="800" height="600" rx="0" fill="#f5eedd"/>
+<text x="400" y="102" font-family="Arial,sans-serif" font-size="55" font-weight="600" text-anchor="middle" fill="#0d354a">PHP 8 MVC</text>
+<path d="M139 250H661M400 250V438" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<g transform="translate(304 250) rotate(0) scale(1)" opacity="1">
+<path d="M-12 -10L0 0L-12 10" fill="none" stroke="#16587b" stroke-width="4"/>
+</g>
+<g transform="translate(564 250) rotate(0) scale(1)" opacity="1">
+<path d="M-12 -10L0 0L-12 10" fill="none" stroke="#16587b" stroke-width="4"/>
+</g>
+<g transform="translate(400 389) rotate(90) scale(1)" opacity="1">
+<path d="M-12 -10L0 0L-12 10" fill="none" stroke="#16587b" stroke-width="4"/>
+</g>
+<circle cx="139" cy="250" r="86" fill="#b8d9ea"/>
+<text x="139" y="259" font-family="Arial,sans-serif" font-size="27" font-weight="600" text-anchor="middle" fill="#0d354a">View</text>
+<circle cx="400" cy="250" r="86" fill="#b8d9ea"/>
+<text x="400" y="259" font-family="Arial,sans-serif" font-size="27" font-weight="600" text-anchor="middle" fill="#0d354a">Controller</text>
+<circle cx="661" cy="250" r="86" fill="#b8d9ea"/>
+<text x="661" y="259" font-family="Arial,sans-serif" font-size="27" font-weight="600" text-anchor="middle" fill="#0d354a">Model</text>
+<rect x="233" y="408" width="334" height="91" rx="9" fill="#0d354a"/>
+<text x="400" y="465" font-family="Arial,sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#f5eedd">PDF  /  XLSX</text>
+<text x="400" y="551" font-family="Arial,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#16587b">Report export</text>
+</svg>

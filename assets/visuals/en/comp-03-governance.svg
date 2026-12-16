@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 800 600" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="800" height="600" rx="0" fill="#f5eedd"/>
+<circle cx="400" cy="287" r="143" fill="#b8d9ea"/>
+<g transform="translate(400 286) rotate(0) scale(0.86)" opacity="1">
+<path d="M0 -115Q55 -80 102 -79V-5Q98 73 0 121Q-98 73 -102 -5V-79Q-55 -80 0 -115Z" fill="#0d354a"/>
+</g>
+<circle cx="400" cy="290" r="52" fill="#0d354a"/>
+<g transform="translate(400 290) rotate(0) scale(1.04)" opacity="1">
+<path d="M-21 1l15 15 30-33" fill="none" stroke="#f5eedd" stroke-width="10"/>
+</g>
+<text x="177" y="151" font-family="Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" fill="#0d354a">ISO 27001</text>
+<text x="177" y="189" font-family="Arial,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#16587b">Security</text>
+<text x="614" y="151" font-family="Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" fill="#0d354a">RFM</text>
+<text x="614" y="189" font-family="Arial,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#16587b">Segmentation</text>
+<text x="177" y="457" font-family="Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" fill="#0d354a">ERP</text>
+<text x="177" y="495" font-family="Arial,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#16587b">Integration</text>
+<text x="614" y="457" font-family="Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" fill="#0d354a">REA</text>
+<text x="614" y="495" font-family="Arial,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#16587b">Accounting</text>
+</svg>

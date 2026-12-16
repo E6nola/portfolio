@@ -260,10 +260,10 @@
       },
       tags: ["BPMN / UML", "DFD Level 0-1", "Fishbone", "Black-Box (EP/BVA)", "White-Box", "Design Thinking"],
       images: [
-        { visual: "comp-01-systems", caption: { en: "Systems Analysis & QA Test Matrix", id: "Analisis Sistem & Matriks Uji QA" } },
+        { visual: "comp-01-systems", caption: { en: "Systems analysis & QA methods", id: "Analisis sistem & metode QA" } },
         { visual: "arch-01-uml", caption: { en: "Use Case Architecture — Custom Order IS", id: "Arsitektur Use Case — SI Pemesanan Kustom" } },
         { visual: "arch-03-dfd", caption: { en: "DFD Level 0 — Process Architecture", id: "DFD Level 0 — Arsitektur Proses Inti" } },
-        { visual: "thumb-comp-01-systems", caption: { en: "Thumbnail — Systems Analysis & QA", id: "Thumbnail — Analisis Sistem & QA" } }
+        { visual: "thumb-comp-01-systems", caption: { en: "Illustration — Systems Analysis & QA", id: "Ilustrasi — Analisis Sistem & QA" } }
       ]
     },
     web: {
@@ -288,8 +288,8 @@
       tags: ["PHP 8 MVC", "MySQL / SQLite", "AJAX", "REST API", "HTML5 / CSS3", "GitHub Pages"],
       images: [
         { visual: "comp-02-web", caption: { en: "Web MVC Architecture & Relational SQL", id: "Arsitektur Web MVC & Basis Data Relasional" } },
-        { visual: "arch-05-web-mvc", caption: { en: "MVC Web Catalog & Live Search UI", id: "Katalog Web MVC & Antarmuka Live Search" } },
-        { visual: "thumb-comp-02-web", caption: { en: "Thumbnail — Web & SQL Engineering", id: "Thumbnail — Rekayasa Web & SQL" } }
+        { visual: "arch-05-web-mvc", caption: { en: "MVC catalog & live search flow", id: "Katalog web MVC & alur pencarian instan" } },
+        { visual: "thumb-comp-02-web", caption: { en: "Illustration — Web & SQL Engineering", id: "Ilustrasi — Rekayasa Web & SQL" } }
       ]
     },
     governance: {
@@ -316,7 +316,7 @@
         { visual: "comp-03-governance", caption: { en: "IS Governance, Security & Data Analytics", id: "Tata Kelola SI, Keamanan & Analitika Data" } },
         { visual: "arch-02-rfm-data", caption: { en: "Transaction Audit & RFM Clustering", id: "Audit Transaksi & Segmentasi RFM" } },
         { visual: "arch-07-erp-flow", caption: { en: "Enterprise ERP To-Be Architecture", id: "Transformasi Arsitektur ERP (To-Be)" } },
-        { visual: "thumb-comp-03-governance", caption: { en: "Thumbnail — IS Audit, ERP & Data", id: "Thumbnail — Audit SI, ERP & Data" } }
+        { visual: "thumb-comp-03-governance", caption: { en: "Illustration — IS Audit, ERP & Data", id: "Ilustrasi — Audit SI, ERP & Data" } }
       ]
     },
     ai: {
@@ -343,7 +343,7 @@
         { visual: "comp-04-automation", caption: { en: "Process Automation & System Tooling", id: "Otomasi Proses & Integrasi Sistem" } },
         { visual: "arch-04-sync-pipeline", caption: { en: "Multi-Platform Python Sync Pipeline", id: "Pipeline Sinkronisasi & Notifikasi Python" } },
         { visual: "arch-06-knowledge-hub", caption: { en: "Unified Knowledge Hub & FTS5 Index", id: "Hub Indeks Pengetahuan SQLite FTS5" } },
-        { visual: "thumb-comp-04-automation", caption: { en: "Thumbnail — Process Automation", id: "Thumbnail — Otomasi & Integrasi" } }
+        { visual: "thumb-comp-04-automation", caption: { en: "Illustration — Process Automation", id: "Ilustrasi — Otomasi & Integrasi" } }
       ]
     }
   };
@@ -372,7 +372,7 @@
         ]
       },
       images: [
-        { visual: "arch-02-rfm-data", caption: { en: "Data Cleaning Waterfall & RFM K-Means Clusters", id: "Audit Data Ritel & Klasterisasi RFM K-Means" } }
+        { visual: "arch-02-rfm-data", caption: { en: "Retail data audit & RFM profiles", id: "Audit Data Ritel & Klasterisasi RFM K-Means" } }
       ]
     },
     {
@@ -470,7 +470,7 @@
         ]
       },
       images: [
-        { visual: "arch-09-venture-pl", caption: { en: "12-Month Revenue vs OpEx & Break-Even Model", id: "Model P&L 12 Bulan & Titik Impas PawCare" } }
+        { visual: "arch-09-venture-pl", caption: { en: "PawCare break-even illustration", id: "Ilustrasi titik impas PawCare" } }
       ]
     },
     {
@@ -488,7 +488,7 @@
       images: [
         { visual: "arch-01-uml", caption: { en: "Use Case Architecture Diagram", id: "Diagram Use Case — SI Pemesanan Kustom" } },
         { visual: "arch-03-dfd", caption: { en: "DFD Level 0 Process Architecture", id: "DFD Level 0 — Alur Proses Inti" } },
-        { visual: "arch-05-web-mvc", caption: { en: "MVC Web Catalog & Live Search UI", id: "Katalog Web MVC & Live Search" } }
+        { visual: "arch-05-web-mvc", caption: { en: "MVC catalog & live search flow", id: "Katalog Web MVC & Live Search" } }
       ]
     },
     {
@@ -876,7 +876,7 @@
     },
     {
       eyebrow: { en: "WEB & SQL INTERFACE · 05", id: "ANTARMUKA WEB & SQL · 05" },
-      title: { en: "MVC Web Catalog & Live Search UI", id: "Katalog Web MVC & Pencarian Real-Time AJAX" },
+      title: { en: "MVC catalog & live search flow", id: "Katalog Web MVC & Pencarian Real-Time AJAX" },
       summary: {
         en: "Function: Delivers a clean, maintainable storefront and inventory management app backed by parameterized SQL queries, instant client-side filtering, and one-click operational reporting.",
         id: "Fungsi: Menyediakan aplikasi katalog produk dan manajemen inventori yang rapi serta aman dengan kueri SQL terparameter, filter instan tanpa muat ulang, dan ekspor laporan siap pakai."
@@ -1023,7 +1023,8 @@
 
   function visualSrc(name, lang) {
     const code = (lang || currentLang) === "id" ? "id" : "en";
-    return `assets/visuals/${code}/${name}.webp?v=8`;
+    const folder = name.startsWith("thumb-") ? "" : code + "/";
+    return "assets/visuals/" + folder + name + ".svg";
   }
 
   function resolveImageSpec(im, lang) {
@@ -1921,7 +1922,7 @@
       const capObj = detail ? detail.title : { en: title, id: title };
       const imgList = (thumbName && detailName && thumbName !== detailName)
         ? [
-            { visual: thumbName, caption: { en: "Thumbnail — " + capObj.en, id: "Thumbnail — " + capObj.id } },
+            { visual: thumbName, caption: { en: "Illustration — " + capObj.en, id: "Ilustrasi — " + capObj.id } },
             { visual: detailName, caption: capObj }
           ]
         : visualName
@@ -1981,6 +1982,7 @@
         dotsWrap.querySelectorAll(".tunnel-dot").forEach((d, i) => {
           d.classList.toggle("is-active", i === idx);
           d.setAttribute("aria-pressed", String(i === idx));
+          d.setAttribute("aria-label", cards[i].dataset.title);
         });
       }
     }
@@ -1992,37 +1994,16 @@
         card.tabIndex = i === centerIdx ? 0 : -1;
         const d = ((i - pos) % n + n + n / 2) % n - n / 2;
         const absD = Math.abs(d);
-        const sign = d < 0 ? -1 : 1;
         card.dataset.dist = absD.toFixed(2);
 
-        if (absD <= 2.65) {
-          const xPct = d * 68 - sign * Math.max(0, absD - 1) * 14;
-          const yPx = Math.pow(absD, 1.35) * 7;
-          const zPx = -175 * absD;
-          const scale = Math.max(0.52, 1 - absD * 0.18);
-          const rotY = Math.max(-32, Math.min(32, -18 * d));
-          const opacity = absD <= 1 ? 1 - absD * 0.30 : Math.max(0, 0.70 - (absD - 1) * 0.44);
-          card.style.transform =
-            "translate(-50%, -50%) translate3d(" +
-            xPct.toFixed(2) +
-            "%, " +
-            yPx.toFixed(2) +
-            "px, " +
-            zPx.toFixed(2) +
-            "px) scale(" +
-            scale.toFixed(4) +
-            ") rotateY(" +
-            rotY.toFixed(2) +
-            "deg)";
-          card.style.opacity = opacity.toFixed(3);
-          card.style.zIndex = String(Math.round(30 - absD * 10));
-          card.style.pointerEvents = absD < 2.2 ? "auto" : "none";
-        } else {
-          card.style.transform = "translate(-50%, -50%) translate3d(0px, 0px, -540px) scale(0.5)";
-          card.style.opacity = "0";
-          card.style.zIndex = "1";
-          card.style.pointerEvents = "none";
-        }
+        // Keep each illustration and its caption on the same plane.
+        const distance = Math.min(absD, 1);
+        const scale = 1 - distance * 0.23;
+        const opacity = (1 - distance * 0.34) * Math.max(0, 2 - absD);
+        card.style.transform = "translateX(" + d * 94 + "%) scale(" + scale + ")";
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(Math.round(30 - absD * 10));
+        card.style.pointerEvents = absD < 1.5 ? "auto" : "none";
       });
     }
 

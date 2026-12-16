@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 800 500" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="800" height="500" rx="0" fill="#f5eedd"/>
+<path d="M400 250L400 69" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<rect x="325" y="31" width="150" height="66" rx="9" fill="#b8d9ea" stroke="#16587b" stroke-width="2"/>
+<text x="400" y="74" font-family="Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" fill="#0d354a">SD</text>
+<rect x="314" y="100" width="172" height="32" rx="3" fill="#f5eedd"/>
+<text x="400" y="123" font-family="Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16587b">Penjualan</text>
+<path d="M400 250L635 246" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<rect x="560" y="208" width="150" height="66" rx="9" fill="#b8d9ea" stroke="#16587b" stroke-width="2"/>
+<text x="635" y="251" font-family="Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" fill="#0d354a">PP</text>
+<rect x="549" y="277" width="172" height="32" rx="3" fill="#f5eedd"/>
+<text x="635" y="300" font-family="Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16587b">Produksi</text>
+<path d="M400 250L400 407" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<rect x="325" y="369" width="150" height="66" rx="9" fill="#b8d9ea" stroke="#16587b" stroke-width="2"/>
+<text x="400" y="412" font-family="Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" fill="#0d354a">MM</text>
+<rect x="314" y="438" width="172" height="32" rx="3" fill="#f5eedd"/>
+<text x="400" y="461" font-family="Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16587b">Material</text>
+<path d="M400 250L156 246" fill="none" stroke="#84b3ce" stroke-width="4"/>
+<rect x="81" y="208" width="150" height="66" rx="9" fill="#b8d9ea" stroke="#16587b" stroke-width="2"/>
+<text x="156" y="251" font-family="Arial,sans-serif" font-size="33" font-weight="600" text-anchor="middle" fill="#0d354a">FI/CO</text>
+<rect x="70" y="277" width="172" height="32" rx="3" fill="#f5eedd"/>
+<text x="156" y="300" font-family="Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#16587b">Akuntansi</text>
+<circle cx="400" cy="250" r="92" fill="#0d354a"/>
+<text x="400" y="264" font-family="Arial,sans-serif" font-size="44" font-weight="600" text-anchor="middle" fill="#f5eedd">ERP</text>
+</svg>

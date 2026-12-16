@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 800 500" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="800" height="500" rx="0" fill="#f5eedd"/>
+<text x="63" y="80" font-family="Arial,sans-serif" font-size="42" font-weight="600" text-anchor="start" fill="#0d354a">Titik impas</text>
+<g transform="translate(701 64) rotate(0) scale(0.4)" opacity="1">
+<path d="M-56 34C-49 13 -26 -29 0 -29S47 11 56 34Q70 82 21 69Q0 62 -21 69Q-70 82 -56 34" fill="#0d354a"/>
+<ellipse cx="-24" cy="-57" rx="17" ry="26" transform="rotate(-13 -24 -57)" fill="#0d354a"/>
+<ellipse cx="-63" cy="-21" rx="16" ry="23" transform="rotate(-27 -63 -21)" fill="#0d354a"/>
+<ellipse cx="24" cy="-57" rx="17" ry="26" transform="rotate(13 24 -57)" fill="#0d354a"/>
+<ellipse cx="63" cy="-21" rx="16" ry="23" transform="rotate(27 63 -21)" fill="#0d354a"/>
+</g>
+<path d="M81 128V398H728" fill="none" stroke="#6d9cb5" stroke-width="3"/>
+<path d="M81 379L680 122" fill="none" stroke="#16587b" stroke-width="6"/>
+<path d="M81 273L680 237" fill="none" stroke="#0d354a" stroke-width="4" stroke-dasharray="13 10"/>
+<text x="487" y="146" font-family="Arial,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#16587b">Pendapatan</text>
+<text x="581" y="285" font-family="Arial,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#0d354a">Total biaya</text>
+<path d="M368 256V397" fill="none" stroke="#6d9cb5" stroke-width="2" stroke-dasharray="5 7"/>
+<circle cx="368" cy="256" r="16" fill="#0d354a" stroke="#f5eedd" stroke-width="4"/>
+<text x="400" y="457" font-family="Arial,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#16587b">Ilustrasi · volume penjualan</text>
+</svg>

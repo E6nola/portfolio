@@ -15,8 +15,8 @@ Live URL: `https://e6nola.github.io/portfolio/`
 
 ## Design & Motion system (v4)
 - **Color Palette (60-30-10 Ratio)**: Dominant **Merino** (`#F5EEDD` / `#EBE1CB`), Structural **Venice Blue** (`#16587B`) + **Deep Venice** (`#0D354A`, `11.17:1` AAA on Merino), and Accent **Rock Blue** (`#84B3CE`, `5.73:1` AA with Deep Venice).
-- **Desktop Multi-Axis Stage (`>=1024px`)**: Runs in `assets/js/stage.js` regardless of OS `prefers-reduced-motion` settings so Windows users with OS animations turned off still experience vertical rise, curved Y+X corner turns (`sine.out` / `sine.in`), wide horizontal tracks with `-9.2deg` skew curtains, 3D Z-tunnel gallery (`#tunnel`), hero mousemove parallax, and the `#stage-hud` direction HUD.
-- **Visual gallery** uses horizontal dragging or arrow keys. Vertical wheel input continues the chapter route.
+- **Desktop Multi-Axis Stage (`>=1024px`)**: Runs in `assets/js/stage.js` regardless of OS `prefers-reduced-motion` settings so Windows users with OS animations turned off still experience vertical rise, curved Y+X corner turns (`sine.out` / `sine.in`), wide horizontal tracks with `-9.2deg` skew curtains, flat illustration gallery (`#tunnel`), hero mousemove parallax, and the `#stage-hud` direction HUD.
+- **Visual gallery** uses flat SVG illustrations with localized detail diagrams in `assets/visuals/`. Navigation supports horizontal dragging or arrow keys. Vertical wheel input continues the chapter route.
 - Hero features a bust portrait crop (`assets/img/sultan_bust_web.webp`), clean `SH` corner monogram, and a `<=1.2s` session preloader.
 - Tablet & mobile (`<1024px`) use standard vertical scrolling with Lenis smooth wheel and `ScrollTrigger` batch reveals (`0` horizontal overflow).
 - Previous static v1 site is preserved on branch `v1-lama`.
