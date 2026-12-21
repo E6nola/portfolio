@@ -320,44 +320,9 @@ figure {
 /* =========================================================
    3. ARCHITECTURAL BAR WORDMARK (HEADER & FOOTER)
    ========================================================= */
-.wordmark {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.24em;
-  font-family: var(--font-tight);
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  line-height: 0.82;
-  color: currentColor;
-  user-select: none;
-}
-
-.wordmark--header {
-  font-size: 13.5px;
-  width: 112px;
-}
-
-.wordmark__row {
-  display: flex;
-  align-items: center;
-  gap: 0.34em;
-}
-
-.wordmark__bar {
+.home-logo img {
   display: block;
-  flex: 1 1 auto;
-  height: 0.62em;
-  background: currentColor;
-  transform-origin: left center;
-  transition: transform 0.55s var(--ease-expo);
-}
-
-.wordmark__row--full .wordmark__bar {
-  width: 100%;
-}
-
-.wordmark--header:hover .wordmark__bar {
-  transform: scaleX(0.84);
+  filter: invert(1);
 }
 
 /* =========================================================
@@ -3455,11 +3420,6 @@ figure {
 }
 
 @media (max-width: 640px) {
-  .wordmark--header {
-    font-size: 12px;
-    width: 96px;
-  }
-
   .header-controls {
     gap: 4px;
   }
