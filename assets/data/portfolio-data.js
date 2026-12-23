@@ -632,6 +632,22 @@ window.PORTFOLIO_DATA = {
       "demo": "https://e6nola.github.io/process-kpi-fishbone-mapper/",
       "repo": "https://github.com/E6nola/process-kpi-fishbone-mapper",
       "caseStudy": ""
+    },
+    {
+      "slug": "agent-bridge",
+      "cat": "systems",
+      "title": {
+        "en": "Agent Bridge (9-Agent Workspace Architecture)",
+        "id": "Agent Bridge (Arsitektur Workspace 9 Agen)"
+      },
+      "desc": {
+        "en": "Single-source rules template, 50 shared skills via OS junctions, and 9/9 parity checks across desktop AI agents.",
+        "id": "Satu sumber aturan, 50 skill bersama lewat OS junction, dan verifikasi paritas 9/9 antar agen AI desktop."
+      },
+      "img": "assets/media/agent-bridge-hero.webp",
+      "demo": "https://www.canva.com/d/TB3O6ZDlZ7tuCRz",
+      "repo": "https://github.com/E6nola/ai-agent-bridge-showcase",
+      "caseStudy": ""
     }
   ],
   "milestones": [

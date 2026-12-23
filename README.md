@@ -24,6 +24,10 @@ Personal career and internship portfolio of **Muhammad Sultan Hafidz Herawan**, 
 | 04 | SQL Query Sandbox & 1NF-3NF Workbench | [Live Demo](https://e6nola.github.io/sql-query-sandbox-si/) | [Read Case Study](https://e6nola.github.io/portfolio/case-study/?slug=sql-sandbox) |
 | 05 | ISO/IEC 27001:2022 Annex A Audit & Risk Hub | [Live Demo](https://e6nola.github.io/iso27001-audit-checklist-hub/) | [Read Case Study](https://e6nola.github.io/portfolio/case-study/?slug=iso27001-audit) |
 
+### Architecture Showcase
+
+- **Agent Bridge (9-Agent Workspace Architecture):** [Public Slide Deck (14 slides, Canva)](https://www.canva.com/d/TB3O6ZDlZ7tuCRz) · [GitHub Showcase](https://github.com/E6nola/ai-agent-bridge-showcase)
+
 ## Structure
 
 - Static HTML5, modern CSS custom properties, and Vanilla ES modules (no build step required).
