@@ -147,29 +147,9 @@ figure {
   transition: opacity 0.22s var(--ease-expo), transform 0.34s var(--ease-expo);
 }
 
-.cursor-lens__label {
-  position: absolute;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #000000;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  white-space: nowrap;
-}
-
 .cursor-lens.is-interactive .cursor-lens__icon {
   opacity: 1;
   transform: scale(1) rotate(0deg);
-}
-
-.cursor-lens.is-details .cursor-lens__icon {
-  opacity: 0;
-}
-
-.cursor-lens.is-details .cursor-lens__label {
-  opacity: 1;
 }
 
 @media (hover: none), (pointer: coarse) {

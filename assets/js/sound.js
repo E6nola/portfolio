@@ -207,15 +207,6 @@
     });
   }
 
-  /* 2. Gallery details frame hover (deeper glass detent) */
-  function hoverDetails() {
-    if (!canFire("hoverDetails", 65, 22)) return;
-    voice({
-      fStart: 440, fEnd: 175, dur: 0.015, gain: 0.088,
-      snapFreq: 2400, snapQ: 3.0, snapGain: 0.04, snapDur: 0.006
-    });
-  }
-
   /* 3. ULTRA-CRISP Selected Systems List Sweep (all 6 rows fire distinctly, pentatonic ladder!) */
   const ROW_LADDER = [1.0, 1.122, 1.260, 1.414, 1.587, 1.782, 2.0];
   function rowTick(idx) {
@@ -419,7 +410,6 @@
     setVolume: setVolume,
     toggle: toggle,
     hover: hover,
-    hoverDetails: hoverDetails,
     rowTick: rowTick,
     pressDown: pressDown,
     pressUp: pressUp,

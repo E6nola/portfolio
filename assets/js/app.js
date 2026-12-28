@@ -133,7 +133,6 @@
      - Cancels cleanly when pressing a button, dragging off, and releasing
      ========================================================= */
   const CLICKABLE_SEL = 'a, button, [role="tab"], [role="button"], .systems-index__row, .faq-trigger, input[type="submit"], summary';
-  const DETAILS_SEL = '.gallery-card__img-btn, [data-cursor="details"]';
   const CUSTOM_SOUND_SEL = '#sound-toggle, #lang-toggle, #motion-toggle, #reel-prev, #reel-next, #reel-toggle, #stat-prev, #stat-next, #ms-prev, #ms-next, .faq-tab, .faq-trigger, .filter-chip, [data-archive-tab], [data-gal-cat], [data-jump-case], [data-open-drawer], [data-close-overlay], .drawer__close, [data-copy], [data-scroll-top], #mobile-menu-open';
 
   let globalPointerDown = false;
@@ -166,9 +165,7 @@
 
     document.addEventListener("pointermove", function (e) {
       const target = e.target;
-      const detailsEl = target && target.closest ? target.closest(DETAILS_SEL) : null;
-      const interactiveEl = !detailsEl && target && target.closest ? target.closest(CLICKABLE_SEL) : null;
-      const hoveredEl = detailsEl || interactiveEl || null;
+      const hoveredEl = target && target.closest ? target.closest(CLICKABLE_SEL) : null;
       const key = hoverKeyOf(hoveredEl);
 
       // Never fire hover ticks while holding/dragging pointer down!
@@ -185,11 +182,7 @@
       if (hoveredEl && key !== globalLastHoverKey) {
         // Selected Systems rows have their own ultra-crisp rowTick() in renderTrackIndex()
         if (!hoveredEl.classList.contains("systems-index__row")) {
-          if (detailsEl) {
-            window.SiteSound && window.SiteSound.hoverDetails();
-          } else {
-            window.SiteSound && window.SiteSound.hover();
-          }
+          window.SiteSound && window.SiteSound.hover();
         }
       }
       globalLastHoverKey = key;
@@ -203,7 +196,7 @@
         globalPressedEl = null;
         return;
       }
-      const el = target && target.closest ? target.closest(CLICKABLE_SEL + ", " + DETAILS_SEL) : null;
+      const el = target && target.closest ? target.closest(CLICKABLE_SEL) : null;
       globalPressedEl = el;
       // Standard buttons/links play crisp tactile pressDown; custom-sound controls play their dedicated click sound only!
       if (el && !el.closest(CUSTOM_SOUND_SEL)) {
@@ -213,7 +206,7 @@
 
     document.addEventListener("pointerup", function (e) {
       const target = e.target;
-      const releaseEl = target && target.closest ? target.closest(CLICKABLE_SEL + ", " + DETAILS_SEL) : null;
+      const releaseEl = target && target.closest ? target.closest(CLICKABLE_SEL) : null;
       // ONLY play micro spring release if released cleanly on the EXACT SAME button that was pressed!
       if (globalPressedEl && releaseEl === globalPressedEl && !globalPressedEl.closest(CUSTOM_SOUND_SEL)) {
         window.SiteSound && window.SiteSound.pressUp();
@@ -280,16 +273,12 @@
       ty = e.clientY;
       lens.classList.add("is-visible");
       const target = e.target;
-      const isDetails = Boolean(target && target.closest && target.closest(DETAILS_SEL));
-      const isInteractive = !isDetails && Boolean(target && target.closest && target.closest(CLICKABLE_SEL));
+      const isInteractive = Boolean(target && target.closest && target.closest(CLICKABLE_SEL));
       const isTextInput = Boolean(target && target.closest && target.closest('input[type="search"], input[type="text"], textarea'));
 
-      lens.classList.toggle("is-details", isDetails);
       lens.classList.toggle("is-interactive", isInteractive);
 
-      if (isDetails) {
-        targetScale = 1.45;
-      } else if (isInteractive) {
+      if (isInteractive) {
         targetScale = 1.0;
       } else if (isTextInput) {
         targetScale = 0.18;
@@ -1045,7 +1034,7 @@
     const closeBtn = target.querySelector(".drawer__close");
     if (closeBtn) closeBtn.focus();
     const lens = document.getElementById("cursor-lens");
-    if (lens) lens.classList.remove("is-details", "is-interactive");
+    if (lens) lens.classList.remove("is-interactive");
   }
 
   function closeAllOverlays(silent) {
@@ -1254,7 +1243,7 @@
       grid.innerHTML = items.map(function (g, i) {
         return (
           '<article class="gallery-card">' +
-          '<button type="button" class="gallery-card__img-btn" data-cursor="details" data-lb-src="' + resolvePath(g.img) + '" data-lb-cap="' + escapeHtml(pick(g.title)) + '">' +
+          '<button type="button" class="gallery-card__img-btn" data-lb-src="' + resolvePath(g.img) + '" data-lb-cap="' + escapeHtml(pick(g.title)) + '">' +
           stageHtml({
             theme: "dark",
             extraClass: "stage-canvas--compact",
@@ -1306,7 +1295,7 @@
     const lbClose = lb.querySelector("[data-close-overlay]");
     if (lbClose) lbClose.focus();
     const lens = document.getElementById("cursor-lens");
-    if (lens) lens.classList.remove("is-details", "is-interactive");
+    if (lens) lens.classList.remove("is-interactive");
   }
 
   function renderCaseStudyPage() {
